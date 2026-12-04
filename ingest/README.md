@@ -55,18 +55,39 @@ repository as evidence. `ingest/permissions.py` documents this and
 
 ### The permission email
 
-Short, specific, and easy to say yes to:
+Short, warm, and easy to say yes to — and it offers them a cheaper option than the one you
+are asking for, so "no" is not the only alternative to "yes".
 
-> Subject: Permission to use published schedules/results in a free, open-source VHSL tool
+> **Subject:** Permission to read published schedules for a personal hobby project
 >
-> I maintain an open-source (MIT) project that recomputes VHSL power-point ratings for
-> Region 6B from public schedules and results, so schools and families can see the
-> arithmetic behind a ranking. It is free, non-commercial, unaffiliated, and it publishes
-> no roster or student data — only school-level schedules and final scores.
+> Hello —
 >
-> May I fetch [specific URLs / the public schedule pages for these schools] on a nightly
-> basis, at no more than one request per second, with a User-Agent identifying the project
-> and a contact address? I am happy to link to you as the source, to stop on request, and
-> to work within any rate limit you set.
+> I'm a Virginia high school sports fan working on a personal hobby project: a small
+> open-source notebook that recomputes VHSL power-point averages from schedules and final
+> scores. It's for my own curiosity — I like being able to check the arithmetic behind a
+> ranking instead of taking an average on faith — and it's how I'm learning my way around
+> software. It isn't a product: nothing is sold, there are no ads or subscriptions, and I'm
+> not building a competing service.
 >
-> [name, project URL, contact]
+> [project URL]
+>
+> What I'd like to ask: may I read the public schedule pages for the Region 6B schools on a
+> nightly basis? I'd send at most one request per second, outside peak hours, with a
+> User-Agent that names the project and my email, and I'd cache each page for a week so
+> repeat visits cost you nothing.
+>
+> If that's more than you'd like to give, I'd be just as happy with a monthly CSV export —
+> or a plain no. I'll keep typing results in by hand either way, which is what I do today,
+> and I won't take it personally.
+>
+> So you know what you'd be saying yes to: the project stores school schedules and final
+> scores only — no rosters, no player names, no student information — and it publishes only
+> the averages it computes itself. I'd credit you as the source, take it down if you asked,
+> and stay inside any limit you set.
+>
+> Thanks for considering it,
+> [name, email, project URL]
+
+Two things worth keeping in it: the offer of a **monthly CSV** (a yes that costs them
+nothing), and an explicit **"a no is fine"**. Both make the request read as a person asking
+a favour rather than a company probing a rival.

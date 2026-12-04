@@ -97,4 +97,13 @@ is unofficial and not affiliated with or endorsed by VHSL, ArbiterSports or any 
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see `LICENSE`. That is deliberate.
+
+A hobby project that is trying not to look like a product should not ship a licence that
+looks like a product's. MIT asks nothing of anyone and grants nothing to the author, which
+is the honest description of what this is. A non-commercial licence (PolyForm, CC BY-NC)
+would not reduce exposure to a data source's terms — those govern *access*, not downstream
+licensing — and it would stop the project being open source while signalling that
+competition was on someone's mind. If the code is ever republished commercially by a third
+party, the remedy is a name/trademark issue, not a licence one.
+
