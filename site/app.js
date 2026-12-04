@@ -84,6 +84,7 @@ let SLICES = [];
 let DATA = null;      // ratings for the current slice
 let CURRENT = null;   // { season, sport, region, file }
 let DISTRICT = "all";
+let DISTRICT_SLICE = "";  // which slice the filter belongs to
 
 const title = (s) => (s || "").charAt(0).toUpperCase() + (s || "").slice(1);
 const shortRecord = (team) => {
@@ -418,7 +419,13 @@ async function renderRoute() {
     }
   }
 
-  DISTRICT = "all";
+  // The district filter is view state, not route state. Reset it only when the slice changes,
+  // or every click on a chip would be undone by the re-render it triggers.
+  const slice_key = `${route.season}/${route.sport}/${route.region}`;
+  if (slice_key !== DISTRICT_SLICE) {
+    DISTRICT_SLICE = slice_key;
+    DISTRICT = "all";
+  }
 
   if (!DATA.rated_teams) {
     view.append(emptyView());
