@@ -18,6 +18,23 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 | `source` | Where the row came from: `scorebook`, `ad-export`, `district-report`, … Shown on the site. |
 | `source_url` | Optional link to the published result. |
 
+**Only five columns are required:** `date`, `home_school`, `away_school`, `home_score`,
+`away_score`. The rest default to `final` / `import` / `varsity` / the rule's sport and
+season. So an AD's export usually works untouched — headers are matched ignoring case and
+punctuation, and common export names are recognized:
+
+| export header | maps to |
+| --- | --- |
+| `Game Date`, `Date Played` | `date` |
+| `Home Team`, `Host` | `home_school` |
+| `Visitor`, `Visiting Team`, `Away Team` | `away_school` |
+| `Home Score`, `Visitor Score`, `Home Runs` | `home_score` / `away_score` |
+| `Status`, `Game Status` | `status` |
+| `Notes`, `Attendance`, anything else | ignored |
+
+If a column is genuinely missing, ingest names it — `missing away_score` is a prompt to add
+the column, not a crash.
+
 Then:
 
 ```

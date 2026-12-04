@@ -10,21 +10,62 @@ import csv
 import glob
 import json
 import os
+import re
 import sys
 
-REQUIRED = [
-    "date",
-    "sport",
-    "season",
-    "level",
-    "home_school",
-    "away_school",
-    "home_score",
-    "away_score",
-    "status",
-    "source",
-]
+# An AD's export does not use our column names, so only the five fields that cannot be
+# inferred are required; everything else gets a default.
+REQUIRED = ["date", "home_school", "away_school", "home_score", "away_score"]
+DEFAULTS = {"status": "final", "source": "import", "level": "varsity", "source_url": ""}
 STATUSES = ("final", "forfeit", "canceled", "postponed")
+
+ALIASES = {
+    "date": {"date", "game date", "date played", "played", "date of contest"},
+    "sport": {"sport", "activity"},
+    "season": {"season", "school year"},
+    "level": {"level", "team level", "division"},
+    "home_school": {"home school", "home team", "home", "host", "host school"},
+    "away_school": {
+        "away school",
+        "away team",
+        "away",
+        "visitor",
+        "visitor team",
+        "visiting team",
+    },
+    "home_score": {"home score", "home team score", "home runs", "home goals", "home points"},
+    "away_score": {
+        "away score",
+        "away team score",
+        "away runs",
+        "away goals",
+        "away points",
+        "visitor score",
+        "visiting team score",
+    },
+    "status": {"status", "game status"},
+    "source": {"source", "reported by", "report"},
+    "source_url": {"source url", "url", "link"},
+}
+
+
+def normalize_header(name):
+    return re.sub(r"[^a-z0-9]+", " ", (name or "").strip().lower()).strip()
+
+
+_FIELD_FOR_HEADER = {
+    normalize_header(alias): field for field, aliases in ALIASES.items() for alias in aliases
+}
+
+
+def canonicalize(row):
+    """Map whatever headers the export used onto our field names; ignore the rest."""
+    out = {}
+    for key, value in row.items():
+        field = _FIELD_FOR_HEADER.get(normalize_header(key))
+        if field:
+            out[field] = value
+    return out
 
 
 def load_json(path):
@@ -60,8 +101,15 @@ def build_games(rows, alignment, rule, alignment_path="data/alignment/2024-25.js
     problems = []
     games = []
     seen = set()
-    for source_file, line, row in rows:
+    for source_file, line, raw in rows:
         where = "%s line %d" % (source_file, line)
+        row = canonicalize(raw)
+        for field in ("sport", "season"):
+            if not (row.get(field) or "").strip():
+                row[field] = rule[field]
+        for field, default in DEFAULTS.items():
+            if not (row.get(field) or "").strip():
+                row[field] = default
         missing = [field for field in REQUIRED if not (row.get(field) or "").strip()]
         if missing:
             problems.append("%s: missing %s" % (where, ", ".join(missing)))

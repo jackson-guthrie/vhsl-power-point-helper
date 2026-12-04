@@ -193,6 +193,12 @@ class LoaderTest(unittest.TestCase):
         self.assertEqual(games[0]["home"], "a")
         self.assertFalse(games[0]["is_district"])
 
+    def test_missing_scores_are_named_in_the_error(self):
+        with self.assertRaises(ValueError) as caught:
+            build_games([self.row(home_score="", away_score="")], ALIGNMENT, RULE)
+        self.assertIn("home_score", str(caught.exception))
+        self.assertIn("away_score", str(caught.exception))
+
     def test_unknown_school_is_reported_with_a_fix(self):
         with self.assertRaises(ValueError) as caught:
             build_games([self.row(away_school="Echo")], ALIGNMENT, RULE)
@@ -205,6 +211,43 @@ class LoaderTest(unittest.TestCase):
             build_games(rows, ALIGNMENT, RULE)
         self.assertIn("status", str(caught.exception))
         self.assertIn("whole numbers", str(caught.exception))
+
+    def test_ad_export_headers_are_mapped(self):
+        # A realistic export: neither our names nor our column order.
+        raw = (
+            "export.csv",
+            2,
+            {
+                "Game Date": "2025-04-08",
+                "Home Team": "Alpha",
+                "Visitor": "Charlie",
+                "Home Score": "4",
+                "Visitor Score": "2",
+                "Notes": "",
+            },
+        )
+        game = build_games([raw], ALIGNMENT, RULE)[0]
+        self.assertEqual(game["home"], "a")
+        self.assertEqual(game["away"], "c")
+        self.assertEqual((game["home_score"], game["away_score"]), (4, 2))
+        self.assertEqual(game["status"], "final")     # defaulted
+        self.assertEqual(game["source"], "import")    # defaulted
+        self.assertEqual(game["level"], "varsity")    # defaulted
+
+    def test_five_column_csv_is_enough(self):
+        raw = (
+            "minimal.csv",
+            2,
+            {"date": "2025-04-08", "home": "Alpha", "away": "Bravo", "home runs": "3", "away runs": "1"},
+        )
+        game = build_games([raw], ALIGNMENT, RULE)[0]
+        self.assertEqual(game["sport"], "baseball")
+        self.assertEqual(game["season"], "2024-25")
+
+    def test_unrecognized_columns_are_ignored(self):
+        raw = ("x.csv", 2, {"date": "2025-04-08", "home": "Alpha", "away": "Bravo",
+                            "home score": "1", "away score": "0", "Attendance": "42"})
+        self.assertEqual(len(build_games([raw], ALIGNMENT, RULE)), 1)
 
     def test_duplicate_game_rejected(self):
         with self.assertRaises(ValueError) as caught:
