@@ -61,18 +61,20 @@ site/ + the `data` branch   <- one static page; the numbers live on their own br
 
 ### Where the data lives
 
-The code tree holds source only. `publish.py` force-pushes `ratings.json` and
-`games.ndjson` to an orphan `data` branch, and the page reads that branch over HTTPS
-(`site/config.js`). Two consequences: nightly refreshes never touch `main`, and a run that
-fails halfway cannot leave the repository half-written.
+The code tree holds source only. `make all` stages every slice into `site/data/` plus
+`index.json`; `publish.py` mirrors that directory onto an orphan `data` branch. The page
+reads the staged copy, which is what ships with the deploy, and the branch is the archive
+other tools can read. Nightly refreshes never touch `main`, and a run that fails halfway
+cannot leave the repository half-written.
 
-- Local: the page falls back to `site/data/ratings.json`, so `make serve` works offline.
+- Local: `make serve` reads `site/data/`, so it works offline.
 - CI: the `nightly` workflow runs `make all`, then `publish.py`; the deploy job ships
-  `site/`, which carries the same JSON as a fallback.
-- Publishing needs a **public** repo for `raw.githubusercontent.com` to serve the branch
-  anonymously. Until then the branch exists but 404s to the browser and every page uses
-  the local copy. Swap `VHSL_DATA_URL` for an R2/S3 URL if you would rather keep the repo
-  private and hold credentials in Actions secrets.
+  `site/`, which already carries the same JSON.
+- `publish.py` refuses to push when every slice has zero rated teams, so a broken source
+  cannot blank the live site.
+- Publishing over `raw.githubusercontent.com` needs a **public** repo. Until then the branch
+  exists (and is readable with a token) but 404s to the browser. Swap in an R2/S3 URL if you
+  would rather keep the repo private.
 
 - `data/alignment/<season>.json` — who is in Region 6B, their class and district.
 - `data/rules/<season>/<sport>/6B.json` — the point table, plus a `verified` flag and the

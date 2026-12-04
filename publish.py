@@ -1,8 +1,8 @@
-"""Publish generated data to the `data` branch.
+"""Publish the staged site data to the `data` branch.
 
-The code tree stays source only: ratings and games live on their own branch, which CI
-force-updates on every run and the site reads over HTTPS. That keeps nightly refreshes
-out of the main history, and means a bad run can never leave the code tree half-written.
+`site/data/` is already exactly what the page reads: one JSON per slice plus `index.json`.
+This mirrors that directory onto its own branch, so nightly refreshes stay out of the main
+history and a bad run can never leave the code tree half-written.
 
     python3 publish.py --dry-run      # show what would be published
     python3 publish.py                # commit to a temp repo and push to origin/data
@@ -17,22 +17,18 @@ import subprocess
 import sys
 import tempfile
 
-FILES = [
-    ("data/ratings/2024-25/baseball/6B.json", "ratings.json"),
-    ("data/games/2024-25/baseball.ndjson", "games.ndjson"),
-]
+SOURCE = "site/data"
 BRANCH = "data"
 
 
-def summarize(ratings_path):
-    with open(ratings_path, encoding="utf-8") as fh:
-        ratings = json.load(fh)
-    return "rated %d of %d %s teams from %d games (as of %s)" % (
-        ratings["rated_teams"],
-        ratings["member_teams"],
-        ratings["region"],
-        ratings["games_counted"],
-        ratings["as_of"],
+def summarize(index):
+    return "publishing %d slice%s: %s" % (
+        len(index["slices"]),
+        "" if len(index["slices"]) == 1 else "s",
+        ", ".join(
+            "%s %s (%d teams)" % (s["sport"], s["season"], s["rated_teams"])
+            for s in index["slices"]
+        ),
     )
 
 
@@ -43,12 +39,12 @@ def origin_url(repo="."):
     return result.stdout.strip()
 
 
-def publish(source_files, destination, branch=BRANCH, remote_url=None):
-    """Write the payload into `destination` and force-push it as an orphan commit."""
+def publish(source_dir, destination, branch=BRANCH, remote_url=None):
+    """Copy the staged tree into `destination` and force-push it as an orphan commit."""
     remote_url = remote_url or origin_url()
     os.makedirs(destination, exist_ok=True)
-    for path, name in source_files:
-        shutil.copyfile(path, os.path.join(destination, name))
+    for name in sorted(os.listdir(source_dir)):
+        shutil.copyfile(os.path.join(source_dir, name), os.path.join(destination, name))
 
     def git(*args):
         subprocess.run(["git", "-C", destination] + list(args), check=True, capture_output=True)
@@ -72,7 +68,7 @@ def publish(source_files, destination, branch=BRANCH, remote_url=None):
 
 
 def raw_url(owner="jackson-guthrie", repo="vhsl-power-point-helper", branch=BRANCH):
-    return "https://raw.githubusercontent.com/%s/%s/%s/ratings.json" % (owner, repo, branch)
+    return "https://raw.githubusercontent.com/%s/%s/%s/index.json" % (owner, repo, branch)
 
 
 def main(argv=None):
@@ -81,27 +77,36 @@ def main(argv=None):
     parser.add_argument("--out", default=None, help="write the payload here instead of pushing")
     args = parser.parse_args(argv)
 
-    missing = [path for path, _ in FILES if not os.path.exists(path)]
-    if missing:
-        print("nothing to publish: %s" % ", ".join(missing), file=sys.stderr)
+    index_path = os.path.join(SOURCE, "index.json")
+    if not os.path.exists(index_path):
+        print("nothing to publish: %s missing, run make all" % index_path, file=sys.stderr)
+        return 1
+    with open(index_path, encoding="utf-8") as fh:
+        index = json.load(fh)
+
+    # A force-push of an empty dataset would blank the site; a red run is the lesser evil.
+    if not any(slice_["rated_teams"] for slice_ in index["slices"]):
+        print("refusing to publish: every slice has zero rated teams", file=sys.stderr)
         return 1
 
-    print(summarize(FILES[0][0]))
+    print(summarize(index))
 
     if args.dry_run or args.out:
         destination = args.out or tempfile.mkdtemp(prefix="vhsl-data-")
-        for path, name in FILES:
-            shutil.copyfile(path, os.path.join(destination, name))
-        print("dry run: wrote %s to %s" % (", ".join(name for _, name in FILES), destination))
-        print("site reads %s" % raw_url())
+        os.makedirs(destination, exist_ok=True)
+        for name in sorted(os.listdir(SOURCE)):
+            shutil.copyfile(os.path.join(SOURCE, name), os.path.join(destination, name))
+        print("dry run: wrote %s to %s" % (", ".join(sorted(os.listdir(destination))), destination))
         return 0
 
     destination = tempfile.mkdtemp(prefix="vhsl-data-")
     try:
-        publish(FILES, destination)
+        publish(SOURCE, destination)
     except subprocess.CalledProcessError as error:
-        print("publish failed: %s" % (error.stderr or b"").decode("utf-8", "replace").strip(),
-              file=sys.stderr)
+        print(
+            "publish failed: %s" % (error.stderr or b"").decode("utf-8", "replace").strip(),
+            file=sys.stderr,
+        )
         return 1
     finally:
         shutil.rmtree(destination, ignore_errors=True)
