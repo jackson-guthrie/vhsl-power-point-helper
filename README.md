@@ -76,7 +76,8 @@ needs a redeploy.
   the workflow; the browser never sees it.
 - A slice is replaced rather than merged on each publish, so a team that leaves the region
   cannot linger in the table.
-- The old `data` branch is retired: it was the previous store, and nothing reads it now.
+- The old `data` branch held a JSON mirror of these numbers. It is gone: nothing read it once
+  the database was the store, and the files are reproducible with `make all`.
 
 
 - `data/alignment/<season>.json` — who is in Region 6B, their class and district. This is the
