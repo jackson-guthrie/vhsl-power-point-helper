@@ -1,0 +1,115 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "6D",
+  "class": 6,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "centreville",
+      "name": "Centreville",
+      "class": 6,
+      "region": "6D",
+      "district": "Concorde",
+      "aliases": []
+    },
+    {
+      "id": "chantilly",
+      "name": "Chantilly",
+      "class": 6,
+      "region": "6D",
+      "district": "Concorde",
+      "aliases": []
+    },
+    {
+      "id": "george-marshall",
+      "name": "George Marshall",
+      "class": 6,
+      "region": "6D",
+      "district": "Liberty",
+      "aliases": []
+    },
+    {
+      "id": "herndon",
+      "name": "Herndon",
+      "class": 6,
+      "region": "6D",
+      "district": "Liberty",
+      "aliases": []
+    },
+    {
+      "id": "james-madison",
+      "name": "James Madison",
+      "class": 6,
+      "region": "6D",
+      "district": "Concorde",
+      "aliases": []
+    },
+    {
+      "id": "langley",
+      "name": "Langley",
+      "class": 6,
+      "region": "6D",
+      "district": "Liberty",
+      "aliases": []
+    },
+    {
+      "id": "mclean",
+      "name": "McLean",
+      "class": 6,
+      "region": "6D",
+      "district": "Liberty",
+      "aliases": []
+    },
+    {
+      "id": "oakton",
+      "name": "Oakton",
+      "class": 6,
+      "region": "6D",
+      "district": "Concorde",
+      "aliases": []
+    },
+    {
+      "id": "south-lakes",
+      "name": "South Lakes",
+      "class": 6,
+      "region": "6D",
+      "district": "Concorde",
+      "aliases": []
+    },
+    {
+      "id": "wakefield",
+      "name": "Wakefield",
+      "class": 6,
+      "region": "6D",
+      "district": "Liberty",
+      "aliases": []
+    },
+    {
+      "id": "washington-liberty",
+      "name": "Washington-Liberty",
+      "class": 6,
+      "region": "6D",
+      "district": "Liberty",
+      "aliases": []
+    },
+    {
+      "id": "westfield",
+      "name": "Westfield",
+      "class": 6,
+      "region": "6D",
+      "district": "Concorde",
+      "aliases": []
+    },
+    {
+      "id": "yorktown",
+      "name": "Yorktown",
+      "class": 6,
+      "region": "6D",
+      "district": "Liberty",
+      "aliases": []
+    }
+  ]
+}

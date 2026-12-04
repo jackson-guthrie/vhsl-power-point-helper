@@ -1,0 +1,805 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "regions": {
+    "1B": [
+      {
+        "id": "luray",
+        "name": "Luray",
+        "wins": 4,
+        "losses": 7,
+        "district": "Bull Run"
+      }
+    ],
+    "2B": [
+      {
+        "id": "buckingham-county",
+        "name": "Buckingham County",
+        "wins": 7,
+        "losses": 4,
+        "district": "James River"
+      },
+      {
+        "id": "central-woodstock",
+        "name": "Central (Woodstock)",
+        "wins": 4,
+        "losses": 7,
+        "district": "Bull Run"
+      },
+      {
+        "id": "clarke-county",
+        "name": "Clarke County",
+        "wins": 3,
+        "losses": 7,
+        "district": "Bull Run"
+      },
+      {
+        "id": "fort-defiance",
+        "name": "Fort Defiance",
+        "wins": 6,
+        "losses": 6,
+        "district": "Shenandoah"
+      },
+      {
+        "id": "madison-county",
+        "name": "Madison County",
+        "wins": 4,
+        "losses": 6,
+        "district": "Bull Run"
+      },
+      {
+        "id": "page-county",
+        "name": "Page County",
+        "wins": 2,
+        "losses": 8,
+        "district": "Bull Run"
+      },
+      {
+        "id": "stonewall-jackson-shenandoah",
+        "name": "Stonewall Jackson",
+        "wins": 2,
+        "losses": 6,
+        "district": "Bull Run"
+      },
+      {
+        "id": "strasburg",
+        "name": "Strasburg",
+        "wins": 10,
+        "losses": 2,
+        "district": "Bull Run"
+      },
+      {
+        "id": "stuarts-draft",
+        "name": "Stuarts Draft",
+        "wins": 8,
+        "losses": 4,
+        "district": "Shenandoah"
+      }
+    ],
+    "3B": [
+      {
+        "id": "brentsville-district",
+        "name": "Brentsville District",
+        "wins": 4,
+        "losses": 7,
+        "district": "Northwestern"
+      },
+      {
+        "id": "culpeper-county",
+        "name": "Culpeper County",
+        "wins": 9,
+        "losses": 3,
+        "district": "Battlefield"
+      },
+      {
+        "id": "fauquier",
+        "name": "Fauquier",
+        "wins": 1,
+        "losses": 9,
+        "district": "Northwestern"
+      },
+      {
+        "id": "goochland",
+        "name": "Goochland",
+        "wins": 4,
+        "losses": 7,
+        "district": "Jefferson"
+      },
+      {
+        "id": "james-monroe",
+        "name": "James Monroe",
+        "wins": 4,
+        "losses": 7,
+        "district": "Battlefield"
+      },
+      {
+        "id": "kettle-run",
+        "name": "Kettle Run",
+        "wins": 9,
+        "losses": 2,
+        "district": "Northwestern"
+      },
+      {
+        "id": "manassas-park",
+        "name": "Manassas Park",
+        "wins": 1,
+        "losses": 9,
+        "district": "Northwestern"
+      },
+      {
+        "id": "meridian",
+        "name": "Meridian",
+        "wins": 5,
+        "losses": 5,
+        "district": "Northwestern"
+      },
+      {
+        "id": "skyline",
+        "name": "Skyline",
+        "wins": 7,
+        "losses": 4,
+        "district": "Northwestern"
+      },
+      {
+        "id": "warren-county",
+        "name": "Warren County",
+        "wins": 8,
+        "losses": 3,
+        "district": "Northwestern"
+      },
+      {
+        "id": "william-monroe",
+        "name": "William Monroe",
+        "wins": 2,
+        "losses": 8,
+        "district": "Valley"
+      }
+    ],
+    "4B": [
+      {
+        "id": "atlee",
+        "name": "Atlee",
+        "wins": 4,
+        "losses": 6,
+        "district": "Capital"
+      },
+      {
+        "id": "caroline",
+        "name": "Caroline",
+        "wins": 2,
+        "losses": 8,
+        "district": "Battlefield"
+      },
+      {
+        "id": "chancellor",
+        "name": "Chancellor",
+        "wins": 1,
+        "losses": 9,
+        "district": "Battlefield"
+      },
+      {
+        "id": "courtland",
+        "name": "Courtland",
+        "wins": 9,
+        "losses": 2,
+        "district": "Battlefield"
+      },
+      {
+        "id": "dinwiddie",
+        "name": "Dinwiddie",
+        "wins": 2,
+        "losses": 8,
+        "district": "Central"
+      },
+      {
+        "id": "eastern-view",
+        "name": "Eastern View",
+        "wins": 2,
+        "losses": 8,
+        "district": "Battlefield"
+      },
+      {
+        "id": "hanover",
+        "name": "Hanover",
+        "wins": 5,
+        "losses": 6,
+        "district": "Capital"
+      },
+      {
+        "id": "henrico",
+        "name": "Henrico",
+        "wins": 2,
+        "losses": 8,
+        "district": "Capital"
+      },
+      {
+        "id": "huguenot",
+        "name": "Huguenot",
+        "wins": 10,
+        "losses": 2,
+        "district": "Dominion"
+      },
+      {
+        "id": "king-george",
+        "name": "King George",
+        "wins": 6,
+        "losses": 5,
+        "district": "Battlefield"
+      },
+      {
+        "id": "louisa-county",
+        "name": "Louisa County",
+        "wins": 11,
+        "losses": 1,
+        "district": "Jefferson"
+      },
+      {
+        "id": "mechanicsville",
+        "name": "Mechanicsville",
+        "wins": 8,
+        "losses": 3,
+        "district": "Capital"
+      },
+      {
+        "id": "monacan",
+        "name": "Monacan",
+        "wins": 3,
+        "losses": 7,
+        "district": "Dominion"
+      },
+      {
+        "id": "patrick-henry-ashland",
+        "name": "Patrick Henry (Ashland)",
+        "wins": 2,
+        "losses": 8,
+        "district": "Capital"
+      },
+      {
+        "id": "powhatan",
+        "name": "Powhatan",
+        "wins": 2,
+        "losses": 8,
+        "district": "Dominion"
+      },
+      {
+        "id": "richmond-hs-for-the-arts",
+        "name": "Richmond HS for the Arts",
+        "wins": 1,
+        "losses": 9,
+        "district": "Dominion"
+      },
+      {
+        "id": "spotsylvania",
+        "name": "Spotsylvania",
+        "wins": 6,
+        "losses": 5,
+        "district": "Battlefield"
+      },
+      {
+        "id": "varina",
+        "name": "Varina",
+        "wins": 11,
+        "losses": 1,
+        "district": "Capital"
+      }
+    ],
+    "4C": [
+      {
+        "id": "broad-run",
+        "name": "Broad Run",
+        "wins": 4,
+        "losses": 6,
+        "district": "Catoctin"
+      },
+      {
+        "id": "dominion",
+        "name": "Dominion",
+        "wins": 2,
+        "losses": 8,
+        "district": "Dulles"
+      },
+      {
+        "id": "heritage-leesburg",
+        "name": "Heritage (Leesburg)",
+        "wins": 7,
+        "losses": 3,
+        "district": "Dulles"
+      },
+      {
+        "id": "loudoun-county",
+        "name": "Loudoun County",
+        "wins": 6,
+        "losses": 4,
+        "district": "Catoctin"
+      },
+      {
+        "id": "loudoun-valley",
+        "name": "Loudoun Valley",
+        "wins": 9,
+        "losses": 1,
+        "district": "Dulles"
+      },
+      {
+        "id": "park-view",
+        "name": "Park View",
+        "wins": 2,
+        "losses": 8,
+        "district": "Catoctin"
+      },
+      {
+        "id": "rock-ridge",
+        "name": "Rock Ridge",
+        "wins": 0,
+        "losses": 10,
+        "district": "Dulles"
+      },
+      {
+        "id": "tuscarora",
+        "name": "Tuscarora",
+        "wins": 3,
+        "losses": 7,
+        "district": "Dulles"
+      },
+      {
+        "id": "woodgrove",
+        "name": "Woodgrove",
+        "wins": 9,
+        "losses": 1,
+        "district": "Catoctin"
+      }
+    ],
+    "4D": [
+      {
+        "id": "james-wood",
+        "name": "James Wood",
+        "wins": 9,
+        "losses": 2,
+        "district": "Northwestern"
+      },
+      {
+        "id": "john-handley",
+        "name": "John Handley",
+        "wins": 5,
+        "losses": 5,
+        "district": "Northwestern"
+      },
+      {
+        "id": "liberty-bealeton",
+        "name": "Liberty (Bealeton)",
+        "wins": 3,
+        "losses": 7,
+        "district": "Northwestern"
+      },
+      {
+        "id": "millbrook",
+        "name": "Millbrook",
+        "wins": 4,
+        "losses": 6,
+        "district": "Northwestern"
+      },
+      {
+        "id": "sherando",
+        "name": "Sherando",
+        "wins": 10,
+        "losses": 0,
+        "district": "Northwestern"
+      }
+    ],
+    "5D": [
+      {
+        "id": "briar-woods",
+        "name": "Briar Woods",
+        "wins": 4,
+        "losses": 6,
+        "district": "Potomac"
+      },
+      {
+        "id": "freedom-south-riding",
+        "name": "Freedom (South Riding)",
+        "wins": 4,
+        "losses": 6,
+        "district": "Potomac"
+      },
+      {
+        "id": "john-champe",
+        "name": "John Champe",
+        "wins": 8,
+        "losses": 3,
+        "district": "Potomac"
+      },
+      {
+        "id": "lightridge",
+        "name": "Lightridge",
+        "wins": 9,
+        "losses": 1,
+        "district": "Potomac"
+      },
+      {
+        "id": "potomac-falls",
+        "name": "Potomac Falls",
+        "wins": 6,
+        "losses": 5,
+        "district": "Potomac"
+      },
+      {
+        "id": "riverside",
+        "name": "Riverside",
+        "wins": 2,
+        "losses": 8,
+        "district": "Potomac"
+      },
+      {
+        "id": "stone-bridge",
+        "name": "Stone Bridge",
+        "wins": 9,
+        "losses": 1,
+        "district": "Potomac"
+      },
+      {
+        "id": "riverbend",
+        "name": "Riverbend",
+        "wins": 8,
+        "losses": 3,
+        "district": "Commonwealth"
+      },
+      {
+        "id": "massaponax",
+        "name": "Massaponax",
+        "wins": 5,
+        "losses": 6,
+        "district": "Commonwealth"
+      }
+    ],
+    "6B": [
+      {
+        "id": "battlefield",
+        "name": "Battlefield",
+        "wins": 10,
+        "losses": 2,
+        "district": "Cedar Run"
+      },
+      {
+        "id": "brooke-point",
+        "name": "Brooke Point",
+        "wins": 11,
+        "losses": 1,
+        "district": "Commonwealth"
+      },
+      {
+        "id": "c-d-hylton",
+        "name": "C.D. Hylton",
+        "wins": 3,
+        "losses": 7,
+        "district": "Cardinal"
+      },
+      {
+        "id": "charles-colgan",
+        "name": "Charles Colgan",
+        "wins": 5,
+        "losses": 5,
+        "district": "Cardinal"
+      },
+      {
+        "id": "colonial-forge",
+        "name": "Colonial Forge",
+        "wins": 11,
+        "losses": 1,
+        "district": "Commonwealth"
+      },
+      {
+        "id": "forest-park",
+        "name": "Forest Park",
+        "wins": 4,
+        "losses": 6,
+        "district": "Cardinal"
+      },
+      {
+        "id": "freedom-woodbridge",
+        "name": "Freedom (Woodbridge)",
+        "wins": 0,
+        "losses": 10,
+        "district": "Cardinal"
+      },
+      {
+        "id": "gainesville",
+        "name": "Gainesville",
+        "wins": 6,
+        "losses": 5,
+        "district": "Cedar Run"
+      },
+      {
+        "id": "gar-field",
+        "name": "Gar-Field",
+        "wins": 8,
+        "losses": 3,
+        "district": "Cardinal"
+      },
+      {
+        "id": "hartwood",
+        "name": "Hartwood",
+        "wins": 2,
+        "losses": 8,
+        "district": "Commonwealth"
+      },
+      {
+        "id": "independence",
+        "name": "Independence",
+        "wins": 5,
+        "losses": 6,
+        "district": "Cedar Run"
+      },
+      {
+        "id": "mountain-view",
+        "name": "Mountain View",
+        "wins": 3,
+        "losses": 7,
+        "district": "Commonwealth"
+      },
+      {
+        "id": "north-stafford",
+        "name": "North Stafford",
+        "wins": 0,
+        "losses": 10,
+        "district": "Commonwealth"
+      },
+      {
+        "id": "osbourn",
+        "name": "Osbourn",
+        "wins": 5,
+        "losses": 5,
+        "district": "Cedar Run"
+      },
+      {
+        "id": "osbourn-park",
+        "name": "Osbourn Park",
+        "wins": 1,
+        "losses": 9,
+        "district": "Cedar Run"
+      },
+      {
+        "id": "patriot",
+        "name": "Patriot",
+        "wins": 5,
+        "losses": 5,
+        "district": "Cedar Run"
+      },
+      {
+        "id": "potomac",
+        "name": "Potomac",
+        "wins": 3,
+        "losses": 7,
+        "district": "Cardinal"
+      },
+      {
+        "id": "stafford",
+        "name": "Stafford",
+        "wins": 7,
+        "losses": 4,
+        "district": "Commonwealth"
+      },
+      {
+        "id": "unity-reed",
+        "name": "Unity Reed",
+        "wins": 1,
+        "losses": 9,
+        "district": "Cedar Run"
+      },
+      {
+        "id": "woodbridge",
+        "name": "Woodbridge",
+        "wins": 9,
+        "losses": 1,
+        "district": "Cardinal"
+      }
+    ],
+    "6C": [
+      {
+        "id": "alexandria-city",
+        "name": "Alexandria City",
+        "wins": 7,
+        "losses": 3,
+        "district": "Patriot"
+      },
+      {
+        "id": "annandale",
+        "name": "Annandale",
+        "wins": 4,
+        "losses": 6,
+        "district": "National"
+      },
+      {
+        "id": "c-g-woodson",
+        "name": "C.G. Woodson",
+        "wins": 2,
+        "losses": 8,
+        "district": "Patriot"
+      },
+      {
+        "id": "fairfax",
+        "name": "Fairfax",
+        "wins": 1,
+        "losses": 9,
+        "district": "Patriot"
+      },
+      {
+        "id": "falls-church",
+        "name": "Falls Church",
+        "wins": 6,
+        "losses": 5,
+        "district": "National"
+      },
+      {
+        "id": "hayfield",
+        "name": "Hayfield",
+        "wins": 5,
+        "losses": 5,
+        "district": "National"
+      },
+      {
+        "id": "james-robinson",
+        "name": "James Robinson",
+        "wins": 4,
+        "losses": 6,
+        "district": "Patriot"
+      },
+      {
+        "id": "john-r-lewis",
+        "name": "John R. Lewis",
+        "wins": 4,
+        "losses": 6,
+        "district": "National"
+      },
+      {
+        "id": "justice",
+        "name": "Justice",
+        "wins": 1,
+        "losses": 9,
+        "district": "National"
+      },
+      {
+        "id": "lake-braddock",
+        "name": "Lake Braddock",
+        "wins": 3,
+        "losses": 7,
+        "district": "Patriot"
+      },
+      {
+        "id": "mount-vernon",
+        "name": "Mount Vernon",
+        "wins": 8,
+        "losses": 3,
+        "district": "National"
+      },
+      {
+        "id": "south-county",
+        "name": "South County",
+        "wins": 11,
+        "losses": 1,
+        "district": "Patriot"
+      },
+      {
+        "id": "thomas-edison",
+        "name": "Thomas Edison",
+        "wins": 3,
+        "losses": 7,
+        "district": "National"
+      },
+      {
+        "id": "thomas-jefferson-sandt",
+        "name": "Thomas Jefferson S&amp;T",
+        "wins": 1,
+        "losses": 6,
+        "district": "National"
+      },
+      {
+        "id": "west-potomac",
+        "name": "West Potomac",
+        "wins": 6,
+        "losses": 4,
+        "district": "Patriot"
+      },
+      {
+        "id": "west-springfield",
+        "name": "West Springfield",
+        "wins": 8,
+        "losses": 2,
+        "district": "Patriot"
+      }
+    ],
+    "6D": [
+      {
+        "id": "centreville",
+        "name": "Centreville",
+        "wins": 5,
+        "losses": 5,
+        "district": "Concorde"
+      },
+      {
+        "id": "chantilly",
+        "name": "Chantilly",
+        "wins": 3,
+        "losses": 7,
+        "district": "Concorde"
+      },
+      {
+        "id": "george-marshall",
+        "name": "George Marshall",
+        "wins": 5,
+        "losses": 6,
+        "district": "Liberty"
+      },
+      {
+        "id": "herndon",
+        "name": "Herndon",
+        "wins": 0,
+        "losses": 10,
+        "district": "Liberty"
+      },
+      {
+        "id": "james-madison",
+        "name": "James Madison",
+        "wins": 8,
+        "losses": 3,
+        "district": "Concorde"
+      },
+      {
+        "id": "langley",
+        "name": "Langley",
+        "wins": 8,
+        "losses": 2,
+        "district": "Liberty"
+      },
+      {
+        "id": "mclean",
+        "name": "McLean",
+        "wins": 4,
+        "losses": 6,
+        "district": "Liberty"
+      },
+      {
+        "id": "oakton",
+        "name": "Oakton",
+        "wins": 11,
+        "losses": 0,
+        "district": "Concorde"
+      },
+      {
+        "id": "south-lakes",
+        "name": "South Lakes",
+        "wins": 10,
+        "losses": 1,
+        "district": "Concorde"
+      },
+      {
+        "id": "wakefield",
+        "name": "Wakefield",
+        "wins": 3,
+        "losses": 7,
+        "district": "Liberty"
+      },
+      {
+        "id": "washington-liberty",
+        "name": "Washington-Liberty",
+        "wins": 6,
+        "losses": 5,
+        "district": "Liberty"
+      },
+      {
+        "id": "westfield",
+        "name": "Westfield",
+        "wins": 7,
+        "losses": 3,
+        "district": "Concorde"
+      },
+      {
+        "id": "yorktown",
+        "name": "Yorktown",
+        "wins": 6,
+        "losses": 5,
+        "district": "Liberty"
+      }
+    ]
+  }
+}

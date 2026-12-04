@@ -1,0 +1,139 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "6C",
+  "class": 6,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "alexandria-city",
+      "name": "Alexandria City",
+      "class": 6,
+      "region": "6C",
+      "district": "Patriot",
+      "aliases": []
+    },
+    {
+      "id": "annandale",
+      "name": "Annandale",
+      "class": 6,
+      "region": "6C",
+      "district": "National",
+      "aliases": []
+    },
+    {
+      "id": "c-g-woodson",
+      "name": "C.G. Woodson",
+      "class": 6,
+      "region": "6C",
+      "district": "Patriot",
+      "aliases": []
+    },
+    {
+      "id": "fairfax",
+      "name": "Fairfax",
+      "class": 6,
+      "region": "6C",
+      "district": "Patriot",
+      "aliases": []
+    },
+    {
+      "id": "falls-church",
+      "name": "Falls Church",
+      "class": 6,
+      "region": "6C",
+      "district": "National",
+      "aliases": []
+    },
+    {
+      "id": "hayfield",
+      "name": "Hayfield",
+      "class": 6,
+      "region": "6C",
+      "district": "National",
+      "aliases": []
+    },
+    {
+      "id": "james-robinson",
+      "name": "James Robinson",
+      "class": 6,
+      "region": "6C",
+      "district": "Patriot",
+      "aliases": []
+    },
+    {
+      "id": "john-r-lewis",
+      "name": "John R. Lewis",
+      "class": 6,
+      "region": "6C",
+      "district": "National",
+      "aliases": []
+    },
+    {
+      "id": "justice",
+      "name": "Justice",
+      "class": 6,
+      "region": "6C",
+      "district": "National",
+      "aliases": []
+    },
+    {
+      "id": "lake-braddock",
+      "name": "Lake Braddock",
+      "class": 6,
+      "region": "6C",
+      "district": "Patriot",
+      "aliases": []
+    },
+    {
+      "id": "mount-vernon",
+      "name": "Mount Vernon",
+      "class": 6,
+      "region": "6C",
+      "district": "National",
+      "aliases": []
+    },
+    {
+      "id": "south-county",
+      "name": "South County",
+      "class": 6,
+      "region": "6C",
+      "district": "Patriot",
+      "aliases": []
+    },
+    {
+      "id": "thomas-edison",
+      "name": "Thomas Edison",
+      "class": 6,
+      "region": "6C",
+      "district": "National",
+      "aliases": []
+    },
+    {
+      "id": "thomas-jefferson-sandt",
+      "name": "Thomas Jefferson S&amp;T",
+      "class": 6,
+      "region": "6C",
+      "district": "National",
+      "aliases": []
+    },
+    {
+      "id": "west-potomac",
+      "name": "West Potomac",
+      "class": 6,
+      "region": "6C",
+      "district": "Patriot",
+      "aliases": []
+    },
+    {
+      "id": "west-springfield",
+      "name": "West Springfield",
+      "class": 6,
+      "region": "6C",
+      "district": "Patriot",
+      "aliases": []
+    }
+  ]
+}
