@@ -11,13 +11,18 @@ INBOX ?= data/inbox/$(SPORT)
 GAMES ?= data/games/$(SEASON)/$(SPORT).ndjson
 RATINGS ?= data/ratings/$(SEASON)/$(SPORT)/$(REGION).json
 
-.PHONY: all fetch ingest rate site serve test clean publish publish-dry demo football
+.PHONY: all fetch merge ingest rate site serve test clean publish publish-dry demo football
 
-all: ingest site
+all: merge ingest site
 
 # Reads novasportslive.com, which permits crawling (see ingest/sources.json).
 fetch:
 	$(PY) -m ingest.adapters.novasportslive --season $(SEASON) --limit 75
+	$(MAKE) merge
+
+# Picks one row per game across every source in raw/, recording disagreements.
+merge:
+	$(PY) -m ingest.reconcile --inbox $(INBOX) --precedence ad-export novasportslive
 
 ingest:
 	$(PY) -m ingest.load --alignment $(ALIGNMENT) --rules $(RULES) \

@@ -7,6 +7,20 @@ Two things live here.
 Reads `data/inbox/*.csv` and writes canonical games. This is how data arrives today, and
 it is the path a scorekeeper or AD uses. See `data/inbox/README.md`.
 
+## 1a. `reconcile.py` — the seam that keeps one source from owning the pipeline
+
+No single permitted source covers every sport, so nothing downstream may assume one does.
+Each adapter writes `data/inbox/<sport>/raw/<source>.csv`; `reconcile.py` picks one row
+per game by an explicit precedence order and records disagreements in
+`data/conflicts.json` rather than silently resolving them:
+
+```
+python3 -m ingest.reconcile --inbox data/inbox/football --precedence ad-export novasportslive
+```
+
+The merged result is `<inbox>/games.csv`, which is all `load.py` ever sees. Adding a
+second source is a CSV drop plus one name in the precedence list, not a code change.
+
 ## 2. `permissions.py` — the door that is locked
 
 No adapter exists, and this module is why that is enforced rather than remembered. Any

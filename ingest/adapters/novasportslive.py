@@ -146,8 +146,9 @@ def main(argv=None):
                 "source_url": page["url"],
             }
 
-    os.makedirs(args.inbox, exist_ok=True)
-    out = os.path.join(args.inbox, "%s.csv" % args.season)
+    raw_dir = os.path.join(args.inbox, "raw")
+    os.makedirs(raw_dir, exist_ok=True)
+    out = os.path.join(raw_dir, "novasportslive.csv")
     with open(out, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=HEADER)
         writer.writeheader()
