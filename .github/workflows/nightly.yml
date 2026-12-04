@@ -54,6 +54,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # A fresh clone has no labels, and the alert failing is worse than the failure.
+          gh label create pipeline-alert --color B60205 --description "nightly pipeline failure" 2>/dev/null || true
           title="Nightly pipeline failed"
           body="Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           existing=$(gh issue list --label pipeline-alert --state open --json number --jq '.[0].number')
