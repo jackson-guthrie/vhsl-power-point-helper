@@ -44,6 +44,10 @@ MONTHS = {
 }
 
 
+def slugify(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
 def norm(name):
     text = (name or "").lower()
     for suffix in SUFFIXES:
@@ -97,6 +101,11 @@ def main(argv=None):
     parser.add_argument("--alignment", nargs="+", default=None)
     parser.add_argument("--inbox", default="data/inbox/football")
     parser.add_argument("--limit", type=int, default=40)
+    parser.add_argument(
+        "--alignment-out",
+        default=None,
+        help="where to register opponents outside coverage; defaults to <season>-scraped.json",
+    )
     args = parser.parse_args(argv)
 
     season_path = args.teams or "data/arbiter/%s-teams.json" % args.season
@@ -120,6 +129,22 @@ def main(argv=None):
                 for alias in school.get("aliases", []):
                     index.setdefault(norm(alias), school["id"])
 
+    alignment_out = args.alignment_out or "data/alignment/%s-scraped.json" % args.season
+    known_ids, new_schools = set(), []
+    if os.path.exists(alignment_out):
+        with open(alignment_out, encoding="utf-8") as fh:
+            known_ids = {school["id"] for school in json.load(fh)["schools"]}
+
+    def register(school_id, name, why):
+        """A school we have results for but no class for: enough to keep its games."""
+        if school_id in known_ids:
+            return
+        known_ids.add(school_id)
+        new_schools.append(
+            {"id": school_id, "name": name, "class": None, "region": None,
+             "district": None, "aliases": [], "note": why}
+        )
+
     rows, unresolved, fetched = {}, set(), 0
     for entry in resolved[: args.limit]:
         team_id = entry.get("football_varsity_team_id")
@@ -131,8 +156,12 @@ def main(argv=None):
         for date, is_home, opponent, team_score, opponent_score in parse_rows(html, start_year):
             other = index.get(norm(opponent)) or index.get(ALIASES.get(norm(opponent), ""))
             if not other:
+                # Outside the region: keep the game, mark the school as unresolved so its
+                # own record is never mistaken for a complete one.
+                other = slugify(opponent)
+                index[norm(opponent)] = other
+                register(other, opponent, "outside region coverage; its own record is unknown")
                 unresolved.add(opponent)
-                continue
             home = entry["school"] if is_home else other
             away = other if is_home else entry["school"]
             home_score = team_score if is_home else opponent_score
@@ -160,7 +189,27 @@ def main(argv=None):
         for key in sorted(rows):
             writer.writerow(rows[key])
 
+    # A team whose page we crawled needs an entry of its own, or its games have no home.
+    for entry in resolved[: args.limit]:
+        if entry.get("football_varsity_team_id"):
+            register(
+                entry["school"],
+                entry.get("arbiter_name") or entry["school"],
+                "crawled for results; class and region not established",
+            )
+    if new_schools:
+        payload = {"season": args.season, "sport": "football", "schools": []}
+        if os.path.exists(alignment_out):
+            with open(alignment_out, encoding="utf-8") as fh:
+                payload = json.load(fh)
+        payload["schools"].extend(new_schools)
+        with open(alignment_out, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, indent=2)
+            fh.write("\n")
+
     print("read %d team pages, wrote %d games to %s" % (fetched, len(rows), out))
+    if new_schools:
+        print("registered %d schools in %s" % (len(new_schools), alignment_out))
     if unresolved:
         print("unmatched opponents (%d): %s" % (len(unresolved), ", ".join(sorted(unresolved)[:12])))
     return 0

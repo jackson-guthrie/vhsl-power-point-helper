@@ -14,7 +14,8 @@ Runs on Python's standard library alone. No dependencies, no server, no database
 ```bash
 make all      # merge sources -> ingest -> rate -> stage site/data + index.json
 make serve    # builds, then serves site/ at http://localhost:8000
-make test     # 44 tests, no network
+make test     # 45 tests, no network
+make check    # re-rate 2026-10-23 and compare to the region's own sheet
 make teams    # re-resolve school -> Arbiter ids (once a season)
 ```
 

@@ -4,6 +4,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-08-13,football,2026-27,varsity,john-champe,gainesville,35,35,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/9256533
 2026-08-19,football,2026-27,varsity,freedom-woodbridge,john-r-lewis,14,14,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
 2026-08-20,football,2026-27,varsity,west-springfield,colonial-forge,7,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630401
+2026-08-21,football,2026-27,varsity,john-marshall,israel-charles-norcom-high-school,0,14,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-08-28,football,2026-27,varsity,brooke-point,king-george,60,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630107
 2026-08-28,football,2026-27,varsity,c-d-hylton,freedom-south-riding,12,26,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630122
 2026-08-28,football,2026-27,varsity,colonial-forge,hartwood,38,14,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/11558325
@@ -17,6 +18,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-08-28,football,2026-27,varsity,westfield,patriot,36,33,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635789
 2026-08-28,football,2026-27,varsity,woodbridge,stafford,15,16,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7308763
 2026-08-28,football,2026-27,varsity,woodgrove,independence,42,13,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/8276713
+2026-08-29,football,2026-27,varsity,john-marshall,menchville-high-school,24,62,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-09-03,football,2026-27,varsity,annandale,freedom-woodbridge,41,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
 2026-09-03,football,2026-27,varsity,battlefield,mountain-view,18,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635440
 2026-09-03,football,2026-27,varsity,charles-colgan,brooke-point,6,48,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630107
@@ -40,6 +42,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-09-10,football,2026-27,varsity,south-lakes,battlefield,34,12,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7530741
 2026-09-10,football,2026-27,varsity,stafford,osbourn-park,53,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7308763
 2026-09-11,football,2026-27,varsity,potomac,king-george,6,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635826
+2026-09-12,football,2026-27,varsity,john-marshall,armstrong-high-school,0,49,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-09-18,football,2026-27,varsity,battlefield,gar-field,38,23,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7530741
 2026-09-18,football,2026-27,varsity,broad-run,charles-colgan,36,27,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630190
 2026-09-18,football,2026-27,varsity,brooke-point,spotsylvania,32,14,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630107
@@ -50,6 +53,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-09-18,football,2026-27,varsity,oakton,colonial-forge,32,23,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630401
 2026-09-18,football,2026-27,varsity,osbourn,potomac,33,12,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635736
 2026-09-18,football,2026-27,varsity,unity-reed,c-d-hylton,0,21,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/9323602
+2026-09-25,football,2026-27,varsity,atlantic-shores-christian-school,john-marshall,49,6,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-09-25,football,2026-27,varsity,battlefield,independence,35,21,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/8276713
 2026-09-25,football,2026-27,varsity,c-d-hylton,woodbridge,0,51,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630122
 2026-09-25,football,2026-27,varsity,freedom-woodbridge,gar-field,0,62,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
@@ -69,8 +73,9 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-10-02,football,2026-27,varsity,osbourn-park,patriot,7,56,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635741
 2026-10-02,football,2026-27,varsity,potomac,c-d-hylton,36,21,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630122
 2026-10-02,football,2026-27,varsity,riverbend,hartwood,48,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/11558325
-2026-10-02,football,2026-27,varsity,woodbridge,john-marshall,22,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7487389
+2026-10-02,football,2026-27,varsity,woodbridge,john-marshall,22,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-09,football,2026-27,varsity,brooke-point,colonial-forge,34,40,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630107
+2026-10-09,football,2026-27,varsity,charles-city-county-high-school,john-marshall,0,42,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-09,football,2026-27,varsity,freedom-woodbridge,charles-colgan,0,41,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
 2026-10-09,football,2026-27,varsity,gar-field,potomac,42,14,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635826
 2026-10-09,football,2026-27,varsity,north-stafford,massaponax,6,42,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635669
@@ -84,6 +89,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-10-16,football,2026-27,varsity,colonial-forge,riverbend,29,16,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630401
 2026-10-16,football,2026-27,varsity,freedom-woodbridge,woodbridge,0,58,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
 2026-10-16,football,2026-27,varsity,gar-field,forest-park,14,13,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7633534
+2026-10-16,football,2026-27,varsity,granby-high-school,john-marshall,25,6,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-16,football,2026-27,varsity,hartwood,brooke-point,7,42,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/11558325
 2026-10-16,football,2026-27,varsity,massaponax,stafford,0,43,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7308763
 2026-10-16,football,2026-27,varsity,mountain-view,north-stafford,34,28,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635669
@@ -96,6 +102,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-10-23,football,2026-27,varsity,colonial-forge,mountain-view,35,6,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635440
 2026-10-23,football,2026-27,varsity,gainesville,osbourn,23,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635736
 2026-10-23,football,2026-27,varsity,independence,patriot,38,39,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/8276713
+2026-10-23,football,2026-27,varsity,john-randolph-tucker-high-school,john-marshall,6,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-23,football,2026-27,varsity,north-stafford,hartwood,24,47,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/11558325
 2026-10-23,football,2026-27,varsity,potomac,freedom-woodbridge,30,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
 2026-10-23,football,2026-27,varsity,riverbend,stafford,40,30,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7308763
@@ -109,6 +116,8 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-10-30,football,2026-27,varsity,stafford,north-stafford,43,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635669
 2026-10-30,football,2026-27,varsity,unity-reed,osbourn-park,28,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635741
 2026-10-30,football,2026-27,varsity,woodbridge,potomac,28,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635826
+2026-10-31,football,2026-27,varsity,john-marshall,hewlett-sports-academy,0,22,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
+2026-11-05,football,2026-27,varsity,mechanicsville,john-marshall,48,6,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-11-06,football,2026-27,varsity,charles-colgan,potomac,41,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635826
 2026-11-06,football,2026-27,varsity,forest-park,c-d-hylton,33,13,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630122
 2026-11-06,football,2026-27,varsity,gar-field,woodbridge,7,9,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635163

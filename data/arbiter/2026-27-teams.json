@@ -162,6 +162,14 @@
       "address": "0.8; } Hartwood High School 555 Stafford Plaza Drive Fredericksburg, VA 22406",
       "football_varsity_team_id": "11558325",
       "sports": 22
+    },
+    {
+      "school": "john-marshall",
+      "arbiter_name": "John Marshall High School",
+      "entity_id": "11375",
+      "address": "4225 Old Brook Rd Richmond, VA 23227-3803",
+      "football_varsity_team_id": "7536614",
+      "sports": 18
     }
   ],
   "problems": []

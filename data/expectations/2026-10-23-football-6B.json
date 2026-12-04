@@ -1,0 +1,30 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "6B",
+  "as_of": "2026-10-23",
+  "source": "2026 Region 6B Powerpoints 10.23.pdf (region-published sheet)",
+  "note": "The region's own numbers for that date. Used only to check our arithmetic, never as input.",
+  "ratings": {
+    "colonial-forge": 32.89,
+    "brooke-point": 32.00,
+    "battlefield": 31.38,
+    "stafford": 29.13,
+    "woodbridge": 28.75,
+    "gar-field": 28.38,
+    "patriot": 27.13,
+    "independence": 26.88,
+    "gainesville": 25.38,
+    "charles-colgan": 24.38,
+    "osbourn": 24.00,
+    "hartwood": 22.22,
+    "potomac": 22.00,
+    "forest-park": 21.88,
+    "mountain-view": 21.75,
+    "c-d-hylton": 20.88,
+    "osbourn-park": 19.63,
+    "north-stafford": 19.63,
+    "unity-reed": 18.13,
+    "freedom-woodbridge": 18.00
+  }
+}

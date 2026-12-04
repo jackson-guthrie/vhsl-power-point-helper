@@ -1042,6 +1042,78 @@
       "district": null,
       "aliases": [],
       "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "israel-charles-norcom-high-school",
+      "name": "Israel Charles Norcom High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "outside region coverage; its own record is unknown"
+    },
+    {
+      "id": "menchville-high-school",
+      "name": "Menchville High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "outside region coverage; its own record is unknown"
+    },
+    {
+      "id": "armstrong-high-school",
+      "name": "Armstrong High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "outside region coverage; its own record is unknown"
+    },
+    {
+      "id": "atlantic-shores-christian-school",
+      "name": "Atlantic Shores Christian School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "outside region coverage; its own record is unknown"
+    },
+    {
+      "id": "charles-city-county-high-school",
+      "name": "Charles City County High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "outside region coverage; its own record is unknown"
+    },
+    {
+      "id": "granby-high-school",
+      "name": "Granby High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "outside region coverage; its own record is unknown"
+    },
+    {
+      "id": "john-randolph-tucker-high-school",
+      "name": "John Randolph Tucker High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "outside region coverage; its own record is unknown"
+    },
+    {
+      "id": "hewlett-sports-academy",
+      "name": "Hewlett Sports Academy",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "outside region coverage; its own record is unknown"
     }
   ]
 }

@@ -57,6 +57,9 @@ publish: site
 publish-dry: site
 	$(PY) publish.py --dry-run
 
+check:
+	$(PY) tools/check_snapshot.py --expect data/expectations/2026-10-23-football-6B.json
+
 test:
 	$(PY) -m unittest discover -s tests -t . -v
 

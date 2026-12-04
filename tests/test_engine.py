@@ -195,6 +195,14 @@ class RateTest(unittest.TestCase):
         self.assertEqual(before["record"], {"wins": 1, "losses": 0, "ties": 0})
         self.assertEqual(after["record"], {"wins": 1, "losses": 1, "ties": 0})
 
+    def test_opponent_with_a_partial_season_is_flagged(self):
+        """A one-sided record is a floor, not a total: the flag has to fire."""
+        rule = dict(RULE, counted_games_limit=10)
+        games = [game("a", "b", 7, 0), game("b", "c", 7, 0)]
+        teams = {t["name"]: t for t in rate(games, ALIGNMENT, rule)["teams"]}
+        self.assertTrue(teams["Alpha"]["breakdown"][0]["opponent_unresolved"])
+        self.assertTrue(teams["Alpha"]["provisional"])
+
     def test_equal_ratings_are_flagged_as_tied(self):
         games = [
             game("a", "d", 1, 0, is_district=False),

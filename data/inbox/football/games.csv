@@ -4,6 +4,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-08-13,football,2026-27,varsity,john-champe,gainesville,35,35,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/9256533
 2026-08-19,football,2026-27,varsity,freedom-woodbridge,john-r-lewis,14,14,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
 2026-08-20,football,2026-27,varsity,west-springfield,colonial-forge,7,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630401
+2026-08-21,football,2026-27,varsity,john-marshall,israel-charles-norcom-high-school,0,14,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-08-28,football,2026-27,varsity,alexandria-city,lake-braddock,21,7,final,novasportslive,https://www.novasportslive.com/teams/alexandria-city
 2026-08-28,football,2026-27,varsity,bishop-o-x27-connell,washington-liberty,21,35,final,novasportslive,https://www.novasportslive.com/teams/washington-liberty
 2026-08-28,football,2026-27,varsity,broad-run,briar-woods,0,38,final,novasportslive,https://www.novasportslive.com/teams/briar-woods
@@ -47,6 +48,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-08-28,football,2026-27,varsity,woodgrove,independence,42,13,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/8276713
 2026-08-28,football,2026-27,varsity,yorktown,south-lakes,21,43,final,novasportslive,https://www.novasportslive.com/teams/yorktown
 2026-08-29,football,2026-27,varsity,john-handley,eastern-view,34,14,final,novasportslive,https://www.novasportslive.com/teams/eastern-view
+2026-08-29,football,2026-27,varsity,john-marshall,menchville-high-school,24,62,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-09-03,football,2026-27,varsity,annandale,freedom-woodbridge,41,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
 2026-09-03,football,2026-27,varsity,battlefield,mountain-view,18,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635440
 2026-09-03,football,2026-27,varsity,brentsville-district,briar-woods,35,21,final,novasportslive,https://www.novasportslive.com/teams/briar-woods
@@ -126,6 +128,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-09-11,football,2026-27,varsity,james-wood,culpeper-county,48,7,final,novasportslive,https://www.novasportslive.com/teams/culpeper-county
 2026-09-11,football,2026-27,varsity,massaponax,riverbend,25,40,final,novasportslive,https://www.novasportslive.com/teams/massaponax
 2026-09-11,football,2026-27,varsity,potomac,king-george,6,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635826
+2026-09-12,football,2026-27,varsity,john-marshall,armstrong-high-school,0,49,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-09-17,football,2026-27,varsity,highland-springs,south-county,28,7,final,novasportslive,https://www.novasportslive.com/teams/south-county
 2026-09-18,football,2026-27,varsity,battlefield,gar-field,38,23,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7530741
 2026-09-18,football,2026-27,varsity,briar-woods,herndon,40,15,final,novasportslive,https://www.novasportslive.com/teams/herndon
@@ -164,6 +167,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-09-18,football,2026-27,varsity,washington-liberty,westfield,29,36,final,novasportslive,https://www.novasportslive.com/teams/washington-liberty
 2026-09-18,football,2026-27,varsity,west-potomac,south-lakes,6,28,final,novasportslive,https://www.novasportslive.com/teams/west-potomac
 2026-09-25,football,2026-27,varsity,alexandria-city,c-g-woodson,17,13,final,novasportslive,https://www.novasportslive.com/teams/alexandria-city
+2026-09-25,football,2026-27,varsity,atlantic-shores-christian-school,john-marshall,49,6,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-09-25,football,2026-27,varsity,battlefield,independence,35,21,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/8276713
 2026-09-25,football,2026-27,varsity,c-d-hylton,woodbridge,0,51,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630122
 2026-09-25,football,2026-27,varsity,caroline,chancellor,19,26,final,novasportslive,https://www.novasportslive.com/teams/caroline
@@ -231,11 +235,12 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-10-02,football,2026-27,varsity,wakefield,washington-liberty,0,30,final,novasportslive,https://www.novasportslive.com/teams/washington-liberty
 2026-10-02,football,2026-27,varsity,west-springfield,c-g-woodson,28,0,final,novasportslive,https://www.novasportslive.com/teams/west-springfield
 2026-10-02,football,2026-27,varsity,westfield,lake-braddock,35,10,final,novasportslive,https://www.novasportslive.com/teams/westfield
-2026-10-02,football,2026-27,varsity,woodbridge,john-marshall,22,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7487389
+2026-10-02,football,2026-27,varsity,woodbridge,john-marshall,22,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-02,football,2026-27,varsity,yorktown,george-marshall,3,0,final,novasportslive,https://www.novasportslive.com/teams/george-marshall
 2026-10-09,football,2026-27,varsity,brooke-point,colonial-forge,34,40,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7630107
 2026-10-09,football,2026-27,varsity,c-g-woodson,lake-braddock,14,28,final,novasportslive,https://www.novasportslive.com/teams/lake-braddock
 2026-10-09,football,2026-27,varsity,centreville,chantilly,24,0,final,novasportslive,https://www.novasportslive.com/teams/chantilly
+2026-10-09,football,2026-27,varsity,charles-city-county-high-school,john-marshall,0,42,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-09,football,2026-27,varsity,culpeper-county,chancellor,37,27,final,novasportslive,https://www.novasportslive.com/teams/culpeper-county
 2026-10-09,football,2026-27,varsity,dominion,tuscarora,21,60,final,novasportslive,https://www.novasportslive.com/teams/dominion
 2026-10-09,football,2026-27,varsity,eastern-view,caroline,14,20,final,novasportslive,https://www.novasportslive.com/teams/eastern-view
@@ -283,6 +288,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-10-16,football,2026-27,varsity,freedom-woodbridge,woodbridge,0,58,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7771527
 2026-10-16,football,2026-27,varsity,gar-field,forest-park,14,13,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7633534
 2026-10-16,football,2026-27,varsity,george-marshall,mclean,31,17,final,novasportslive,https://www.novasportslive.com/teams/george-marshall
+2026-10-16,football,2026-27,varsity,granby-high-school,john-marshall,25,6,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-16,football,2026-27,varsity,hanover,varina,14,55,final,novasportslive,https://www.novasportslive.com/teams/varina
 2026-10-16,football,2026-27,varsity,hartwood,brooke-point,7,42,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/11558325
 2026-10-16,football,2026-27,varsity,heritage-leesburg,dominion,50,12,final,novasportslive,https://www.novasportslive.com/teams/dominion
@@ -324,6 +330,7 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-10-23,football,2026-27,varsity,james-monroe,culpeper-county,18,38,final,novasportslive,https://www.novasportslive.com/teams/culpeper-county
 2026-10-23,football,2026-27,varsity,james-robinson,alexandria-city,24,21,final,novasportslive,https://www.novasportslive.com/teams/james-robinson
 2026-10-23,football,2026-27,varsity,john-r-lewis,annandale,7,0,final,novasportslive,https://www.novasportslive.com/teams/john-r-lewis
+2026-10-23,football,2026-27,varsity,john-randolph-tucker-high-school,john-marshall,6,7,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-23,football,2026-27,varsity,justice,thomas-edison,6,28,final,novasportslive,https://www.novasportslive.com/teams/justice
 2026-10-23,football,2026-27,varsity,lightridge,john-champe,20,3,final,novasportslive,https://www.novasportslive.com/teams/john-champe
 2026-10-23,football,2026-27,varsity,loudoun-valley,rock-ridge,55,0,final,novasportslive,https://www.novasportslive.com/teams/rock-ridge
@@ -379,8 +386,10 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 2026-10-30,football,2026-27,varsity,west-potomac,south-county,14,16,final,novasportslive,https://www.novasportslive.com/teams/west-potomac
 2026-10-30,football,2026-27,varsity,west-springfield,alexandria-city,23,0,final,novasportslive,https://www.novasportslive.com/teams/west-springfield
 2026-10-30,football,2026-27,varsity,woodbridge,potomac,28,0,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7635826
+2026-10-31,football,2026-27,varsity,john-marshall,hewlett-sports-academy,0,22,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-10-31,football,2026-27,varsity,washington-liberty,yorktown,28,31,final,novasportslive,https://www.novasportslive.com/teams/yorktown
 2026-11-05,football,2026-27,varsity,courtland,james-monroe,50,14,final,novasportslive,https://www.novasportslive.com/teams/courtland
+2026-11-05,football,2026-27,varsity,mechanicsville,john-marshall,48,6,final,arbiterlive,https://www.arbiterlive.com/Teams/Schedule/7536614
 2026-11-06,football,2026-27,varsity,alexandria-city,south-county,14,41,final,novasportslive,https://www.novasportslive.com/teams/south-county
 2026-11-06,football,2026-27,varsity,annandale,mount-vernon,7,42,final,novasportslive,https://www.novasportslive.com/teams/annandale
 2026-11-06,football,2026-27,varsity,briar-woods,stone-bridge,0,50,final,novasportslive,https://www.novasportslive.com/teams/stone-bridge
