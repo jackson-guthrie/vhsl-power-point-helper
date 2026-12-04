@@ -19,7 +19,9 @@ make serve         # http://localhost:8000
 
 `make all` does ingest → rate → site in one go, which is also what the nightly workflow
 runs. `make publish` pushes the numbers to the `data` branch; `make publish-dry` shows
-what would go up without touching the remote.
+what would go up without touching the remote. `make demo` builds a complete, clearly
+labelled example from six fictional schools, so the whole pipeline can be seen working
+without any real school's data.
 
 ## How it fits together
 

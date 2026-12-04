@@ -115,8 +115,9 @@ function render(data) {
   const verified = data.rule && data.rule.verified;
   byId("rule-tag").textContent = verified ? "verified rule" : "unverified rule";
   byId("rule-tag").classList.toggle("warn", !verified);
-  // Nothing to verify when nothing has been computed yet.
-  byId("rule-banner").hidden = Boolean(verified) || !data.rated_teams;
+  byId("demo-banner").hidden = !data.demo;
+  // Nothing to verify when nothing has been computed yet; the demo banner covers the rest.
+  byId("rule-banner").hidden = Boolean(verified) || !data.rated_teams || Boolean(data.demo);
 
   byId("freshness").textContent = data.as_of
     ? `Data as of ${data.as_of} · ${data.rated_teams} of ${data.member_teams} teams have counted games · ${data.games_counted} games`

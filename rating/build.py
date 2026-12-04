@@ -53,10 +53,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name, default in DEFAULTS.items():
         parser.add_argument("--" + name, default=default)
+    parser.add_argument(
+        "--demo", action="store_true", help="stamp the output as demo data so the page labels it"
+    )
     args = parser.parse_args(argv)
 
     ratings = rate(load_games(args.games), load_json(args.alignment), load_json(args.rules))
     check(ratings)
+    if args.demo:
+        ratings["demo"] = True
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:

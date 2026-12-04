@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: all ingest rate site serve test clean publish publish-dry
+.PHONY: all ingest rate site serve test clean publish publish-dry demo
 
 all: ingest site
 
@@ -28,6 +28,17 @@ publish-dry: site
 
 test:
 	$(PY) -m unittest discover -s tests -t . -v
+
+# End-to-end demo with six fictional schools. No real school's data is used, and the
+# page labels it as a demo so it can never be mistaken for standings.
+demo:
+	$(PY) -m ingest.load --alignment demo/alignment.json \
+		--rules data/rules/2024-25/baseball/6B.json \
+		--inbox demo/inbox --out demo/games.ndjson
+	$(PY) -m rating.build --alignment demo/alignment.json \
+		--rules data/rules/2024-25/baseball/6B.json \
+		--games demo/games.ndjson --out site/data/ratings.json --demo
+	@echo "demo written to site/data/ratings.json - run 'make serve' to view it"
 
 clean:
 	rm -rf site/data data/games

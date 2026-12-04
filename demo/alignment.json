@@ -1,0 +1,56 @@
+{
+  "season": "2024-25",
+  "sport": "baseball",
+  "source_url": "https://github.com/jackson-guthrie/vhsl-power-point-helper/tree/main/demo",
+  "source_note": "Fictional schools. This file exists so the pipeline can be demonstrated end to end without using any real school's data.",
+  "schools": [
+    {
+      "id": "alpha",
+      "name": "Alpha High",
+      "class": 6,
+      "region": "6B",
+      "district": "North",
+      "aliases": []
+    },
+    {
+      "id": "bravo",
+      "name": "Bravo High",
+      "class": 6,
+      "region": "6B",
+      "district": "North",
+      "aliases": []
+    },
+    {
+      "id": "cross",
+      "name": "Cross High",
+      "class": 6,
+      "region": "6B",
+      "district": "North",
+      "aliases": []
+    },
+    {
+      "id": "delta",
+      "name": "Delta High",
+      "class": 6,
+      "region": "6B",
+      "district": "South",
+      "aliases": []
+    },
+    {
+      "id": "echo",
+      "name": "Echo High",
+      "class": 6,
+      "region": "6B",
+      "district": "South",
+      "aliases": []
+    },
+    {
+      "id": "fox",
+      "name": "Fox High",
+      "class": 6,
+      "region": "6B",
+      "district": "South",
+      "aliases": []
+    }
+  ]
+}
