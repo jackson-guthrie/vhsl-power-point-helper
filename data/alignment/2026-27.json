@@ -1,0 +1,30 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "source_url": "https://www.novasportslive.com/districts",
+  "source_note": "Class 6 Region B membership for the 2023-24..2026-27 cycle: Cardinal (7), Cedar Run (7), Commonwealth (6 Class 6 schools; Riverbend and Massaponax are Class 5 / Region 5D and play these schools without being members). Hartwood is in its second year.",
+  "schools": [
+    {"id": "woodbridge", "name": "Woodbridge", "class": 6, "region": "6B", "district": "Cardinal", "aliases": []},
+    {"id": "gar-field", "name": "Gar-Field", "class": 6, "region": "6B", "district": "Cardinal", "aliases": ["Garfield"]},
+    {"id": "forest-park", "name": "Forest Park", "class": 6, "region": "6B", "district": "Cardinal", "aliases": []},
+    {"id": "charles-colgan", "name": "Charles J. Colgan", "class": 6, "region": "6B", "district": "Cardinal", "aliases": ["Colgan", "Charles Colgan"]},
+    {"id": "potomac", "name": "Potomac", "class": 6, "region": "6B", "district": "Cardinal", "aliases": []},
+    {"id": "c-d-hylton", "name": "C.D. Hylton", "class": 6, "region": "6B", "district": "Cardinal", "aliases": ["Hylton", "CD Hylton"]},
+    {"id": "freedom-woodbridge", "name": "Freedom (Woodbridge)", "class": 6, "region": "6B", "district": "Cardinal", "aliases": ["Freedom", "Freedom-Woodbridge"]},
+
+    {"id": "battlefield", "name": "Battlefield", "class": 6, "region": "6B", "district": "Cedar Run", "aliases": []},
+    {"id": "gainesville", "name": "Gainesville", "class": 6, "region": "6B", "district": "Cedar Run", "aliases": []},
+    {"id": "patriot", "name": "Patriot", "class": 6, "region": "6B", "district": "Cedar Run", "aliases": []},
+    {"id": "independence", "name": "Independence", "class": 6, "region": "6B", "district": "Cedar Run", "aliases": []},
+    {"id": "osbourn", "name": "Osbourn", "class": 6, "region": "6B", "district": "Cedar Run", "aliases": []},
+    {"id": "unity-reed", "name": "Unity Reed", "class": 6, "region": "6B", "district": "Cedar Run", "aliases": []},
+    {"id": "osbourn-park", "name": "Osbourn Park", "class": 6, "region": "6B", "district": "Cedar Run", "aliases": []},
+
+    {"id": "colonial-forge", "name": "Colonial Forge", "class": 6, "region": "6B", "district": "Commonwealth", "aliases": []},
+    {"id": "brooke-point", "name": "Brooke Point", "class": 6, "region": "6B", "district": "Commonwealth", "aliases": []},
+    {"id": "stafford", "name": "Stafford", "class": 6, "region": "6B", "district": "Commonwealth", "aliases": []},
+    {"id": "mountain-view", "name": "Mountain View", "class": 6, "region": "6B", "district": "Commonwealth", "aliases": []},
+    {"id": "north-stafford", "name": "North Stafford", "class": 6, "region": "6B", "district": "Commonwealth", "aliases": []},
+    {"id": "hartwood", "name": "Hartwood", "class": 6, "region": "6B", "district": "Commonwealth", "aliases": []}
+  ]
+}

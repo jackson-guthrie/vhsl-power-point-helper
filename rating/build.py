@@ -5,6 +5,7 @@ import json
 import os
 import sys
 
+from ingest.load import load_alignment
 from rating.engine import rate
 
 DEFAULTS = {
@@ -51,14 +52,16 @@ def check(ratings):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--alignment", nargs="+", default=[DEFAULTS["alignment"]])
     for name, default in DEFAULTS.items():
-        parser.add_argument("--" + name, default=default)
+        if name != "alignment":
+            parser.add_argument("--" + name, default=default)
     parser.add_argument(
         "--demo", action="store_true", help="stamp the output as demo data so the page labels it"
     )
     args = parser.parse_args(argv)
 
-    ratings = rate(load_games(args.games), load_json(args.alignment), load_json(args.rules))
+    ratings = rate(load_games(args.games), load_alignment(args.alignment), load_json(args.rules))
     check(ratings)
     if args.demo:
         ratings["demo"] = True

@@ -48,17 +48,50 @@ def game(home, away, home_score, away_score, date="2025-04-01", status="final", 
 
 class PointsTest(unittest.TestCase):
     def test_district_win_loss_tie(self):
-        self.assertEqual(points_for(RULE, True, "win", 6), 6)
-        self.assertEqual(points_for(RULE, True, "loss", 6), 3)
-        self.assertEqual(points_for(RULE, True, "tie", 6), 4)
+        self.assertEqual(points_for(RULE, True, "win", 6)[0], 6)
+        self.assertEqual(points_for(RULE, True, "loss", 6)[0], 3)
+        self.assertEqual(points_for(RULE, True, "tie", 6)[0], 4)
 
     def test_non_district_win_scales_with_class(self):
         for opponent_class in range(1, 7):
-            self.assertEqual(points_for(RULE, False, "win", opponent_class), opponent_class)
+            self.assertEqual(points_for(RULE, False, "win", opponent_class)[0], opponent_class)
 
     def test_non_district_loss_and_tie(self):
-        self.assertEqual(points_for(RULE, False, "loss", 6), 3)
-        self.assertEqual(points_for(RULE, False, "tie", 6), 4)
+        self.assertEqual(points_for(RULE, False, "loss", 6)[0], 3)
+        self.assertEqual(points_for(RULE, False, "tie", 6)[0], 4)
+
+
+class RiderPointsTest(unittest.TestCase):
+    """Region 6B football: flat base plus 2/1 rider on the opponent's win count."""
+
+    RULE = {
+        "season": "2026-27", "sport": "football", "region": "6B",
+        "family": "flat_rider", "verified": False, "qualifiers": 8,
+        "win": 26, "loss": 14, "rider": {"win": 2, "loss": 1, "tie": 1},
+    }
+
+    def test_win_over_four_win_opponent(self):
+        total, base, rider, note = points_for(self.RULE, True, "win", 6, opponent_wins=4)
+        self.assertEqual((total, base, rider), (34, 26, 8))
+        self.assertEqual(note, "26 + 2×4")
+
+    def test_loss_to_seven_win_opponent(self):
+        total, base, rider, _ = points_for(self.RULE, True, "loss", 6, opponent_wins=7)
+        self.assertEqual((total, base, rider), (21, 14, 7))
+
+    def test_rider_uses_every_win_in_the_dataset(self):
+        # Alpha beats Charlie (who has one other win) and loses to Delta (two wins).
+        games = [
+            game("a", "c", 10, 0, date="2025-09-01"),
+            game("c", "d", 7, 0, date="2025-09-08"),
+            game("d", "a", 5, 0, date="2025-09-15"),
+            game("d", "b", 3, 0, date="2025-09-22"),
+        ]
+        ratings = rate(games, ALIGNMENT, self.RULE)
+        alpha = {t["name"]: t for t in ratings["teams"]}["Alpha"]
+        self.assertEqual(alpha["record"], {"wins": 1, "losses": 1, "ties": 0})
+        # beat Charlie, who won once: 26 + 2; lost to Delta, who won twice: 14 + 2
+        self.assertEqual(alpha["total_points"], 28 + 16)
 
 
 class RateTest(unittest.TestCase):

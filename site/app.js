@@ -34,6 +34,7 @@ function renderTeam(team) {
   const nameCell = cell("");
   nameCell.append(el("span", "", team.name));
   if (team.tie) nameCell.append(el("span", "chip", "tied"));
+  if (team.provisional) nameCell.append(el("span", "chip muted-chip", "provisional"));
   if (team.rank === null) nameCell.append(el("span", "chip muted-chip", "no games"));
 
   header.append(
@@ -113,6 +114,9 @@ function renderTeam(team) {
 
 function render(data) {
   const verified = data.rule && data.rule.verified;
+  byId("sub-sport").textContent = (data.sport || "football").replace(/^./, (c) => c.toUpperCase());
+  byId("sub-region").textContent = "Region " + (data.region || "");
+  byId("sub-season").textContent = (data.season || "") + " season";
   byId("rule-tag").textContent = verified ? "verified rule" : "unverified rule";
   byId("rule-tag").classList.toggle("warn", !verified);
   byId("demo-banner").hidden = !data.demo;
@@ -147,6 +151,10 @@ function render(data) {
   if (data.rule && data.rule.qualifiers) {
     byId("cut-note").textContent =
       `"Cut" marks the top ${data.rule.qualifiers} — a projection from the rule file, not a published bracket.`;
+  }
+  if (data.teams.some((t) => t.provisional)) {
+    byId("cut-note").textContent +=
+      " Teams marked provisional have at least one opponent whose results are missing from the dataset, so their rider points are a floor.";
   }
 
   const rows = byId("rows");

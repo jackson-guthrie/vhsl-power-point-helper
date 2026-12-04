@@ -1,4 +1,14 @@
-"""Pure rating engine: (games, alignment, rule) -> ratings. No I/O, no clock."""
+"""Pure rating engine: (games, alignment, rule) -> ratings. No I/O, no clock.
+
+Two rule families, because Virginia's regions do not use one formula:
+
+- ``class_flat``  (baseball): a win or loss is worth a fixed number by opponent class.
+- ``flat_rider``  (Region 6B football): a fixed base for the win or loss, plus "rider"
+  points earned from how many games the opponent itself won.
+
+Rider points need every team's win count, including schools outside the region, so the
+engine takes the whole game set as input and counts wins across it before scoring.
+"""
 
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -11,16 +21,31 @@ def _quantize(numerator, denominator):
     )
 
 
-def points_for(rule, is_district, result, opponent_class):
-    """Power points for one game. Raises KeyError if the rule has no value."""
-    if is_district:
-        return rule["district_game"][result]
-    non_district = rule["non_district"]
-    if result == "win":
-        return non_district["win_by_class"][str(opponent_class)]
-    if result == "tie":
-        return non_district["loss"] + non_district["tie_offset"]
-    return non_district["loss"]
+def points_for(rule, is_district, result, opponent_class, opponent_wins=0):
+    """Points for one game, as (total, base, rider, explanation).
+
+    Raises KeyError when the rule has no value for the case, which is how a missing
+    branch in a rule file surfaces instead of silently scoring zero.
+    """
+    if rule["family"] == "class_flat":
+        if is_district:
+            base = rule["district_game"][result]
+        elif result == "win":
+            base = rule["non_district"]["win_by_class"][str(opponent_class)]
+        elif result == "tie":
+            base = rule["non_district"]["loss"] + rule["non_district"]["tie_offset"]
+        else:
+            base = rule["non_district"]["loss"]
+        return base, base, 0, ""
+
+    if rule["family"] == "flat_rider":
+        base = rule["win"] if result == "win" else rule["loss"]
+        weight = rule["rider"][result]
+        rider = weight * opponent_wins
+        note = "%d + %d×%d" % (base, weight, opponent_wins)
+        return base + rider, base, rider, note
+
+    raise KeyError("unknown rule family %r" % rule.get("family"))
 
 
 def result_for(team_id, game):
@@ -31,14 +56,54 @@ def result_for(team_id, game):
     return "tie"
 
 
+def regular_season(games, limit):
+    """Ids of the games that count, when the rule caps the season length.
+
+    VHSL power points price the regular season only, and the source does not label
+    playoff games, so "the first N games by date" is the rule. It is applied per team,
+    so a game counts only if it is inside the regular season for both participants.
+    """
+    if not limit:
+        return {game["id"] for game in games}
+    seen = {}
+    counted = set()
+    for game in sorted(games, key=lambda g: (g["date"], g["id"])):
+        eligible = all(seen.get(game[side], 0) < limit for side in ("home", "away"))
+        for side in ("home", "away"):
+            seen[game[side]] = seen.get(game[side], 0) + 1
+        if eligible:
+            counted.add(game["id"])
+    return counted
+
+
+def win_counts(games, counted=None):
+    """Wins per team, which is what rider points price."""
+    wins = {}
+    for game in games:
+        if game["status"] not in COUNTED_STATUS:
+            continue
+        if counted is not None and game["id"] not in counted:
+            continue
+        if game["home_score"] > game["away_score"]:
+            wins[game["home"]] = wins.get(game["home"], 0) + 1
+        elif game["away_score"] > game["home_score"]:
+            wins[game["away"]] = wins.get(game["away"], 0) + 1
+    return wins
+
+
 def rate(games, alignment, rule):
     schools = {s["id"]: s for s in alignment["schools"]}
+    with_results = {g["home"] for g in games} | {g["away"] for g in games}
     region = rule["region"]
     members = [s for s in alignment["schools"] if s.get("region") == region]
+    counted = regular_season(
+        [g for g in games if g["status"] in COUNTED_STATUS], rule.get("counted_games_limit")
+    )
+    wins = win_counts(games, counted)
 
     entries = {s["id"]: [] for s in members}
     for game in games:
-        if game["status"] not in COUNTED_STATUS:
+        if game["status"] not in COUNTED_STATUS or game["id"] not in counted:
             continue
         for side, other in (("home", "away"), ("away", "home")):
             team_id = game[side]
@@ -46,16 +111,29 @@ def rate(games, alignment, rule):
                 continue
             opponent = schools[game[other]]
             result = result_for(team_id, game)
+            total, base, rider, note = points_for(
+                rule,
+                game["is_district"],
+                result,
+                opponent["class"],
+                wins.get(opponent["id"], 0),
+            )
             entries[team_id].append(
                 {
                     "game_id": game["id"],
                     "date": game["date"],
                     "opponent": opponent["name"],
-                    "opponent_class": opponent["class"],
+                    "opponent_class": opponent.get("class"),
+                    "opponent_wins": wins.get(opponent["id"], 0),
+                    # No games for this opponent in the dataset means its win count is a
+                    # floor, so rider points are a floor too. Callers must show that.
+                    "opponent_unresolved": opponent["id"] not in with_results,
                     "is_district": game["is_district"],
                     "result": result,
-                    "points": points_for(rule, game["is_district"], result, opponent["class"]),
-                    "note": "forfeit" if game["status"] == "forfeit" else "",
+                    "base_points": base,
+                    "rider_points": rider,
+                    "points": total,
+                    "note": "forfeit" if game["status"] == "forfeit" else note,
                     "source": game.get("source", ""),
                 }
             )
@@ -82,6 +160,7 @@ def rate(games, alignment, rule):
                     "ties": sum(1 for r in rows if r["result"] == "tie"),
                 },
                 "breakdown": rows,
+                "provisional": any(r["opponent_unresolved"] for r in rows),
             }
         )
 

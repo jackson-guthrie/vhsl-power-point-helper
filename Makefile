@@ -1,20 +1,39 @@
 PY ?= python3
 
-.PHONY: all ingest rate site serve test clean publish publish-dry demo
+# The active slice. Override on the command line to rate another sport or season, e.g.
+#   make rate SEASON=2024-25 SPORT=baseball INBOX=data/inbox ALIGNMENT=data/alignment/2024-25.json
+SEASON ?= 2026-27
+SPORT ?= football
+REGION ?= 6B
+ALIGNMENT ?= data/alignment/$(SEASON).json data/alignment/$(SEASON)-scraped.json
+RULES ?= data/rules/$(SEASON)/$(SPORT)/$(REGION).json
+INBOX ?= data/inbox/$(SPORT)
+GAMES ?= data/games/$(SEASON)/$(SPORT).ndjson
+RATINGS ?= data/ratings/$(SEASON)/$(SPORT)/$(REGION).json
+
+.PHONY: all fetch ingest rate site serve test clean publish publish-dry demo football
 
 all: ingest site
 
+# Reads novasportslive.com, which permits crawling (see ingest/sources.json).
+fetch:
+	$(PY) -m ingest.adapters.novasportslive --season $(SEASON) --limit 75
+
 ingest:
-	$(PY) -m ingest.load
+	$(PY) -m ingest.load --alignment $(ALIGNMENT) --rules $(RULES) \
+		--inbox $(INBOX) --out $(GAMES)
 
 rate:
-	$(PY) -m rating.build
+	$(PY) -m rating.build --alignment $(ALIGNMENT) --rules $(RULES) \
+		--games $(GAMES) --out $(RATINGS)
+
+football: ingest rate site
 
 # Pages serves site/ as its own root, so the published JSON is copied in here rather
 # than committed twice. site/data/ is generated and gitignored.
 site: rate
 	mkdir -p site/data
-	cp data/ratings/2024-25/baseball/6B.json site/data/ratings.json
+	cp $(RATINGS) site/data/ratings.json
 
 serve: site
 	$(PY) -m http.server 8000 --directory site

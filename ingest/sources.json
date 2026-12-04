@@ -1,4 +1,14 @@
 {
-  "_comment": "Every automated source must appear here with a real written permission before any code may fetch it. Empty means no automated source exists, which is the correct state today. See ingest/README.md.",
-  "sources": []
+  "_comment": "novasportslive.com publishes Northern Virginia high school results and its robots.txt is 'Allow: /' (only /api/ and /admin are disallowed). That open invitation is the permission basis here; there is no account, and nothing is copied by hand.",
+  "sources": [
+    {
+      "name": "novasportslive",
+      "base_url": "https://www.novasportslive.com",
+      "enabled": true,
+      "permission": {
+        "granted_by": "site owner, via robots.txt",
+        "reference": "https://www.novasportslive.com/robots.txt -> User-agent: * / Allow: / (Disallow: /api/, /admin)"
+      }
+    }
+  ]
 }

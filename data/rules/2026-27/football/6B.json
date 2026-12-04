@@ -1,0 +1,21 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "6B",
+  "family": "flat_rider",
+  "verified": false,
+  "qualifiers": 8,
+  "max_games": null,
+  "counted_games_limit": 10,
+  "win": 26,
+  "loss": 14,
+  "rider": {"win": 2, "loss": 1, "tie": 1},
+  "source_url": null,
+  "source_note": "Derived from the arithmetic of the Region 6B 2026 points sheet: every win is 26 and every loss 14 regardless of opponent class (a Class 6 school beating a Class 4 school still scores 26), plus 2 points per win by an opponent you beat and 1 per win by an opponent you lost to, divided by games played. The sheet is a mid-season snapshot, so its totals are not used as a fixture.",
+  "assumptions": [
+    "No classification bonus term: the sheet reconciles exactly without one.",
+    "Rider points use the opponent's full win count as published, not wins at the time the game was played.",
+    "A tie earns the loss value plus the loss rider weight.",
+    "Playoff games do not count toward power points; only regular-season results should be loaded."
+  ]
+}

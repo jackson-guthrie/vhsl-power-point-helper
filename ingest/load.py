@@ -73,10 +73,22 @@ def load_json(path):
         return json.load(fh)
 
 
+def load_alignment(paths):
+    """Merge alignment files, first file winning: the curated region list carries districts,
+    the scraped list adds out-of-region opponents."""
+    schools, seen = [], set()
+    for path in paths:
+        for school in load_json(path)["schools"]:
+            if school["id"] not in seen:
+                seen.add(school["id"])
+                schools.append(school)
+    return {"schools": schools}
+
+
 def name_index(alignment):
     index = {}
     for school in alignment["schools"]:
-        for name in [school["name"]] + school.get("aliases", []):
+        for name in [school["name"], school["id"]] + school.get("aliases", []):
             index[name.strip().casefold()] = school
     return index
 
@@ -185,14 +197,17 @@ def build_games(rows, alignment, rule, alignment_path="data/alignment/2024-25.js
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--alignment", default="data/alignment/2024-25.json")
+    parser.add_argument("--alignment", nargs="+", default=["data/alignment/2024-25.json"])
     parser.add_argument("--rules", default="data/rules/2024-25/baseball/6B.json")
     parser.add_argument("--inbox", default="data/inbox")
     parser.add_argument("--out", default="data/games/2024-25/baseball.ndjson")
     args = parser.parse_args(argv)
 
     games = build_games(
-        read_inbox(args.inbox), load_json(args.alignment), load_json(args.rules), args.alignment
+        read_inbox(args.inbox),
+        load_alignment(args.alignment),
+        load_json(args.rules),
+        ", ".join(args.alignment),
     )
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

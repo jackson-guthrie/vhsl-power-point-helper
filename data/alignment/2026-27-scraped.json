@@ -1,0 +1,1047 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "schools": [
+    {
+      "id": "woodbridge",
+      "name": "Woodbridge",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "gar-field",
+      "name": "Gar-Field",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "forest-park",
+      "name": "Forest Park",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "charles-colgan",
+      "name": "Charles Colgan",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "potomac",
+      "name": "Potomac",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "c-d-hylton",
+      "name": "C.D. Hylton",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "freedom-woodbridge",
+      "name": "Freedom (Woodbridge)",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "battlefield",
+      "name": "Battlefield",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "gainesville",
+      "name": "Gainesville",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "patriot",
+      "name": "Patriot",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "independence",
+      "name": "Independence",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "osbourn",
+      "name": "Osbourn",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "unity-reed",
+      "name": "Unity Reed",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "osbourn-park",
+      "name": "Osbourn Park",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "colonial-forge",
+      "name": "Colonial Forge",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "brooke-point",
+      "name": "Brooke Point",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "stafford",
+      "name": "Stafford",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "mountain-view",
+      "name": "Mountain View",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "north-stafford",
+      "name": "North Stafford",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "hartwood",
+      "name": "Hartwood",
+      "class": 6,
+      "region": "6B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "c-g-woodson",
+      "name": "C.G. Woodson",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "lake-braddock",
+      "name": "Lake Braddock",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "riverbend",
+      "name": "Riverbend",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "centreville",
+      "name": "Centreville",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "broad-run",
+      "name": "Broad Run",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "king-george",
+      "name": "King George",
+      "class": 4,
+      "region": "4B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "alexandria-city",
+      "name": "Alexandria City",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "freedom-south-riding",
+      "name": "Freedom (South Riding)",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "mount-vernon",
+      "name": "Mount Vernon",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "annandale",
+      "name": "Annandale",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "south-lakes",
+      "name": "South Lakes",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "south-county",
+      "name": "South County",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "westfield",
+      "name": "Westfield",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "lightridge",
+      "name": "Lightridge",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "briar-woods",
+      "name": "Briar Woods",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "potomac-falls",
+      "name": "Potomac Falls",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "woodgrove",
+      "name": "Woodgrove",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "massaponax",
+      "name": "Massaponax",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "oakton",
+      "name": "Oakton",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "spotsylvania",
+      "name": "Spotsylvania",
+      "class": 4,
+      "region": "4B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "john-champe",
+      "name": "John Champe",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "james-monroe",
+      "name": "James Monroe",
+      "class": 3,
+      "region": "3B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "fairfax",
+      "name": "Fairfax",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "james-robinson",
+      "name": "James Robinson",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "west-potomac",
+      "name": "West Potomac",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "west-springfield",
+      "name": "West Springfield",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "thomas-edison",
+      "name": "Thomas Edison",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "james-madison",
+      "name": "James Madison",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "chancellor",
+      "name": "Chancellor",
+      "class": 4,
+      "region": "4B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "chantilly",
+      "name": "Chantilly",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "washington-liberty",
+      "name": "Washington-Liberty",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "yorktown",
+      "name": "Yorktown",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "stone-bridge",
+      "name": "Stone Bridge",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "tuscarora",
+      "name": "Tuscarora",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "park-view",
+      "name": "Park View",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "loudoun-valley",
+      "name": "Loudoun Valley",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "loudoun-county",
+      "name": "Loudoun County",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "heritage-leesburg",
+      "name": "Heritage (Leesburg)",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside",
+      "class": 5,
+      "region": "5D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "varina",
+      "name": "Varina",
+      "class": 4,
+      "region": "4B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "caroline",
+      "name": "Caroline",
+      "class": 4,
+      "region": "4B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "eastern-view",
+      "name": "Eastern View",
+      "class": 4,
+      "region": "4B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "culpeper-county",
+      "name": "Culpeper County",
+      "class": 3,
+      "region": "3B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "courtland",
+      "name": "Courtland",
+      "class": 4,
+      "region": "4B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "orange-county",
+      "name": "Orange County",
+      "class": 4,
+      "region": "4D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "john-r-lewis",
+      "name": "John R. Lewis",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "dominion",
+      "name": "Dominion",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "rock-ridge",
+      "name": "Rock Ridge",
+      "class": 4,
+      "region": "4C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "falls-church",
+      "name": "Falls Church",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "justice",
+      "name": "Justice",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "hayfield",
+      "name": "Hayfield",
+      "class": 6,
+      "region": "6C",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "meridian",
+      "name": "Meridian",
+      "class": 3,
+      "region": "3B",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "george-marshall",
+      "name": "George Marshall",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "herndon",
+      "name": "Herndon",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "langley",
+      "name": "Langley",
+      "class": 6,
+      "region": "6D",
+      "district": null,
+      "aliases": []
+    },
+    {
+      "id": "john-marshall",
+      "name": "John Marshall",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "albemarle",
+      "name": "Albemarle",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "crossland",
+      "name": "Crossland",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "highland-springs",
+      "name": "Highland Springs",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "brentsville-district",
+      "name": "Brentsville District",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "huguenot",
+      "name": "Huguenot",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "fluvanna-county",
+      "name": "Fluvanna County",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "jefferson-wv",
+      "name": "Jefferson (WV)",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "dunbar",
+      "name": "Dunbar",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "kettle-run",
+      "name": "Kettle Run",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "charlottesville",
+      "name": "Charlottesville",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "westmoreland",
+      "name": "Westmoreland",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "mclean",
+      "name": "McLean",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "wakefield",
+      "name": "Wakefield",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "bishop-o-x27-connell",
+      "name": "Bishop O&#x27;Connell",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "ballou-dc",
+      "name": "Ballou (DC)",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "quince-orchard",
+      "name": "Quince Orchard",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "hedgesville",
+      "name": "Hedgesville",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "stonewall-jackson",
+      "name": "Stonewall Jackson",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "manassas-park",
+      "name": "Manassas Park",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "thomas-jefferson-s-amp-t",
+      "name": "Thomas Jefferson S&amp;T",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "musselman",
+      "name": "Musselman",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "millbrook",
+      "name": "Millbrook",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "john-handley",
+      "name": "John Handley",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "sherando",
+      "name": "Sherando",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "louisa-county",
+      "name": "Louisa County",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "patrick-henry-ashland",
+      "name": "Patrick Henry (Ashland)",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "atlee",
+      "name": "Atlee",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "hanover",
+      "name": "Hanover",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "grimsley",
+      "name": "Grimsley",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "henrico",
+      "name": "Henrico",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "hermitage",
+      "name": "Hermitage",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "maury",
+      "name": "Maury",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "fleming",
+      "name": "Fleming",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "king-william",
+      "name": "King William",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "colonial-heights",
+      "name": "Colonial Heights",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "j-r-tucker",
+      "name": "J. R. Tucker",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "liberty-bealeton",
+      "name": "Liberty (Bealeton)",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "skyline",
+      "name": "Skyline",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "fauquier",
+      "name": "Fauquier",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "james-wood",
+      "name": "James Wood",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "western-albemarle",
+      "name": "Western Albemarle",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "mechanicsville",
+      "name": "Mechanicsville",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "goochland",
+      "name": "Goochland",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "powhatan",
+      "name": "Powhatan",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "hampshire-wv",
+      "name": "Hampshire (WV)",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "luray",
+      "name": "Luray",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "warren-county",
+      "name": "Warren County",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    },
+    {
+      "id": "st-michael-the-archangel",
+      "name": "St. Michael the Archangel",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "results not found on the source; rider points are a floor"
+    }
+  ]
+}
