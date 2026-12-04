@@ -57,6 +57,27 @@ its numbers at runtime, so a data refresh never needs a redeploy. If you would r
 from Git, connect the repo as a Worker (build command `exit 0`, assets directory `site`) or as a
 Pages project with the same two settings; both serve the identical files.
 
+## A URL a school firewall will not block
+
+`*.workers.dev` is a shared suffix that a lot of school and district filters categorise as
+unknown or newly registered, and there is nothing you can do inside Cloudflare to change how that
+suffix is rated. The fix is to serve the same Worker from a domain you control:
+
+1. Add the domain as a zone in this Cloudflare account (Cloudflare Registrar, or point an existing
+   domain's nameservers at Cloudflare).
+2. Workers & Pages → the `vhsl-power-point-helper` worker → **Settings → Domains & Routes →
+   Add → Custom domain** → `powerpoints.yourdomain.org` (any name you like).
+3. Wait for the certificate — a minute or two. DNS and TLS are handled for you, and the
+   `workers.dev` address keeps working.
+
+Nothing in the site needs to change: every fetch is relative, and Supabase allows the new origin
+by default. Pick a plain, descriptive hostname; something like `powerpoints.<district-domain>` is
+easier to get allowlisted than anything with "vpn", "proxy" or "hack" in it.
+
+If the filter still refuses it, the remaining step is a recategorisation request to whichever
+vendor runs the blocklist — they need the exact domain and a one-line description of the site.
+That is a support ticket with the vendor, not a Cloudflare setting.
+
 ## Key hygiene
 
 Two keys, two very different lifetimes:
