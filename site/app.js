@@ -20,7 +20,6 @@ let SLICES = [];
 let DATA = null;      // ratings for the current slice
 let CURRENT = null;   // { season, sport, region, file }
 let DISTRICT = "all";
-let dataSource = "";
 
 const title = (s) => (s || "").charAt(0).toUpperCase() + (s || "").slice(1);
 const shortRecord = (team) => {
@@ -119,15 +118,6 @@ function standingsView() {
   scroll.append(table);
   wrap.append(scroll);
 
-  if (DATA.rule.qualifiers) {
-    wrap.append(
-      el(
-        "p",
-        "muted note",
-        `Cut marks the top ${DATA.rule.qualifiers}, projected from the rule file, not a published bracket.`
-      )
-    );
-  }
   return wrap;
 }
 
@@ -250,15 +240,6 @@ function teamView(id) {
       "Base is 26 for a win and 14 for a loss. Rider is 2 points per game won by an opponent you beat, 1 per game won by an opponent you lost to. Rating is total ÷ games counted."
     )
   );
-  if (team.provisional) {
-    wrap.append(
-      el(
-        "p",
-        "muted note",
-        "Provisional: at least one opponent's season is only partly in the dataset, so that game's rider points are a floor rather than a total."
-      )
-    );
-  }
   return wrap;
 }
 
@@ -334,13 +315,9 @@ async function renderRoute() {
   CURRENT = slice;
   renderPicker();
   byId("subtitle").textContent = `${title(slice.sport)} · Region ${slice.region} · ${slice.season} season`;
-  byId("rule-tag").textContent = slice.verified ? "verified rule" : "unverified rule";
-  byId("rule-tag").classList.toggle("warn", !slice.verified);
 
   if (!slice.file) {
     DATA = null;
-    byId("rule-banner").hidden = true;
-    byId("freshness").textContent = "No data for this slice.";
     view.append(emptyView());
     return;
   }
@@ -357,28 +334,12 @@ async function renderRoute() {
       DATA = await response.json();
     } catch (error) {
       DATA = null;
-      byId("freshness").textContent = `Could not load ${slice.file} (${error.message}).`;
+      view.append(el("p", "", `Could not load ${slice.file} (${error.message}).`));
       return;
     }
   }
 
   DISTRICT = "all";
-  byId("rule-banner").hidden =
-    Boolean(DATA.rule && DATA.rule.verified) || !DATA.rated_teams || Boolean(DATA.demo);
-
-  const days = DATA.as_of
-    ? Math.floor((Date.now() - new Date(DATA.as_of + "T12:00:00")) / 86400000)
-    : null;
-  const when =
-    days === null ? "" : days === 0 ? "today" : days === 1 ? "1 day ago" : days + " days ago";
-  byId("freshness").textContent = DATA.as_of
-    ? `Data as of ${DATA.as_of} (${when}) · ${DATA.rated_teams} of ${DATA.member_teams} teams have counted games · ${DATA.games_counted} games`
-    : "No completed games in this dataset.";
-  byId("freshness").classList.toggle("stale", days !== null && days > 2);
-
-  const sources = [...new Set(DATA.teams.flatMap((t) => t.breakdown.map((b) => b.source)).filter(Boolean))];
-  if (sources.length) byId("freshness").textContent += ` · sources: ${sources.join(", ")}`;
-  if (dataSource) byId("freshness").textContent += ` · ${dataSource}`;
 
   if (!DATA.rated_teams) {
     view.append(emptyView());
@@ -396,11 +357,12 @@ async function boot() {
   if (!response.ok) throw new Error(`${response.status} for data/index.json`);
   const index = await response.json();
   SLICES = index.slices;
-  dataSource = `${index.slices.length} slices staged`;
   await renderRoute();
 }
 
 boot().catch((error) => {
   byId("empty").hidden = false;
-  byId("freshness").textContent = `Could not load the data index (${error.message}). Run make all, then reload.`;
+  byId("empty").append(
+    el("p", "", `Could not load the data index (${error.message}). Run make all, then reload.`)
+  );
 });

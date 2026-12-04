@@ -3,36 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VHSL power points</title>
+<title>VHSL Power Point Rankings</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="masthead">
   <a class="brand" href="#/">
-    <img src="logo.png" alt="" width="48" height="48" class="logo">
+    <img src="logo.png" alt="" width="60" height="60" class="logo">
     <span class="brand-text">
-      <span class="wordmark">Power points</span>
+      <span class="wordmark">VHSL Power Point Rankings</span>
       <span class="sub" id="subtitle">Virginia high school sport</span>
     </span>
   </a>
   <div class="controls">
     <label class="sr-only" for="slice">Sport and season</label>
     <select id="slice"></select>
-    <span class="tag" id="rule-tag"></span>
   </div>
 </header>
 
 <main>
-  <p class="banner" id="demo-banner" hidden>
-    <strong>Demo data.</strong> Six fictional schools with synthetic results. Not standings.
-  </p>
-  <p class="banner" id="rule-banner" hidden>
-    This rating rule is <strong>unverified</strong>. It was inferred from the region's
-    published points sheet, not confirmed by the region, so treat the numbers as a
-    reconstruction rather than official standings.
-  </p>
-
   <section id="empty" hidden>
     <h2>No results loaded yet</h2>
     <p>
@@ -45,11 +35,8 @@
 </main>
 
 <footer>
-  <p id="freshness"></p>
   <p class="muted">
-    Unofficial. Every number is recomputed from the games in <code>data/</code>, nothing is
-    copied from a vendor's page. Not affiliated with or endorsed by VHSL, ArbiterSports, or
-    any school. Spotted an error?
+    Spotted an error?
     <a href="https://github.com/jackson-guthrie/vhsl-power-point-helper/issues">Open an issue</a>.
   </p>
 </footer>

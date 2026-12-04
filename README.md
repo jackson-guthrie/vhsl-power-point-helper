@@ -79,8 +79,8 @@ cannot leave the repository half-written.
 
 - `data/alignment/<season>.json` — who is in Region 6B, their class and district.
 - `data/rules/<season>/<sport>/6B.json` — the point table, plus a `verified` flag and the
-  assumptions the rule rests on. Every rule carries its source; `verified: false` makes
-  the site show a warning banner.
+  assumptions the rule rests on. Every rule carries its source. The page shows numbers only;
+  the rule's verification state lives here and in `the project notes`, not as a disclaimer on screen.
 
 ### Views and the sport picker
 

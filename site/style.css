@@ -9,9 +9,6 @@
   --gold: #a8873c;
   --win: #1f7a4d;
   --loss: #a63a3a;
-  --warn-bg: #fff6e0;
-  --warn-line: #e0b252;
-  --warn-ink: #6b4a00;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,9 +22,6 @@
     --gold: #c8a24a;
     --win: #6fce9d;
     --loss: #f08a8a;
-    --warn-bg: #2a2213;
-    --warn-line: #6b5323;
-    --warn-ink: #f0d59a;
   }
 }
 
@@ -73,7 +67,7 @@ p { margin: 0 0 .75rem; }
 }
 .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.logo { border-radius: 50%; display: block; width: 52px; height: 52px; }
+.logo { border-radius: 50%; display: block; width: 60px; height: 60px; }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .wordmark { font-weight: 700; letter-spacing: -.01em; font-size: 1.05rem; }
@@ -101,27 +95,6 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
-}
-
-.tag {
-  padding: .15rem .5rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: .72rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.tag.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
-
-/* ------------------------------------------------------------------ banner */
-
-.banner {
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-line);
-  border-radius: 10px;
-  color: var(--warn-ink);
-  padding: .75rem 1rem;
-  margin-bottom: 1.25rem;
 }
 
 code, pre {
@@ -259,8 +232,6 @@ table.games tfoot td {
 
 /* ------------------------------------------------------------------ footer */
 
-#freshness.stale { color: var(--warn-ink); font-weight: 600; }
-
 footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 footer a { color: var(--accent); }
 
@@ -272,8 +243,13 @@ footer a { color: var(--accent); }
 
 @media (max-width: 34rem) {
   body { padding: 1rem .75rem 3rem; }
+  .masthead { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .brand-text { min-width: 0; }
+  .controls { width: 100%; }
+  select { width: 100%; max-width: none; }
+  .wordmark { font-size: 1rem; }
   th, td { padding: .45rem .35rem; }
   .hide-sm { display: none; }
-  .logo { width: 44px; height: 44px; }
+  .logo { width: 52px; height: 52px; }
   .kpi-value { font-size: 1.25rem; }
 }
