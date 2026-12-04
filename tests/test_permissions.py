@@ -83,6 +83,15 @@ class GateTest(unittest.TestCase):
         self.assertIn("vhsl-power-point-helper", seen["agent"])
         self.assertEqual(seen["timeout"], 20)
 
+    def test_user_agent_never_impersonates_a_crawler(self):
+        # Swapping this constant for "Googlebot" is the one change that would turn a
+        # contract problem into a criminal one under Va. Code 18.2-152.4.
+        from ingest import permissions
+
+        lowered = permissions.USER_AGENT.lower()
+        for identity in ("googlebot", "ravenscrawler", "bingbot", "mozilla/"):
+            self.assertNotIn(identity, lowered)
+
 
 if __name__ == "__main__":
     unittest.main()

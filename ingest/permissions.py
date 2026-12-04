@@ -1,5 +1,11 @@
 """Permission and robots gate for any future automated source.
 
+Never present a search-engine or other crawler identity. Impersonating Googlebot to get
+past a Disallow rule is the difference between a contract dispute and a criminal one:
+Virginia's computer trespass statute turns on "intentionally deceptive means"
+(Va. Code §18.2-152.4), and the CFAA's "without authorization" prong has always been
+about deception, not politeness.
+
 Nothing in this project fetches a vendor site today, and this module is why that stays
 true by construction rather than by intention: an adapter cannot make a request without
 calling `fetch`, and `fetch` refuses unless the source has written permission recorded in

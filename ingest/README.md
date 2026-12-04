@@ -43,3 +43,30 @@ this from a useful public tool into a hostile one.
 
 If you get a grant, add the source to `sources.json`, write `adapters/<name>.py` that
 calls `fetch()`, and quote the permission in the adapter's docstring.
+
+### Never impersonate a crawler
+
+Presenting `Googlebot` or `RavenCrawler` in the User-Agent to get past a `Disallow` rule is
+not a grey area. Virginia's computer trespass statute (§18.2-152.4) is built on
+"intentionally deceptive means"; the CFAA's "without authorization" prong is about
+deception too; and the browser-facing effect is that the lying string sits in this public
+repository as evidence. `ingest/permissions.py` documents this and
+`tests/test_permissions.py` fails if the constant ever changes to a crawler identity.
+
+### The permission email
+
+Short, specific, and easy to say yes to:
+
+> Subject: Permission to use published schedules/results in a free, open-source VHSL tool
+>
+> I maintain an open-source (MIT) project that recomputes VHSL power-point ratings for
+> Region 6B from public schedules and results, so schools and families can see the
+> arithmetic behind a ranking. It is free, non-commercial, unaffiliated, and it publishes
+> no roster or student data — only school-level schedules and final scores.
+>
+> May I fetch [specific URLs / the public schedule pages for these schools] on a nightly
+> basis, at no more than one request per second, with a User-Agent identifying the project
+> and a contact address? I am happy to link to you as the source, to stop on request, and
+> to work within any rate limit you set.
+>
+> [name, project URL, contact]
