@@ -83,39 +83,40 @@ person maintaining a tool for it.
 
 ### The permission email
 
-Short, warm, and easy to say yes to — and it offers them a cheaper option than the one you
-are asking for, so "no" is not the only alternative to "yes".
+Write it like a person with one ask, not like a proposal. Short sentences, no bullet lists,
+no three-part symmetry, no em-dashes. And one concrete detail about why *you* care that
+only you could have written. That line is the difference between an email and a template.
 
-> **Subject:** Permission to read published schedules for a personal hobby project
+> **Subject:** Question about your 6B baseball schedule pages
 >
-> Hello —
+> Hi,
 >
-> I'm a Virginia high school sports fan working on a personal hobby project: a small
-> open-source notebook that recomputes VHSL power-point averages from schedules and final
-> scores. It's for my own curiosity — I like being able to check the arithmetic behind a
-> ranking instead of taking an average on faith — and it's how I'm learning my way around
-> software. It isn't a product: nothing is sold, there are no ads or subscriptions, and I'm
-> not building a competing service.
+> Not sure who handles this, so sorry if it's the wrong inbox.
 >
-> [project URL]
+> I've been building a small side project for myself, a script that works out VHSL
+> power-point averages for Region 6B baseball from schedules and final scores. Partly it's
+> an excuse to get better at Python. Partly I just wanted to see the arithmetic for myself
+> instead of trusting a number in a table.
 >
-> What I'd like to ask: may I read the public schedule pages for the Region 6B schools on a
-> nightly basis? I'd send at most one request per second, outside peak hours, with a
-> User-Agent that names the project and my email, and I'd cache each page for a week so
-> repeat visits cost you nothing.
+> [ONE HONEST SENTENCE, IN YOUR OWN WORDS: you follow a school, your kid plays, you coach,
+> you grew up in Woodbridge. Replace this and do not skip it.]
 >
-> If that's more than you'd like to give, I'd be just as happy with a monthly CSV export —
-> or a plain no. I'll keep typing results in by hand either way, which is what I do today,
-> and I won't take it personally.
+> Right now I type the scores in by hand from box scores. It works, but I'm always about a
+> week behind.
 >
-> So you know what you'd be saying yes to: the project stores school schedules and final
-> scores only — no rosters, no player names, no student information — and it publishes only
-> the averages it computes itself. I'd credit you as the source, take it down if you asked,
-> and stay inside any limit you set.
+> Would you mind if I pulled the public schedule pages for those 20 schools once a night?
+> One request a second, after midnight, with a user agent that says who I am and how to
+> reach me. I'd cache each page for a week so I'm not asking for the same thing twice.
 >
-> Thanks for considering it,
-> [name, email, project URL]
+> If that's a no, that's fine. A monthly CSV would do just as well. And if that's a no too,
+> I'll keep typing.
+>
+> I don't sell anything and there's no product here, just me and a text file. I'd credit you
+> as the source and stop if you asked. Happy to work inside whatever limits you want.
+>
+> Thanks,
+> [name]
+> [email, phone, project link]
 
-Two things worth keeping in it: the offer of a **monthly CSV** (a yes that costs them
-nothing), and an explicit **"a no is fine"**. Both make the request read as a person asking
-a favour rather than a company probing a rival.
+Three things must survive any edit: the monthly-CSV alternative, the explicit "a no is
+fine", and that bracketed personal line. Drop the personal line and it's a template again.
