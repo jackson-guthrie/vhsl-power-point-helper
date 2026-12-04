@@ -1,0 +1,35 @@
+# Inbox — where results come from
+
+One row per completed or scheduled varsity game. Every `*.csv` in this folder is read.
+
+```
+date,sport,season,level,home_school,away_school,home_score,away_score,status,source,source_url
+2025-04-08,baseball,2024-25,varsity,Battlefield,Patriot,4,2,final,scorebook,
+2025-04-10,baseball,2024-25,varsity,Gar-Field,Woodbridge,1,1,postponed,scorebook,
+```
+
+| column | notes |
+| --- | --- |
+| `date` | `YYYY-MM-DD`. Keep it as text; it is only used for ordering and the "as of" date. |
+| `sport` / `season` / `level` | Must match the rule file, or ingest fails. `level` is `varsity` only. |
+| `home_school` / `away_school` | Any name or alias from `data/alignment/2024-25.json`. Case does not matter. |
+| `home_score` / `away_score` | Whole numbers. For a forfeit, use the official forfeit score (7–0 by convention). |
+| `status` | `final`, `forfeit`, `canceled`, `postponed`. Only final and forfeit count. |
+| `source` | Where the row came from: `scorebook`, `ad-export`, `district-report`, … Shown on the site. |
+| `source_url` | Optional link to the published result. |
+
+Then:
+
+```
+make ingest rate site
+```
+
+Ingest reports **every** problem at once with file and line number, so fix the list and
+run it again. Unknown schools are an error by design — add them to
+`data/alignment/2024-25.json` rather than misspelling them.
+
+## How to fill this in without scraping
+
+Ask an AD or coach for their own ArbiterGame report export or a scorebook copy, or read
+the school's published schedule. That is a lawful handoff; scraping someone else's site
+is not, and is explicitly out of scope for this project.

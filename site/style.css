@@ -1,0 +1,148 @@
+:root {
+  --ink: #16181d;
+  --muted: #626b7a;
+  --line: #d9dee6;
+  --surface: #ffffff;
+  --sunken: #f6f7f9;
+  --accent: #0b5cad;
+  --warn-bg: #fff6e0;
+  --warn-line: #e0b252;
+  --warn-ink: #6b4a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e9edf3;
+    --muted: #9aa5b4;
+    --line: #2b323c;
+    --surface: #14171c;
+    --sunken: #1b2027;
+    --accent: #7db4f0;
+    --warn-bg: #2a2213;
+    --warn-line: #6b5323;
+    --warn-ink: #f0d59a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  max-width: 62rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+p { margin: 0 0 .75rem; }
+
+.sub { color: var(--muted); margin-bottom: 1.5rem; }
+.muted { color: var(--muted); font-size: .875rem; }
+
+.tag {
+  display: inline-block;
+  margin-left: .4rem;
+  padding: .1rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .75rem;
+  vertical-align: 1px;
+}
+.tag.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+
+.banner {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  color: var(--warn-ink);
+  padding: .75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .85em;
+}
+pre {
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .75rem;
+  overflow-x: auto;
+}
+
+table { border-collapse: collapse; width: 100%; }
+
+caption { text-align: left; color: var(--muted); font-size: .875rem; padding-bottom: .5rem; }
+
+th, td { padding: .5rem .5rem; border-bottom: 1px solid var(--line); text-align: left; }
+thead th {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  border-bottom-width: 2px;
+}
+
+.num { text-align: right; white-space: nowrap; }
+.strong { font-weight: 600; }
+
+tbody tr.team { cursor: pointer; }
+tbody tr.team:hover { background: var(--sunken); }
+tbody tr.team.open { background: var(--sunken); }
+tbody tr.team:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.toggle {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  margin-left: .4rem;
+  padding: .15rem .3rem;
+  border-radius: 4px;
+}
+.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.chip {
+  display: inline-block;
+  margin-left: .4rem;
+  padding: 0 .35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .7rem;
+  color: var(--muted);
+}
+.muted-chip { opacity: .8; }
+
+.cut { color: var(--accent); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+
+tr.detail > td { background: var(--sunken); padding: 0 0 1rem; }
+tr.detail table { margin: 0 0 .75rem; background: transparent; }
+tr.detail th, tr.detail td { border-bottom: 1px solid var(--line); font-size: .875rem; padding: .35rem .5rem; }
+tr.detail thead th { font-size: .7rem; }
+tr.detail tr.total td { font-weight: 600; border-bottom: 0; }
+
+.scroll { overflow-x: auto; margin: .75rem 1rem .5rem 1.25rem; }
+.scroll table { margin: 0; }
+tr.detail > td > p.equation { margin: .75rem 1rem .25rem 1.25rem; }
+
+.equation { font-weight: 600; }
+
+footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+footer a { color: var(--accent); }
+
+@media (max-width: 34rem) {
+  body { padding: 1.25rem .75rem 3rem; }
+  th, td { padding: .45rem .3rem; }
+  .scroll, tr.detail > td > p.equation { margin-left: .5rem; margin-right: .5rem; }
+  tr.detail th:nth-child(4), tr.detail td:nth-child(4),
+  tr.detail th:nth-child(5), tr.detail td:nth-child(5) { display: none; } /* class, type */
+  thead th:nth-child(3), td:nth-child(3) { display: none; } /* district column */
+}

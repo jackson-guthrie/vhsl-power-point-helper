@@ -1,0 +1,23 @@
+{
+  "season": "2024-25",
+  "sport": "baseball",
+  "region": "6B",
+  "family": "class_flat",
+  "verified": false,
+  "qualifiers": 8,
+  "max_games": null,
+  "district_game": {"win": 6, "tie": 4, "loss": 3},
+  "non_district": {
+    "win_by_class": {"6": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1},
+    "loss": 3,
+    "tie_offset": 1
+  },
+  "source_url": null,
+  "source_note": "The 6B baseball pattern (district 6/4/3; non-district win by opponent class 6..1; non-district tie = loss + 1) is the documented pattern from a Prep Baseball Report 6B preview. No 2025 Region 6B baseball seeding document has been located yet, so verified=false and the site must say so.",
+  "assumptions": [
+    "A non-district loss is worth 3 points. The source states tie = loss + 1 but never gives the loss value; 3 matches the district loss value and is the only reading that keeps ties at 4.",
+    "District tournament games between district members count as district games.",
+    "Every completed game counts toward the divisor; no games are dropped for max-games purposes (max_games is null).",
+    "Only varsity games are loaded."
+  ]
+}

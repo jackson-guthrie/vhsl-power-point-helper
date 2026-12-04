@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VHSL power points — Class 6 Region B baseball, 2025</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>VHSL power points</h1>
+  <p class="sub">
+    <strong>Baseball</strong> · Class 6 Region B · 2025 season
+    <span class="tag" id="rule-tag"></span>
+  </p>
+</header>
+
+<main>
+  <p class="banner" id="rule-banner" hidden>
+    The rating rule below is <strong>unverified</strong> for the 2025 season. It is the
+    documented Region 6B baseball pattern, not a rule confirmed by the region. Check with
+    your AD before treating any number here as official.
+  </p>
+
+  <section id="empty" hidden>
+    <h2>No results loaded yet</h2>
+    <p>
+      This site publishes whatever is in <code>data/inbox/*.csv</code>. Add one row per
+      game, then run <code>make ingest rate site</code>. Header:
+    </p>
+    <pre><code>date,sport,season,level,home_school,away_school,home_score,away_score,status,source,source_url</code></pre>
+    <p class="muted">
+      <code>status</code> is one of final, forfeit, canceled, postponed. The district flag is
+      derived from the alignment file, so it is never typed.
+    </p>
+  </section>
+
+  <section id="standings" hidden>
+    <table>
+      <caption id="caption"></caption>
+      <thead>
+        <tr>
+          <th scope="col" class="num">#</th>
+          <th scope="col">Team</th>
+          <th scope="col">District</th>
+          <th scope="col" class="num">W–L–T</th>
+          <th scope="col" class="num">GP</th>
+          <th scope="col" class="num">Pts</th>
+          <th scope="col" class="num">Rating</th>
+          <th scope="col">Cut</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="muted">
+      Select a team to see its exact equation. <span id="cut-note"></span>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p id="freshness"></p>
+  <p class="muted">
+    Unofficial. Every number is recomputed by this project from the games listed in
+    <code>data/</code> — nothing is copied from a vendor's page. Not affiliated with or
+    endorsed by VHSL, ArbiterSports, or any school. Spotted an error?
+    <a href="https://github.com/jackson-guthrie/vhsl-power-point-helper/issues">Open an issue</a>.
+  </p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+"""Build ratings JSON from committed games + alignment + rule."""
+
+import argparse
+import json
+import os
+import sys
+
+from rating.engine import rate
+
+DEFAULTS = {
+    "alignment": "data/alignment/2024-25.json",
+    "rules": "data/rules/2024-25/baseball/6B.json",
+    "games": "data/games/2024-25/baseball.ndjson",
+    "out": "data/ratings/2024-25/baseball/6B.json",
+}
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def load_games(path):
+    games = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                games.append(json.loads(line))
+    return games
+
+
+def check(ratings):
+    """The published numbers must be reproducible from their own breakdown."""
+    problems = []
+    for team in ratings["teams"]:
+        if team["rating"] is None:
+            if team["breakdown"]:
+                problems.append("%s: no rating but games present" % team["name"])
+            continue
+        total = sum(row["points"] for row in team["breakdown"])
+        if total != team["total_points"]:
+            problems.append(
+                "%s: breakdown sums to %s but total_points is %s"
+                % (team["name"], total, team["total_points"])
+            )
+        if len(team["breakdown"]) != team["games_counted"]:
+            problems.append("%s: breakdown length != games_counted" % team["name"])
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name, default in DEFAULTS.items():
+        parser.add_argument("--" + name, default=default)
+    args = parser.parse_args(argv)
+
+    ratings = rate(load_games(args.games), load_json(args.alignment), load_json(args.rules))
+    check(ratings)
+
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(ratings, fh, indent=2, ensure_ascii=False, default=float)
+        fh.write("\n")
+
+    print(
+        "rated %d of %d %s teams from %d games (as of %s)"
+        % (
+            ratings["rated_teams"],
+            ratings["member_teams"],
+            ratings["region"],
+            ratings["games_counted"],
+            ratings["as_of"],
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except ValueError as exc:
+        print("rating failed: %s" % exc, file=sys.stderr)
+        sys.exit(1)

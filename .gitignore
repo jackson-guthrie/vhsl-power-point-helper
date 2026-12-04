@@ -169,8 +169,8 @@ conda-meta/
 # Rope project settings
 .ropeproject
 
-# mkdocs/Zensical documentation
-/site
+# mkdocs/Zensical documentation (this repo's site/ is the published page, so the
+# template's blanket /site rule is removed; site/data/ is ignored further down)
 
 # mypy
 .mypy_cache/
@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# generated for the Pages artifact (make site)
+site/data/

@@ -1,0 +1,168 @@
+"""Load hand-entered results from data/inbox/*.csv into data/games/*.ndjson.
+
+This is the only door data comes in through (see "Hard compliance rules" in the build brief).
+Everything is validated up front and every problem is reported at once, because the
+person on the other end is typing scores into a spreadsheet and wants one list of fixes.
+"""
+
+import argparse
+import csv
+import glob
+import json
+import os
+import sys
+
+REQUIRED = [
+    "date",
+    "sport",
+    "season",
+    "level",
+    "home_school",
+    "away_school",
+    "home_score",
+    "away_score",
+    "status",
+    "source",
+]
+STATUSES = ("final", "forfeit", "canceled", "postponed")
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def name_index(alignment):
+    index = {}
+    for school in alignment["schools"]:
+        for name in [school["name"]] + school.get("aliases", []):
+            index[name.strip().casefold()] = school
+    return index
+
+
+def read_inbox(path):
+    """[(filename, line_number, row), ...] for every non-blank row in every CSV."""
+    rows = []
+    for filename in sorted(glob.glob(os.path.join(path, "*.csv"))):
+        with open(filename, newline="", encoding="utf-8-sig") as fh:
+            for line, row in enumerate(csv.DictReader(fh), start=2):
+                if any((value or "").strip() for value in row.values()):
+                    rows.append((os.path.basename(filename), line, row))
+    return rows
+
+
+def build_games(rows, alignment, rule, alignment_path="data/alignment/2024-25.json"):
+    index = name_index(alignment)
+
+    def school(value):
+        return index.get((value or "").strip().casefold())
+
+    problems = []
+    games = []
+    seen = set()
+    for source_file, line, row in rows:
+        where = "%s line %d" % (source_file, line)
+        missing = [field for field in REQUIRED if not (row.get(field) or "").strip()]
+        if missing:
+            problems.append("%s: missing %s" % (where, ", ".join(missing)))
+            continue
+
+        home, away = school(row["home_school"]), school(row["away_school"])
+        for value, found in ((row["home_school"], home), (row["away_school"], away)):
+            if found is None:
+                problems.append(
+                    "%s: unknown school %r - add it to %s"
+                    % (where, value, alignment_path)
+                )
+        if home is None or away is None:
+            continue
+        if home["id"] == away["id"]:
+            problems.append("%s: %s cannot play itself" % (where, home["name"]))
+            continue
+        if row["status"] not in STATUSES:
+            problems.append(
+                "%s: status %r not one of %s" % (where, row["status"], ", ".join(STATUSES))
+            )
+            continue
+        if row["sport"].strip().lower() != rule["sport"]:
+            problems.append(
+                "%s: sport %r does not match the rule sport %r"
+                % (where, row["sport"], rule["sport"])
+            )
+            continue
+        if row["season"].strip() != rule["season"]:
+            problems.append(
+                "%s: season %r does not match the rule season %r"
+                % (where, row["season"], rule["season"])
+            )
+            continue
+        if row["level"].strip().lower() != "varsity":
+            problems.append("%s: only varsity games are loaded" % where)
+            continue
+        try:
+            home_score, away_score = int(row["home_score"]), int(row["away_score"])
+        except ValueError:
+            problems.append("%s: scores must be whole numbers" % where)
+            continue
+
+        game_id = "%s-%s-%s" % (row["date"].strip(), home["id"], away["id"])
+        if game_id in seen:
+            problems.append("%s: duplicate game %s" % (where, game_id))
+            continue
+        seen.add(game_id)
+
+        games.append(
+            {
+                "id": game_id,
+                "date": row["date"].strip(),
+                "sport": rule["sport"],
+                "season": rule["season"],
+                "level": "varsity",
+                "home": home["id"],
+                "away": away["id"],
+                "home_score": home_score,
+                "away_score": away_score,
+                "status": row["status"],
+                # Derived, never typed: a district game is one between district members.
+                "is_district": bool(home["district"]) and home["district"] == away["district"],
+                "source": row["source"].strip(),
+                "source_url": (row.get("source_url") or "").strip(),
+            }
+        )
+
+    if problems:
+        raise ValueError("\n".join(problems))
+    return sorted(games, key=lambda g: (g["date"], g["id"]))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--alignment", default="data/alignment/2024-25.json")
+    parser.add_argument("--rules", default="data/rules/2024-25/baseball/6B.json")
+    parser.add_argument("--inbox", default="data/inbox")
+    parser.add_argument("--out", default="data/games/2024-25/baseball.ndjson")
+    args = parser.parse_args(argv)
+
+    games = build_games(
+        read_inbox(args.inbox), load_json(args.alignment), load_json(args.rules), args.alignment
+    )
+
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as fh:
+        for game in games:
+            fh.write(json.dumps(game, ensure_ascii=False) + "\n")
+
+    counted = [g for g in games if g["status"] in ("final", "forfeit")]
+    print(
+        "loaded %d games from %s (%d counted, %d not played)"
+        % (len(games), args.inbox, len(counted), len(games) - len(counted))
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except ValueError as exc:
+        print("ingest failed:\n%s" % exc, file=sys.stderr)
+        sys.exit(1)
