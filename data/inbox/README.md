@@ -24,6 +24,11 @@ Then:
 make ingest rate site
 ```
 
+Schools from **outside** Region 6B also belong in the alignment file, with `"region": null`
+and their real class — the engine needs an opponent's class to score a non-district game,
+and it refuses to guess. (Riverbend and Massaponax, for example, are Class 5 schools that
+Commonwealth District teams play.)
+
 Ingest reports **every** problem at once with file and line number, so fix the list and
 run it again. Unknown schools are an error by design — add them to
 `data/alignment/2024-25.json` rather than misspelling them.
