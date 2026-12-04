@@ -124,6 +124,7 @@ function render(data) {
 
   const sources = [...new Set((data.teams || []).flatMap((t) => t.breakdown.map((b) => b.source)).filter(Boolean))];
   if (sources.length) byId("freshness").textContent += ` · sources: ${sources.join(", ")}`;
+  if (dataSource) byId("freshness").textContent += ` · read from ${dataSource}`;
 
   if (!data.rated_teams) {
     byId("empty").hidden = false;
@@ -142,13 +143,29 @@ function render(data) {
   data.teams.forEach((team) => rows.append(...renderTeam(team)));
 }
 
-fetch("data/ratings.json")
-  .then((response) => {
-    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-    return response.json();
-  })
+// The published data lives on a branch (see publish.py); the local copy is what makes
+// `make serve` work offline, and it is the fallback when the branch is unreachable.
+let dataSource = "";
+const SOURCES = [window.VHSL_DATA_URL, "data/ratings.json"].filter(Boolean);
+
+async function loadData() {
+  for (const url of SOURCES) {
+    try {
+      const response = await fetch(url, { cache: "no-cache" });
+      if (response.ok) {
+        dataSource = new URL(url, location.href).host + new URL(url, location.href).pathname;
+        return response.json();
+      }
+    } catch (error) {
+      /* try the next source */
+    }
+  }
+  throw new Error("no data source reachable");
+}
+
+loadData()
   .then(render)
   .catch((error) => {
     byId("empty").hidden = false;
-    byId("freshness").textContent = `Could not load data/ratings.json (${error.message}).`;
+    byId("freshness").textContent = `Could not load ratings (${error.message}).`;
   });

@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: all ingest rate site serve test clean
+.PHONY: all ingest rate site serve test clean publish publish-dry
 
 all: ingest site
 
@@ -18,6 +18,13 @@ site: rate
 
 serve: site
 	$(PY) -m http.server 8000 --directory site
+
+# Data lives on the `data` branch, not in the code tree.
+publish: site
+	$(PY) publish.py
+
+publish-dry: site
+	$(PY) publish.py --dry-run
 
 test:
 	$(PY) -m unittest discover -s tests -t . -v

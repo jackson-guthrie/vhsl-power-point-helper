@@ -18,7 +18,8 @@ make serve         # http://localhost:8000
 ```
 
 `make all` does ingest → rate → site in one go, which is also what the nightly workflow
-runs.
+runs. `make publish` pushes the numbers to the `data` branch; `make publish-dry` shows
+what would go up without touching the remote.
 
 ## How it fits together
 
@@ -29,11 +30,26 @@ data/inbox/*.csv            <- people type or paste results here (the only input
 data/games/…ndjson          <- canonical games, one JSON object per line
         │  rating/engine.py     pure function: games + alignment + rule -> ratings
         ▼
-data/ratings/…6B.json       <- teams, ranks, and a per-game breakdown
-        │  make site
+data/ratings/…6B.json       <- teams, ranks, and a per-game breakdown (gitignored)
+        │  make site / publish.py
         ▼
-site/                       <- one HTML page, one JS file, one CSS file
+site/ + the `data` branch   <- one static page; the numbers live on their own branch
 ```
+
+### Where the data lives
+
+The code tree holds source only. `publish.py` force-pushes `ratings.json` and
+`games.ndjson` to an orphan `data` branch, and the page reads that branch over HTTPS
+(`site/config.js`). Two consequences: nightly refreshes never touch `main`, and a run that
+fails halfway cannot leave the repository half-written.
+
+- Local: the page falls back to `site/data/ratings.json`, so `make serve` works offline.
+- CI: the `nightly` workflow runs `make all`, then `publish.py`; the deploy job ships
+  `site/`, which carries the same JSON as a fallback.
+- Publishing needs a **public** repo for `raw.githubusercontent.com` to serve the branch
+  anonymously. Until then the branch exists but 404s to the browser and every page uses
+  the local copy. Swap `VHSL_DATA_URL` for an R2/S3 URL if you would rather keep the repo
+  private and hold credentials in Actions secrets.
 
 - `data/alignment/2024-25.json` — who is in Region 6B, their class and district.
 - `data/rules/2024-25/baseball/6B.json` — the point table, plus a `verified` flag and the
@@ -67,6 +83,12 @@ does not use anybody's account to fetch data. Those sites' robots.txt and terms 
 and Virginia's computer-crimes statute makes "without authority" copying a criminal
 matter, not just a contractual one. Data comes from a lawful handoff — an AD's export, a
 scorebook, a published schedule — as CSV. See "Hard compliance rules" in `the build brief`.
+
+`ingest/permissions.py` enforces that rather than trusting good intentions: the only
+network call in the repo refuses to run unless the source has a written grant recorded in
+`ingest/sources.json` *and* passes its own `robots.txt` at request time. The registry ships
+empty, so today nothing can be fetched at all. `python3 -m ingest.permissions` shows what
+is registered; `ingest/README.md` lists the three lawful routes and what each one needs.
 
 Results are recomputed from those games; nothing is copied from a vendor's page. The site
 is unofficial and not affiliated with or endorsed by VHSL, ArbiterSports or any school.
