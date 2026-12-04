@@ -52,6 +52,26 @@ pick this repo, and set:
 and Cloudflare's image does not need Python or `make`. Every push to `main` redeploys the four
 files; the nightly data refresh reaches users without a deploy.
 
+## Key hygiene
+
+Two keys, two very different lifetimes:
+
+| key | lives in | exposed by design? |
+| --- | --- | --- |
+| publishable / anon | `site/config.js`, committed | yes — it ships to every browser |
+| secret / service_role | GitHub Actions secrets only | no — it bypasses row level security |
+
+A private repo is not a secret store: anything committed stays in the git history that every
+future clone and fork carries, and removing it later means rewriting history. Cloudflare does
+not need the secret either — the site is static and the secret is only used by the nightly
+workflow.
+
+If a secret key is ever pasted into a chat, an issue, a log, or a commit, rotate it in the
+dashboard (*Project Settings → API Keys → rotate*) and update the `SUPABASE_SERVICE_KEY`
+secret. Rotating takes seconds and costs nothing; assuming nobody read it does not.
+
+`tests/test_config.py` fails the build if a secret key value ever reaches `site/`.
+
 ## Day to day
 
 ```bash
