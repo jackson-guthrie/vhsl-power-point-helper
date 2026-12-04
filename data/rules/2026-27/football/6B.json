@@ -7,6 +7,7 @@
   "qualifiers": 8,
   "max_games": null,
   "counted_games_limit": 10,
+  "season_start": "2026-08-25",
   "win": 26,
   "loss": 14,
   "rider": {"win": 2, "loss": 1, "tie": 1},
@@ -16,6 +17,7 @@
     "No classification bonus term: the sheet reconciles exactly without one.",
     "Rider points use the opponent's full win count as published, not wins at the time the game was played.",
     "A tie earns the loss value plus the loss rider weight.",
-    "Playoff games do not count toward power points; only regular-season results should be loaded."
+    "Playoff games do not count toward power points; the ten-game cap keeps them out.",
+    "season_start is inferred from the schedule (the first real games are 2026-08-28); VHSL publishes a first-contest date that should replace it. Mid-August rows are scrimmages and Arbiter records them as ties, so without this they enter the divisor."
   ]
 }

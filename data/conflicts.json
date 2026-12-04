@@ -1,6 +1,134 @@
 {
   "sources": [
+    "arbiterlive.csv",
     "novasportslive.csv"
   ],
-  "conflicts": []
+  "conflicts": [
+    {
+      "game": {
+        "date": "2026-09-03",
+        "home_school": "independence",
+        "away_school": "potomac-falls"
+      },
+      "sources": [
+        {
+          "source": "arbiterlive",
+          "score": "40-27"
+        },
+        {
+          "source": "novasportslive",
+          "score": "40-21"
+        }
+      ],
+      "kept": "arbiterlive"
+    },
+    {
+      "game": {
+        "date": "2026-09-18",
+        "home_school": "broad-run",
+        "away_school": "charles-colgan"
+      },
+      "sources": [
+        {
+          "source": "arbiterlive",
+          "score": "36-27"
+        },
+        {
+          "source": "novasportslive",
+          "score": "33-29"
+        }
+      ],
+      "kept": "arbiterlive"
+    },
+    {
+      "game": {
+        "date": "2026-10-02",
+        "home_school": "osbourn-park",
+        "away_school": "patriot"
+      },
+      "sources": [
+        {
+          "source": "arbiterlive",
+          "score": "7-56"
+        },
+        {
+          "source": "novasportslive",
+          "score": "7-50"
+        }
+      ],
+      "kept": "arbiterlive"
+    },
+    {
+      "game": {
+        "date": "2026-10-23",
+        "home_school": "c-d-hylton",
+        "away_school": "gar-field"
+      },
+      "sources": [
+        {
+          "source": "arbiterlive",
+          "score": "14-55"
+        },
+        {
+          "source": "novasportslive",
+          "score": "15-55"
+        }
+      ],
+      "kept": "arbiterlive"
+    },
+    {
+      "game": {
+        "date": "2026-10-30",
+        "home_school": "c-d-hylton",
+        "away_school": "freedom-woodbridge"
+      },
+      "sources": [
+        {
+          "source": "arbiterlive",
+          "score": "28-8"
+        },
+        {
+          "source": "novasportslive",
+          "score": "14-8"
+        }
+      ],
+      "kept": "arbiterlive"
+    },
+    {
+      "game": {
+        "date": "2026-10-30",
+        "home_school": "forest-park",
+        "away_school": "charles-colgan"
+      },
+      "sources": [
+        {
+          "source": "arbiterlive",
+          "score": "28-14"
+        },
+        {
+          "source": "novasportslive",
+          "score": "28-7"
+        }
+      ],
+      "kept": "arbiterlive"
+    },
+    {
+      "game": {
+        "date": "2026-10-30",
+        "home_school": "unity-reed",
+        "away_school": "osbourn-park"
+      },
+      "sources": [
+        {
+          "source": "arbiterlive",
+          "score": "28-7"
+        },
+        {
+          "source": "novasportslive",
+          "score": "60-7"
+        }
+      ],
+      "kept": "arbiterlive"
+    }
+  ]
 }

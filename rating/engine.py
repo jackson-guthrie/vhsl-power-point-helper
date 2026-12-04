@@ -56,38 +56,41 @@ def result_for(team_id, game):
     return "tie"
 
 
-def regular_season(games, limit):
-    """Ids of the games that count, when the rule caps the season length.
+def regular_season(games, limit, start=None):
+    """The games each team played inside its own regular season, keyed by team id.
 
-    VHSL power points price the regular season only, and the source does not label
-    playoff games, so "the first N games by date" is the rule. It is applied per team,
-    so a game counts only if it is inside the regular season for both participants.
+    VHSL power points price the regular season, and not every source labels playoff games,
+    so the rule is "a team's first N games by date". It is deliberately per team: a game
+    can be inside one side's regular season and outside the other's, and each team's
+    divisor is its own.
     """
-    if not limit:
-        return {game["id"] for game in games}
-    seen = {}
-    counted = set()
+    windows = {}
     for game in sorted(games, key=lambda g: (g["date"], g["id"])):
-        eligible = all(seen.get(game[side], 0) < limit for side in ("home", "away"))
-        for side in ("home", "away"):
-            seen[game[side]] = seen.get(game[side], 0) + 1
-        if eligible:
-            counted.add(game["id"])
-    return counted
-
-
-def win_counts(games, counted=None):
-    """Wins per team, which is what rider points price."""
-    wins = {}
-    for game in games:
         if game["status"] not in COUNTED_STATUS:
             continue
-        if counted is not None and game["id"] not in counted:
-            continue
-        if game["home_score"] > game["away_score"]:
-            wins[game["home"]] = wins.get(game["home"], 0) + 1
-        elif game["away_score"] > game["home_score"]:
-            wins[game["away"]] = wins.get(game["away"], 0) + 1
+        if start and game["date"] < start:
+            continue  # pre-season scrimmage or benefit game
+        for side in ("home", "away"):
+            windows.setdefault(game[side], []).append(game)
+    if limit:
+        for team in windows:
+            windows[team] = windows[team][:limit]
+    return windows
+
+
+def win_counts(windows):
+    """Wins per team inside its own regular season, which is what rider points price."""
+    wins = {}
+    for team, games in windows.items():
+        for game in games:
+            if game["home_score"] > game["away_score"]:
+                winner = game["home"]
+            elif game["away_score"] > game["home_score"]:
+                winner = game["away"]
+            else:
+                continue
+            if winner == team:
+                wins[team] = wins.get(team, 0) + 1
     return wins
 
 
@@ -96,20 +99,20 @@ def rate(games, alignment, rule):
     with_results = {g["home"] for g in games} | {g["away"] for g in games}
     region = rule["region"]
     members = [s for s in alignment["schools"] if s.get("region") == region]
-    counted = regular_season(
-        [g for g in games if g["status"] in COUNTED_STATUS], rule.get("counted_games_limit")
+    windows = regular_season(
+        [g for g in games if g["status"] in COUNTED_STATUS],
+        rule.get("counted_games_limit"),
+        rule.get("season_start"),
     )
-    wins = win_counts(games, counted)
+    wins = win_counts(windows)
 
     entries = {s["id"]: [] for s in members}
-    for game in games:
-        if game["status"] not in COUNTED_STATUS or game["id"] not in counted:
+    for team_id, team_games in windows.items():
+        if team_id not in entries:
             continue
-        for side, other in (("home", "away"), ("away", "home")):
-            team_id = game[side]
-            if team_id not in entries:
-                continue
-            opponent = schools[game[other]]
+        for game in team_games:
+            other = game["away"] if game["home"] == team_id else game["home"]
+            opponent = schools[other]
             result = result_for(team_id, game)
             total, base, rider, note = points_for(
                 rule,

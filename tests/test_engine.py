@@ -163,6 +163,27 @@ class RateTest(unittest.TestCase):
         self.assertEqual([t["name"] for t in teams[:2]], ["Alpha", "Bravo"])
         self.assertFalse(teams[0]["tie"])
 
+    def test_games_before_season_start_do_not_count(self):
+        rule = dict(RULE, counted_games_limit=10, season_start="2026-08-25")
+        games = [
+            game("a", "b", 3, 3, date="2026-08-13", is_district=True),   # scrimmage
+            game("a", "b", 7, 0, date="2026-08-28", is_district=True),   # week 1
+        ]
+        teams = {t["name"]: t for t in rate(games, ALIGNMENT, rule)["teams"]}
+        self.assertEqual(teams["Alpha"]["games_counted"], 1)
+        self.assertEqual(teams["Alpha"]["record"]["ties"], 0)
+
+    def test_cap_is_applied_per_team_not_per_game(self):
+        rule = dict(RULE, counted_games_limit=1, season_start=None)
+        games = [
+            game("a", "b", 3, 0, date="2026-08-28", is_district=True),
+            game("b", "c", 5, 0, date="2026-09-04", is_district=True),
+        ]
+        teams = {t["name"]: t for t in rate(games, ALIGNMENT, rule)["teams"]}
+        self.assertEqual(teams["Alpha"]["games_counted"], 1)   # only game one
+        self.assertEqual(teams["Bravo"]["games_counted"], 1)   # its first game, not two
+        self.assertEqual(teams["Bravo"]["record"]["wins"], 0)  # the win came second
+
     def test_equal_ratings_are_flagged_as_tied(self):
         games = [
             game("a", "d", 1, 0, is_district=False),

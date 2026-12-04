@@ -22,11 +22,12 @@ teams:
 # Reads novasportslive.com, which permits crawling (see ingest/sources.json).
 fetch:
 	$(PY) -m ingest.adapters.novasportslive --season $(SEASON) --limit 75
+	$(PY) -m ingest.adapters.arbiterlive --season $(SEASON)
 	$(MAKE) merge
 
 # Picks one row per game across every source in raw/, recording disagreements.
 merge:
-	$(PY) -m ingest.reconcile --inbox $(INBOX) --precedence ad-export novasportslive
+	$(PY) -m ingest.reconcile --inbox $(INBOX) --precedence arbiterlive novasportslive
 
 ingest:
 	$(PY) -m ingest.load --alignment $(ALIGNMENT) --rules $(RULES) \
