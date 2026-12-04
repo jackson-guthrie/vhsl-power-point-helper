@@ -9,6 +9,26 @@ behind each number — one row per game, so a coach can check it by hand.
 
 Runs on Python's standard library alone. No dependencies, no server, no database.
 
+## Running it
+
+```bash
+make all      # merge sources -> ingest -> rate -> stage site/data/ratings.json
+make serve    # builds, then serves site/ at http://localhost:8000
+make test     # 43 tests, no network
+```
+
+`make serve` runs the build first, so a fresh clone works with that one command. To look at
+it from another device on the same network:
+`python3 -m http.server 8000 --bind 0.0.0.0 --directory site`.
+
+### No Docker
+
+The site is four static files and the pipeline is Python standard library only. A container
+would add an image, a port map and a data volume in order to run
+`python3 -m http.server`, and the nightly refresh already runs on GitHub Actions. It earns
+its keep only if this ever needs to run unattended on a machine you own — and even then a
+systemd timer calling `make all && make publish` is smaller than a Dockerfile.
+
 ## Quickstart
 
 ```bash

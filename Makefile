@@ -45,7 +45,9 @@ site: rate
 	mkdir -p site/data
 	cp $(RATINGS) site/data/ratings.json
 
-serve: site
+# Full build first, so a fresh clone can serve without running anything else.
+serve: all
+	@echo "http://localhost:8000"
 	$(PY) -m http.server 8000 --directory site
 
 # Data lives on the `data` branch, not in the code tree.
