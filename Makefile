@@ -11,9 +11,13 @@ INBOX ?= data/inbox/$(SPORT)
 GAMES ?= data/games/$(SEASON)/$(SPORT).ndjson
 RATINGS ?= data/ratings/$(SEASON)/$(SPORT)/$(REGION).json
 
-.PHONY: all fetch merge ingest rate site serve test clean publish publish-dry demo football
+.PHONY: all fetch merge ingest rate site serve test clean publish publish-dry demo football teams
 
 all: merge ingest site
+
+# Resolve each school to its Arbiter ids. Runs once a season, not nightly.
+teams:
+	$(PY) tools/resolve_teams.py --season $(SEASON)
 
 # Reads novasportslive.com, which permits crawling (see ingest/sources.json).
 fetch:

@@ -20,7 +20,8 @@ date,sport,season,level,home_school,away_school,home_score,away_score,status,sou
 
 **Only five columns are required:** `date`, `home_school`, `away_school`, `home_score`,
 `away_score`. The rest default to `final` / `import` / `varsity` / the rule's sport and
-season. So an AD's export usually works untouched — headers are matched ignoring case and
+season. So a spreadsheet you already keep usually works untouched — headers are matched
+ignoring case and
 punctuation, and common export names are recognized:
 
 | export header | maps to |
@@ -52,6 +53,6 @@ run it again. Unknown schools are an error by design — add them to
 
 ## How to fill this in without scraping
 
-Ask an AD or coach for their own ArbiterGame report export or a scorebook copy, or read
-the school's published schedule. That is a lawful handoff; scraping someone else's site
-is not, and is explicitly out of scope for this project.
+Type it from a published score, a bracket, or a scorebook you keep yourself. This file is
+the manual door: it exists for the seasons and sports no public source covers, and for
+spot corrections when a source is wrong.

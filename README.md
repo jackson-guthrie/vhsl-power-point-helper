@@ -87,8 +87,8 @@ effort:
 1. **Sixty seconds a day.** Paste the day's results into `data/inbox/baseball-2024-25.csv`
    (or drop a new dated CSV beside it), then `make all && make publish`. Two or three rows
    is a normal day.
-2. **An AD's export.** Whoever runs the team's ArbiterSports account can export the
-   schedule report; drop it in the inbox and the same nightly job handles the rest.
+2. **A second public source.** Anything you can read goes in `data/inbox/<sport>/raw/`
+   as a CSV; the merge step reconciles it against the others and records disagreements.
 3. **A written grant** (`ingest/README.md`). Then one adapter makes it unattended — and an
    adapter is small: it calls `ingest.permissions.fetch` and writes CSV rows to the inbox.
    Nothing in `rating/` or `site/` changes.
@@ -103,8 +103,9 @@ guarding against.
 It does not scrape ArbiterSports, ArbiterLive, MaxPreps or any other vendor site, and it
 does not use anybody's account to fetch data. Those sites' robots.txt and terms forbid it,
 and Virginia's computer-crimes statute makes "without authority" copying a criminal
-matter, not just a contractual one. Data comes from a lawful handoff — an AD's export, a
-scorebook, a published schedule — as CSV. See "Hard compliance rules" in `the build brief`.
+matter, not just a contractual one. Data comes from public sources that permit reading,
+reconciled against each other, with a CSV file as the manual fallback. See "Hard compliance
+rules" in `the build brief`.
 
 `ingest/permissions.py` enforces that rather than trusting good intentions: the only
 network call in the repo refuses to run unless the source has a written grant recorded in

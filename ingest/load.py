@@ -13,7 +13,7 @@ import os
 import re
 import sys
 
-# An AD's export does not use our column names, so only the five fields that cannot be
+# A spreadsheet does not use our column names, so only the five fields that cannot be
 # inferred are required; everything else gets a default.
 REQUIRED = ["date", "home_school", "away_school", "home_score", "away_score"]
 DEFAULTS = {"status": "final", "source": "import", "level": "varsity", "source_url": ""}

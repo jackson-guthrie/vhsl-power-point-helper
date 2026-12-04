@@ -1,0 +1,168 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "source": "arbiterlive.com school pages (one-time resolution)",
+  "resolved": [
+    {
+      "school": "woodbridge",
+      "arbiter_name": "Woodbridge Senior High School",
+      "entity_id": "26180",
+      "address": "0.8; } Woodbridge Senior High School 3001 Old Bridge Rd Woodbridge, VA 22192",
+      "football_varsity_team_id": "7487389",
+      "sports": 22
+    },
+    {
+      "school": "gar-field",
+      "arbiter_name": "Gar-Field High School",
+      "entity_id": "8268",
+      "address": "0.8; } Gar-Field High School 14000 Smoketown Rd Woodbridge, VA 22192",
+      "football_varsity_team_id": "7635163",
+      "sports": 21
+    },
+    {
+      "school": "forest-park",
+      "arbiter_name": "Forest Park High School",
+      "entity_id": "7711",
+      "address": "0.8; } Forest Park High School 15721 Forest Park Drive Woodbridge, VA 22193",
+      "football_varsity_team_id": "7633534",
+      "sports": 22
+    },
+    {
+      "school": "charles-colgan",
+      "arbiter_name": "Colgan High School",
+      "entity_id": "43358",
+      "address": "0.8; } Colgan High School 13833 Dumfries Road Manassas, VA 20112",
+      "football_varsity_team_id": "7630190",
+      "sports": 23
+    },
+    {
+      "school": "potomac",
+      "arbiter_name": "Potomac Senior High School",
+      "entity_id": "18476",
+      "address": "0.8; } Potomac Senior High School 3401 Four Year Trl Dumfries, VA 22026",
+      "football_varsity_team_id": "7635826",
+      "sports": 20
+    },
+    {
+      "school": "c-d-hylton",
+      "arbiter_name": "C.D. Hylton High School",
+      "entity_id": "27447",
+      "address": "0.8; } C.D. Hylton High School 14051 Spriggs Road Woodbridge, VA 22193",
+      "football_varsity_team_id": "7630122",
+      "sports": 21
+    },
+    {
+      "school": "freedom-woodbridge",
+      "arbiter_name": "Freedom High School",
+      "entity_id": "8018",
+      "address": "0.8; } Freedom High School 15201 Neabsco Mills Road Woodbridge, VA 22191",
+      "football_varsity_team_id": "7771527",
+      "sports": 20
+    },
+    {
+      "school": "battlefield",
+      "arbiter_name": "Battlefield High School",
+      "entity_id": "27268",
+      "address": "0.8; } Battlefield High School 15000 Graduation Drive Haymarket, VA 20169",
+      "football_varsity_team_id": "7530741",
+      "sports": 20
+    },
+    {
+      "school": "gainesville",
+      "arbiter_name": "Gainesville High School",
+      "entity_id": "118381",
+      "address": "0.8; } Gainesville High School 13150 University Blvd. Gainesville, VA 20155",
+      "football_varsity_team_id": "9256533",
+      "sports": 21
+    },
+    {
+      "school": "patriot",
+      "arbiter_name": "Patriot High School",
+      "entity_id": "37095",
+      "address": "0.8; } Patriot High School 10504 Kettle Run Road Nokesville, VA 20181",
+      "football_varsity_team_id": "7635789",
+      "sports": 20
+    },
+    {
+      "school": "independence",
+      "arbiter_name": "Independence High School",
+      "entity_id": "50043",
+      "address": "23115 Learning Circle Ashburn, VA 20148",
+      "football_varsity_team_id": "8276713",
+      "sports": 21
+    },
+    {
+      "school": "osbourn",
+      "arbiter_name": "Osbourn High School",
+      "entity_id": "17190",
+      "address": "0.8; } Osbourn High School 1977 Eagle Way Manassas, VA 20110",
+      "football_varsity_team_id": "7635736",
+      "sports": 21
+    },
+    {
+      "school": "unity-reed",
+      "arbiter_name": "Unity Reed High School",
+      "entity_id": "22593",
+      "address": "0.8; } Unity Reed High School 8820 Rixlew Ln Manassas, VA 20109",
+      "football_varsity_team_id": "9323602",
+      "sports": 19
+    },
+    {
+      "school": "osbourn-park",
+      "arbiter_name": "Osbourn Park High School",
+      "entity_id": "17189",
+      "address": "0.8; } Osbourn Park High School 8909 Euclid Ave Manassas, VA 20111",
+      "football_varsity_team_id": "7635741",
+      "sports": 23
+    },
+    {
+      "school": "colonial-forge",
+      "arbiter_name": "Colonial Forge High School",
+      "entity_id": "4745",
+      "address": "0.8; } Colonial Forge High School 550 Courthouse Rd Stafford, VA 22554",
+      "football_varsity_team_id": "7630401",
+      "sports": 19
+    },
+    {
+      "school": "brooke-point",
+      "arbiter_name": "Brooke Point High School",
+      "entity_id": "2525",
+      "address": "0.8; } Brooke Point High School 1700 Courthouse Rd Stafford, VA 22554",
+      "football_varsity_team_id": "7630107",
+      "sports": 18
+    },
+    {
+      "school": "stafford",
+      "arbiter_name": "Stafford High School",
+      "entity_id": "22428",
+      "address": "0.8; } Stafford High School 63 Stafford Indians Ln Fredericksburg, VA 22405",
+      "football_varsity_team_id": "7308763",
+      "sports": 19
+    },
+    {
+      "school": "mountain-view",
+      "arbiter_name": "Mountain View High School",
+      "entity_id": "15397",
+      "address": "0.8; } Mountain View High School 2135 Mountain View Road Stafford, VA 22556",
+      "football_varsity_team_id": "7635440",
+      "sports": 17
+    },
+    {
+      "school": "north-stafford",
+      "arbiter_name": "North Stafford High School",
+      "entity_id": "16379",
+      "address": "0.8; } North Stafford High School 839 Garrisonville Road Stafford, VA 22554",
+      "football_varsity_team_id": "7635669",
+      "sports": 18
+    },
+    {
+      "school": "hartwood",
+      "arbiter_name": "Hartwood High School",
+      "entity_id": "123445",
+      "address": "0.8; } Hartwood High School 555 Stafford Plaza Drive Fredericksburg, VA 22406",
+      "football_varsity_team_id": "11558325",
+      "sports": 22
+    }
+  ],
+  "problems": []
+}

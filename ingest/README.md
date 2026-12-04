@@ -5,7 +5,7 @@ Two things live here.
 ## 1. `load.py` — the door that is open
 
 Reads `data/inbox/*.csv` and writes canonical games. This is how data arrives today, and
-it is the path a scorekeeper or AD uses. See `data/inbox/README.md`.
+it is the path a hand-kept spreadsheet uses. See `data/inbox/README.md`.
 
 ## 1a. `reconcile.py` — the seam that keeps one source from owning the pipeline
 
@@ -45,7 +45,7 @@ Today it prints `no sources registered`. That is the correct state.
 
 | route | what it takes | nightly automation |
 | --- | --- | --- |
-| CSV from an AD / coach export | someone with an ArbiterSports account exports their own schedule report | no |
+| CSV you type or keep yourself | a spreadsheet of results, any column names | no |
 | Your own district's data | PWCS publishes schedules per school; if the district offers an export, that is a permission in hand | yes, if they say so |
 | Written permission from a vendor | one email granting use of public schedules in a free, non-commercial, open-source project | yes |
 
@@ -120,7 +120,8 @@ only you could have written. That line is the difference between an email and a 
 >
 > Would you mind if I pulled the public schedule pages for those 20 schools once a night?
 > One request a second, after midnight, with a user agent that says who I am and how to
-> reach me. I'd cache each page for a week so I'm not asking for the same thing twice.
+> reach me, and a link to what this is. I'd cache each page for a week so I'm not asking
+> for the same thing twice.
 >
 > If that's a no, that's fine. A monthly CSV would do just as well. And if that's a no too,
 > I'll keep typing.
@@ -129,8 +130,8 @@ only you could have written. That line is the difference between an email and a 
 > as the source and stop if you asked. Happy to work inside whatever limits you want.
 >
 > Thanks,
-> [name]
-> [email, phone, project link]
+> Jackson Guthrie
+> https://www.linkedin.com/in/jacksonguthrie/
 
 Three things must survive any edit: the monthly-CSV alternative, the explicit "a no is
 fine", and that bracketed personal line. Drop the personal line and it's a template again.
