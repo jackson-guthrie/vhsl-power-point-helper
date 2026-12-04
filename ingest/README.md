@@ -53,6 +53,34 @@ deception too; and the browser-facing effect is that the lying string sits in th
 repository as evidence. `ingest/permissions.py` documents this and
 `tests/test_permissions.py` fails if the constant ever changes to a crawler identity.
 
+### The partner API (checked, August 2026)
+
+`https://partner.arbitersports.com/index.html` is a Swagger UI page, and its **Authorize**
+button is a paste box for a JWT you are supposed to already have — not a login and not a
+signup. From the published spec (`/swagger/v1/swagger.json`):
+
+- one security scheme: `type: apiKey`, `in: header`, `name: Authorization`, "JWT
+  Authorization header using the Bearer scheme";
+- `security: [{Bearer: []}]` applies globally — **no endpoint** declares `security: []`,
+  so nothing is anonymous;
+- there is **no token, login, or auth path** in the spec, which means tokens are issued out
+  of band, by Arbiter, to an account;
+- confirmed live: `GET /api/School/GetAllSchools?StateAbbreviation=VA` returns **401**
+  without a token;
+- the `info.license: MIT` on that page is the licence field of the **spec document**
+  (Swagger's boilerplate), not a licence for the data. It grants nothing.
+
+Access is a partner agreement with an account attached, and the data you can read is
+scoped to that account's groups and schools — `GetGames` filters by `GroupIds`/`SchoolIds`,
+so a token for one school returns that school's games, not the region. The contact on the
+spec is `a sales address`, which tells you what kind of conversation it is: a
+customer/vendor one, not a developer signup.
+
+If you want to ask anyway, the specific ask that is easiest to say yes to is a
+**read-only token scoped to Region 6B, at a stated rate limit**, from a district that
+already pays for the product — the district is the customer of record, and you are the
+person maintaining a tool for it.
+
 ### The permission email
 
 Short, warm, and easy to say yes to — and it offers them a cheaper option than the one you
