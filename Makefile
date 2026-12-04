@@ -1,4 +1,5 @@
 PY ?= python3
+PORT ?= 8000
 
 # The active slice. Override on the command line to rate another sport or season, e.g.
 #   make rate SEASON=2024-25 SPORT=baseball INBOX=data/inbox ALIGNMENT=data/alignment/2024-25.json
@@ -47,8 +48,8 @@ site: rate
 
 # Full build first, so a fresh clone can serve without running anything else.
 serve: all
-	@echo "http://localhost:8000"
-	$(PY) -m http.server 8000 --directory site
+	@echo "http://localhost:$(PORT)"
+	$(PY) -m http.server $(PORT) --directory site
 
 # Data lives on the `data` branch, not in the code tree.
 publish: site
