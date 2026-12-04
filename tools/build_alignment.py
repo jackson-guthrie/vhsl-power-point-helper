@@ -8,8 +8,15 @@ hand-typed. It copies membership and district only — the class comes from the 
 """
 
 import argparse
+import html
 import json
 import os
+import re
+
+
+def slug(name):
+    """Same rule the adapters use, so a generated id matches a scraped one."""
+    return re.sub(r"[^a-z0-9]+", "-", html.unescape(name).lower()).strip("-")
 
 
 def build(directory, season, region):
@@ -24,8 +31,8 @@ def build(directory, season, region):
         "verified": False,
         "schools": [
             {
-                "id": school["id"],
-                "name": school["name"],
+                "id": slug(school["name"]),
+                "name": html.unescape(school["name"]),
                 "class": int(region[0]),
                 "region": region,
                 "district": school["district"],

@@ -15,6 +15,7 @@ import argparse
 import csv
 import json
 import os
+import html as html_lib
 import re
 
 from ingest.permissions import fetch, load_sources
@@ -43,6 +44,10 @@ def parse_team(html):
     """(name, class, region, games) from one /teams/<slug> page."""
     body = html.replace("<!-- -->", "")
     name = _one(r'<h1[^>]*>\s*([^<]+?)\s*</h1>', body) or _one(r'aria-label="([^"]+)"', body)
+    # The page ships entities: "Thomas Jefferson S&amp;T" slugified to `...-s-amp-t`, which
+    # then matched nothing in the games. Unescape before anyone hashes the name.
+    if name:
+        name = html_lib.unescape(name).strip()
     klass = _one(r"Class (\d)", body)
     region = _one(r"Region (\d[A-D])", body)
 
