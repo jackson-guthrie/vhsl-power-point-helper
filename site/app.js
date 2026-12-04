@@ -28,36 +28,56 @@ function apiHeaders() {
   };
 }
 
+/* Local files are the fallback only for `make serve`: on a deploy there are none, so a
+   Supabase outage still surfaces instead of quietly serving stale numbers. */
+async function localIndex() {
+  const response = await fetch("data/index.json?v=" + Date.now());
+  if (!response.ok) throw new Error(`${response.status} for data/index.json`);
+  return response.json();
+}
+
 async function fetchIndex() {
-  if (!CLOUD) {
-    const response = await fetch("data/index.json?v=" + Date.now());
-    if (!response.ok) throw new Error(`${response.status} for data/index.json`);
-    return response.json();
+  if (!CLOUD) return localIndex();
+  try {
+    const response = await fetch(`${CLOUD}/rest/v1/slice_index?select=*`, {
+      headers: apiHeaders(),
+    });
+    if (!response.ok) throw new Error(`${response.status} from Supabase`);
+    return { slices: await response.json() };
+  } catch (error) {
+    return localIndex().catch(() => {
+      throw error;
+    });
   }
-  const response = await fetch(`${CLOUD}/rest/v1/slice_index?select=*`, { headers: apiHeaders() });
-  if (!response.ok) throw new Error(`${response.status} from Supabase`);
-  return { slices: await response.json() };
+}
+
+async function localSlice(slice) {
+  const response = await fetch(`${slice.file}?v=${Date.now()}`);
+  if (!response.ok) throw new Error(`${response.status} for ${slice.file}`);
+  return response.json();
 }
 
 async function fetchSlice(slice) {
-  if (!CLOUD) {
-    const response = await fetch(`${slice.file}?v=${Date.now()}`);
-    if (!response.ok) throw new Error(`${response.status} for ${slice.file}`);
-    return response.json();
-  }
+  if (!CLOUD) return localSlice(slice);
   const query = new URLSearchParams({
     season: `eq.${slice.season}`,
     sport: `eq.${slice.sport}`,
     region: `eq.${slice.region}`,
     select: "document",
   });
-  const response = await fetch(`${CLOUD}/rest/v1/slice_documents?${query}`, {
-    headers: apiHeaders(),
-  });
-  if (!response.ok) throw new Error(`${response.status} from Supabase`);
-  const rows = await response.json();
-  if (!rows.length) throw new Error(`no document for ${slice.season} ${slice.sport}`);
-  return rows[0].document;
+  try {
+    const response = await fetch(`${CLOUD}/rest/v1/slice_documents?${query}`, {
+      headers: apiHeaders(),
+    });
+    if (!response.ok) throw new Error(`${response.status} from Supabase`);
+    const rows = await response.json();
+    if (!rows.length) throw new Error(`no document for ${slice.season} ${slice.sport}`);
+    return rows[0].document;
+  } catch (error) {
+    return localSlice(slice).catch(() => {
+      throw error;
+    });
+  }
 }
 
 let SLICES = [];

@@ -12,7 +12,7 @@ INBOX ?= data/inbox/$(SPORT)
 GAMES ?= data/games/$(SEASON)/$(SPORT).ndjson
 RATINGS ?= data/ratings/$(SEASON)/$(SPORT)/$(REGION).json
 
-.PHONY: all fetch merge ingest rate site serve test clean publish publish-dry demo football teams
+.PHONY: all fetch merge ingest rate site serve test clean publish publish-dry demo football teams check check-cloud
 
 all: merge ingest site
 
@@ -59,6 +59,9 @@ publish-dry: site
 
 check:
 	$(PY) tools/check_snapshot.py --expect data/expectations/2026-10-23-football-6B.json
+
+check-cloud:
+	$(PY) tools/check_supabase.py
 
 test:
 	$(PY) -m unittest discover -s tests -t . -v
