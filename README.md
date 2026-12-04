@@ -40,8 +40,8 @@ make serve         # http://localhost:8000
 ```
 
 `make all` does ingest → rate → site in one go, which is also what the nightly workflow
-runs. `make publish` pushes the numbers to the `data` branch; `make publish-dry` shows
-what would go up without touching the remote. `make demo` builds a complete, clearly
+runs. `make publish` sends the numbers to Supabase; `make publish-dry` prints the rows it
+would send without touching the database. `make demo` builds a complete, clearly
 labelled example from six fictional schools, so the whole pipeline can be seen working
 without any real school's data.
 
@@ -55,27 +55,28 @@ data/games/…ndjson          <- canonical games, one JSON object per line
         │  rating/engine.py     pure function: games + alignment + rule -> ratings
         ▼
 data/ratings/…6B.json       <- teams, ranks, and a per-game breakdown (gitignored)
-        │  make site / publish.py
+        │  make site              static files for Pages
+        │  publish_supabase.py    rows into Postgres
         ▼
-site/ + the `data` branch   <- one static page; the numbers live on their own branch
+site/  +  Supabase          <- one static page; the numbers live in the database
 ```
 
 ### Where the data lives
 
-The code tree holds source only. `make all` stages every slice into `site/data/` plus
-`index.json`; `publish.py` mirrors that directory onto an orphan `data` branch. The page
-reads the staged copy, which is what ships with the deploy, and the branch is the archive
-other tools can read. Nightly refreshes never touch `main`, and a run that fails halfway
-cannot leave the repository half-written.
+The code tree holds source only. `make all` builds one JSON document per slice into
+`site/data/`, and `publish_supabase.py` replaces the rows in Postgres. The page reads two
+read-only views from Supabase at runtime, so a nightly refresh never touches `main` and never
+needs a redeploy.
 
-- Local: `make serve` reads `site/data/`, so it works offline.
-- CI: the `nightly` workflow runs `make all`, then `publish.py`; the deploy job ships
-  `site/`, which already carries the same JSON.
-- `publish.py` refuses to push when every slice has zero rated teams, so a broken source
-  cannot blank the live site.
-- Publishing over `raw.githubusercontent.com` needs a **public** repo. Until then the branch
-  exists (and is readable with a token) but 404s to the browser. Swap in an R2/S3 URL if you
-  would rather keep the repo private.
+- Local: with `site/config.js` empty, `make serve` reads `site/data/` and works offline.
+- Deployed: `site/config.js` carries the project URL and the anon key, and Cloudflare Pages
+  serves the four static files. See `supabase/README.md` for the setup.
+- `publish_supabase.py` runs with the service role key from Actions secrets and only ever in
+  the workflow; the browser never sees it.
+- A slice is replaced rather than merged on each publish, so a team that leaves the region
+  cannot linger in the table.
+- The old `data` branch is retired: it was the previous store, and nothing reads it now.
+
 
 - `data/alignment/<season>.json` — who is in Region 6B, their class and district. This is the
   only file that grants membership; VHSL defines it, by season, and nothing generated writes
@@ -122,14 +123,14 @@ needs a new rule family in the engine — see `the project notes`.
 ## The nightly workflow
 
 `.github/workflows/nightly.yml` runs tests on every push, and on the nightly schedule or a
-manual dispatch it ingests, rates, commits the refreshed data and uploads the site
-artifact. A failure opens (or comments on) a single `pipeline-alert` issue; GitHub emails
-you by default. A bad data refresh cannot take the site down, because the deploy job only
-runs after a successful build, so the last good deploy stays live. An out-of-season night
-with no games exits 0.
+manual dispatch it ingests, rates and publishes to Supabase. A failure opens (or comments on)
+a single `pipeline-alert` issue; GitHub emails you by default. A bad refresh cannot take the
+site down, because the page keeps reading the last rows that were successfully written, and a
+run that dies before the publish step leaves the previous night's data untouched. An
+out-of-season night with no games exits 0.
 
-Deploy is switched off until the repo is public and Pages is enabled — set the repository
-variable `DEPLOY_ENABLED=true` when it is.
+Deployment is Cloudflare Pages' job: it builds nothing and serves `site/`, so a data refresh
+does not need a redeploy. See `supabase/README.md`.
 
 ### Making it actually update daily
 

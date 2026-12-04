@@ -40,7 +40,7 @@ rate:
 
 football: ingest rate site
 
-# Pages serves site/ as its own root, so the published JSON is copied in here rather
+# Cloudflare Pages serves site/ as its own root, so the built JSON is staged here rather
 # than committed twice. site/data/ is generated and gitignored.
 site: rate
 	$(PY) tools/build_index.py --source data/ratings --dest site/data
@@ -50,12 +50,12 @@ serve: all
 	@echo "http://localhost:$(PORT)"
 	$(PY) -m http.server $(PORT) --directory site
 
-# Data lives on the `data` branch, not in the code tree.
+# Data is published to Supabase; the files below are the local build.
 publish: site
-	$(PY) publish.py
+	$(PY) publish_supabase.py
 
 publish-dry: site
-	$(PY) publish.py --dry-run
+	$(PY) publish_supabase.py --dry-run
 
 check:
 	$(PY) tools/check_snapshot.py --expect data/expectations/2026-10-23-football-6B.json

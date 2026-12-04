@@ -16,6 +16,50 @@ const el = (tag, className, text) => {
 };
 const cell = (text, className) => el("td", className, text);
 
+/* Data source: Supabase when configured, the local static files otherwise. The anon key is
+   public by design; row level security limits it to the two read-only views. */
+const CLOUD = (window.VHSL_SUPABASE && window.VHSL_SUPABASE.url) || "";
+
+function apiHeaders() {
+  if (!CLOUD) return {};
+  return {
+    apikey: window.VHSL_SUPABASE.anonKey,
+    Authorization: "Bearer " + window.VHSL_SUPABASE.anonKey,
+  };
+}
+
+async function fetchIndex() {
+  if (!CLOUD) {
+    const response = await fetch("data/index.json?v=" + Date.now());
+    if (!response.ok) throw new Error(`${response.status} for data/index.json`);
+    return response.json();
+  }
+  const response = await fetch(`${CLOUD}/rest/v1/slice_index?select=*`, { headers: apiHeaders() });
+  if (!response.ok) throw new Error(`${response.status} from Supabase`);
+  return { slices: await response.json() };
+}
+
+async function fetchSlice(slice) {
+  if (!CLOUD) {
+    const response = await fetch(`${slice.file}?v=${Date.now()}`);
+    if (!response.ok) throw new Error(`${response.status} for ${slice.file}`);
+    return response.json();
+  }
+  const query = new URLSearchParams({
+    season: `eq.${slice.season}`,
+    sport: `eq.${slice.sport}`,
+    region: `eq.${slice.region}`,
+    select: "document",
+  });
+  const response = await fetch(`${CLOUD}/rest/v1/slice_documents?${query}`, {
+    headers: apiHeaders(),
+  });
+  if (!response.ok) throw new Error(`${response.status} from Supabase`);
+  const rows = await response.json();
+  if (!rows.length) throw new Error(`no document for ${slice.season} ${slice.sport}`);
+  return rows[0].document;
+}
+
 let SLICES = [];
 let DATA = null;      // ratings for the current slice
 let CURRENT = null;   // { season, sport, region, file }
@@ -333,7 +377,7 @@ async function renderRoute() {
   renderPicker();
   byId("subtitle").textContent = `${title(slice.sport)} · Region ${slice.region} · ${slice.season} season`;
 
-  if (!slice.file) {
+  if (!slice.file && !CLOUD) {
     DATA = null;
     view.append(emptyView());
     return;
@@ -346,12 +390,10 @@ async function renderRoute() {
     DATA.region !== route.region
   ) {
     try {
-      const response = await fetch(slice.file + "?v=" + Date.now());
-      if (!response.ok) throw new Error(`${response.status} for ${slice.file}`);
-      DATA = await response.json();
+      DATA = await fetchSlice(slice);
     } catch (error) {
       DATA = null;
-      view.append(el("p", "", `Could not load ${slice.file} (${error.message}).`));
+      view.append(el("p", "", `Could not load ${title(slice.sport)} ${slice.season} (${error.message}).`));
       return;
     }
   }
@@ -370,9 +412,7 @@ async function renderRoute() {
 window.addEventListener("hashchange", renderRoute);
 
 async function boot() {
-  const response = await fetch("data/index.json?v=" + Date.now());
-  if (!response.ok) throw new Error(`${response.status} for data/index.json`);
-  const index = await response.json();
+  const index = await fetchIndex();
   SLICES = index.slices;
   await renderRoute();
 }
