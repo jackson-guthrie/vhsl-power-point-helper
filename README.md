@@ -12,9 +12,10 @@ Runs on Python's standard library alone. No dependencies, no server, no database
 ## Running it
 
 ```bash
-make all      # merge sources -> ingest -> rate -> stage site/data/ratings.json
+make all      # merge sources -> ingest -> rate -> stage site/data + index.json
 make serve    # builds, then serves site/ at http://localhost:8000
-make test     # 43 tests, no network
+make test     # 44 tests, no network
+make teams    # re-resolve school -> Arbiter ids (once a season)
 ```
 
 `make serve` runs the build first, so a fresh clone works with that one command. To look at
@@ -78,12 +79,24 @@ fails halfway cannot leave the repository half-written.
   assumptions the rule rests on. Every rule carries its source; `verified: false` makes
   the site show a warning banner.
 
-Two hash-routed views, no framework:
+### Views and the sport picker
 
-- `#/` — region standings, filterable by district, every column sortable by eye.
-- `#/team/<id>` — one team's season: rating, rank, record, and every game with its base
-  points, rider points, opponent record and running total, so the arithmetic is checkable
-  line by line. Opponent names link to their own pages.
+Two hash-routed views, no framework, and a picker in the masthead that switches slice:
+
+- `#/<season>/<sport>/<region>` — standings, filterable by district.
+- `#/<season>/<sport>/<region>/team/<id>` — one team's season: rating, rank, record and
+  every game with base points, rider points, opponent record and running total, so the
+  arithmetic is checkable line by line. Opponent names link to their own pages.
+
+`tools/build_index.py` scans `data/ratings/` and writes `site/data/index.json`; the page
+reads that index, so **adding a sport is a data change, not a code change**: drop
+`data/rules/<season>/<sport>/<region>.json` and an alignment file, run `make rate` with the
+`SPORT=` and `SEASON=` overrides, and it appears in the menu. A rule file with no ratings
+yet still appears, labelled `no results`, so the picker never pretends a sport does not
+exist.
+
+Each view is a real URL, so a coach can be sent a link straight to their team.
+
 
 The masthead carries a generated badge (`site/logo.png`) rather than a school or
 association mark, since the project is independent.
