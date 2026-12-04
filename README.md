@@ -53,6 +53,11 @@ fails halfway cannot leave the repository half-written.
   the local copy. Swap `VHSL_DATA_URL` for an R2/S3 URL if you would rather keep the repo
   private and hold credentials in Actions secrets.
 
+- `data/alignment/<season>.json` — who is in Region 6B, their class and district.
+- `data/rules/<season>/<sport>/6B.json` — the point table, plus a `verified` flag and the
+  assumptions the rule rests on. Every rule carries its source; `verified: false` makes
+  the site show a warning banner.
+
 Two hash-routed views, no framework:
 
 - `#/` — region standings, filterable by district, every column sortable by eye.
@@ -62,11 +67,6 @@ Two hash-routed views, no framework:
 
 The masthead carries a generated badge (`site/logo.png`) rather than a school or
 association mark, since the project is independent.
-
-- `data/alignment/2024-25.json` — who is in Region 6B, their class and district.
-- `data/rules/2024-25/baseball/6B.json` — the point table, plus a `verified` flag and the
-  assumptions the rule rests on. Every rule carries its source; `verified: false` makes
-  the site show a warning banner.
 - `rating/engine.py` has no I/O, no network and no clock, so the same inputs always
   produce the same file. Ranking rounds half-up to two decimals via `Decimal`.
 
