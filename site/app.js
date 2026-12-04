@@ -113,7 +113,9 @@ function standingsView() {
     el(
       "p",
       "muted",
-      `Ranked by power-point rating. Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`
+      isRpi()
+        ? `Ranked by RPI (40% own win rate, 40% opponents', 20% theirs). Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`
+        : `Ranked by power-point rating. Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`
     )
   );
   wrap.append(head);
