@@ -59,9 +59,12 @@ def main(argv=None):
     parser.add_argument(
         "--demo", action="store_true", help="stamp the output as demo data so the page labels it"
     )
+    parser.add_argument("--as-of", default=None, help="rate only games on or before YYYY-MM-DD")
     args = parser.parse_args(argv)
 
-    ratings = rate(load_games(args.games), load_alignment(args.alignment), load_json(args.rules))
+    ratings = rate(
+        load_games(args.games), load_alignment(args.alignment), load_json(args.rules), args.as_of
+    )
     check(ratings)
     if args.demo:
         ratings["demo"] = True

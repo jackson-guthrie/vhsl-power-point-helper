@@ -1,8 +1,10 @@
 "use strict";
 
-/* Two views, hash-routed so a team page can be linked and the back button works:
- *   #/            standings for the region, filterable by district
- *   #/team/<id>   one team's season, game by game, with the arithmetic shown
+/* Routes
+ *   #/<season>/<sport>/<region>              standings for one slice
+ *   #/<season>/<sport>/<region>/team/<id>    one team's season
+ * An empty hash redirects to the slice with the most data, so the picker always has a
+ * current value and every view is linkable.
  */
 
 const byId = (id) => document.getElementById(id);
@@ -14,40 +16,51 @@ const el = (tag, className, text) => {
 };
 const cell = (text, className) => el("td", className, text);
 
-let DATA = null;
+let SLICES = [];
+let DATA = null;      // ratings for the current slice
+let CURRENT = null;   // { season, sport, region, file }
 let DISTRICT = "all";
 let dataSource = "";
 
+const title = (s) => (s || "").charAt(0).toUpperCase() + (s || "").slice(1);
 const shortRecord = (team) => {
   const { wins, losses, ties } = team.record;
   return ties ? `${wins}–${losses}–${ties}` : `${wins}–${losses}`;
 };
-
 const teamById = (id) => (DATA ? DATA.teams.find((t) => t.id === id) : null);
+const sliceHash = () => `#/${CURRENT.season}/${CURRENT.sport}/${CURRENT.region}`;
 
 function teamLink(team, name) {
   const link = el("a", "team-link", name || team.name);
-  link.href = `#/team/${team.id}`;
+  link.href = `${sliceHash()}/team/${team.id}`;
   return link;
 }
 
 /* ---------------------------------------------------------------- standings */
 
 function standingsView() {
-  const districts = ["all", ...[...new Set(DATA.teams.map((t) => t.district).filter(Boolean))].sort()];
   const wrap = el("section");
 
   const head = el("div", "view-head");
-  head.append(el("h1", "", "Region " + DATA.region + " standings"));
+  head.append(el("h1", "", `Region ${DATA.region} ${DATA.sport}`));
   head.append(
-    el("p", "muted", `Every team's first ${DATA.rule.counted_games_limit || "—"} games, ranked by power-point rating.`)
+    el(
+      "p",
+      "muted",
+      `Ranked by power-point rating. Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`
+    )
   );
   wrap.append(head);
 
+  const districts = ["all", ...[...new Set(DATA.teams.map((t) => t.district).filter(Boolean))].sort()];
   const nav = el("nav", "chips");
   nav.setAttribute("aria-label", "Filter by district");
   districts.forEach((name) => {
-    const button = el("button", "chip-button" + (DISTRICT === name ? " is-on" : ""), name === "all" ? "All districts" : name);
+    const button = el(
+      "button",
+      "chip-button" + (DISTRICT === name ? " is-on" : ""),
+      name === "all" ? "All districts" : name
+    );
     button.type = "button";
     button.setAttribute("aria-pressed", String(DISTRICT === name));
     button.addEventListener("click", () => {
@@ -58,7 +71,6 @@ function standingsView() {
   });
   wrap.append(nav);
 
-  const shown = DATA.teams.filter((t) => DISTRICT === "all" || t.district === DISTRICT);
   const table = el("table", "standings");
   const thead = el("thead");
   const hr = el("tr");
@@ -79,26 +91,28 @@ function standingsView() {
   thead.append(hr);
 
   const tbody = el("tbody");
-  shown.forEach((team) => {
-    const tr = el("tr");
-    const rank = cell(team.rank === null ? "—" : String(team.rank), "num");
-    const nameCell = cell("");
-    if (team.rank === null) nameCell.append(el("span", "", team.name));
-    else nameCell.append(teamLink(team));
-    if (team.tie) nameCell.append(el("span", "chip", "tied"));
-    if (team.provisional) nameCell.append(el("span", "chip muted-chip", "provisional"));
-    tr.append(
-      rank,
-      nameCell,
-      cell(team.district || "—", "hide-sm"),
-      cell(shortRecord(team), "num"),
-      cell(String(team.games_counted), "num hide-sm"),
-      cell(team.rating === null ? "—" : String(team.total_points), "num hide-sm"),
-      cell(team.rating === null ? "—" : team.rating.toFixed(2), "num strong"),
-      cell(team.qualifies ? "in" : "", "cut hide-sm")
-    );
-    tbody.append(tr);
-  });
+  DATA.teams
+    .filter((t) => DISTRICT === "all" || t.district === DISTRICT)
+    .forEach((team) => {
+      const nameCell = cell("");
+      if (team.rank === null) nameCell.append(el("span", "", team.name));
+      else nameCell.append(teamLink(team));
+      if (team.tie) nameCell.append(el("span", "chip", "tied"));
+      if (team.provisional) nameCell.append(el("span", "chip muted-chip", "provisional"));
+
+      const tr = el("tr");
+      tr.append(
+        cell(team.rank === null ? "—" : String(team.rank), "num"),
+        nameCell,
+        cell(team.district || "—", "hide-sm"),
+        cell(shortRecord(team), "num"),
+        cell(String(team.games_counted), "num hide-sm"),
+        cell(team.rating === null ? "—" : String(team.total_points), "num hide-sm"),
+        cell(team.rating === null ? "—" : team.rating.toFixed(2), "num strong"),
+        cell(team.qualifies ? "in" : "", "cut hide-sm")
+      );
+      tbody.append(tr);
+    });
 
   table.append(thead, tbody);
   const scroll = el("div", "scroll");
@@ -110,7 +124,7 @@ function standingsView() {
       el(
         "p",
         "muted note",
-        `Cut marks the top ${DATA.rule.qualifiers}. That is a projection from the rule file, not a published bracket.`
+        `Cut marks the top ${DATA.rule.qualifiers}, projected from the rule file, not a published bracket.`
       )
     );
   }
@@ -120,27 +134,26 @@ function standingsView() {
 /* --------------------------------------------------------------- team page */
 
 function teamView(id) {
+  const wrap = el("section");
+  const back = el("a", "back", `← Region ${DATA.region} ${DATA.sport} standings`);
+  back.href = sliceHash();
+
   const team = teamById(id);
   if (!team) {
-    const missing = el("section");
-    missing.append(el("h1", "", "Team not found"));
-    const back = el("a", "", "Back to standings");
-    back.href = "#/";
-    missing.append(back);
-    return missing;
+    wrap.append(back, el("h1", "", "Team not found"));
+    return wrap;
   }
-
-  const wrap = el("section");
-
-  const back = el("a", "back", "← Region " + DATA.region + " standings");
-  back.href = "#/";
   wrap.append(back);
 
   const head = el("div", "team-head");
   head.append(el("h1", "", team.name));
-  const meta = el("p", "muted");
-  meta.textContent = [team.district && team.district + " District", `Class ${team.class}`].filter(Boolean).join(" · ");
-  head.append(meta);
+  head.append(
+    el(
+      "p",
+      "muted",
+      [team.district && team.district + " District", `Class ${team.class}`].filter(Boolean).join(" · ")
+    )
+  );
 
   const kpis = el("div", "kpis");
   const addKpi = (label, value, sub) => {
@@ -150,8 +163,16 @@ function teamView(id) {
     if (sub) box.append(el("span", "kpi-sub", sub));
     kpis.append(box);
   };
-  addKpi("Rating", team.rating === null ? "—" : team.rating.toFixed(2), team.provisional ? "provisional floor" : "points per game");
-  addKpi("Rank", team.rank === null ? "—" : "#" + team.rank, team.qualifies ? "inside the cut" : `of ${DATA.rated_teams}`);
+  addKpi(
+    "Rating",
+    team.rating === null ? "—" : team.rating.toFixed(2),
+    team.provisional ? "floor, see note" : "points per game"
+  );
+  addKpi(
+    "Rank",
+    team.rank === null ? "—" : "#" + team.rank,
+    team.qualifies ? "inside the cut" : `of ${DATA.rated_teams}`
+  );
   addKpi("Record", shortRecord(team), `${team.games_counted} games counted`);
   addKpi("Points", String(team.total_points), "season total");
   head.append(kpis);
@@ -194,7 +215,7 @@ function teamView(id) {
     const opponent = teamById(row.opponent_id);
     opponentCell.append(opponent ? teamLink(opponent, row.opponent) : el("span", "", row.opponent));
     if (row.opponent_class) opponentCell.append(el("span", "chip muted-chip", "C" + row.opponent_class));
-    if (row.opponent_unresolved) opponentCell.append(el("span", "chip muted-chip", "no results"));
+    if (row.opponent_unresolved) opponentCell.append(el("span", "chip muted-chip", "partial record"));
     tr.append(
       cell(String(row.week), "num"),
       cell(row.date, "hide-sm"),
@@ -222,85 +243,164 @@ function teamView(id) {
   scroll.append(table);
   wrap.append(scroll);
 
-  const explain = el("p", "muted note");
-  explain.textContent =
-    "Base is 26 for a win and 14 for a loss. Rider is 2 points for each game won by an opponent you beat, 1 for each game won by an opponent you lost to. Points are the sum, and the rating is points ÷ games.";
-  wrap.append(explain);
+  wrap.append(
+    el(
+      "p",
+      "muted note",
+      "Base is 26 for a win and 14 for a loss. Rider is 2 points per game won by an opponent you beat, 1 per game won by an opponent you lost to. Rating is total ÷ games counted."
+    )
+  );
+  if (team.provisional) {
+    wrap.append(
+      el(
+        "p",
+        "muted note",
+        "Provisional: at least one opponent's season is only partly in the dataset, so that game's rider points are a floor rather than a total."
+      )
+    );
+  }
+  return wrap;
+}
+
+/* ------------------------------------------------------------- slice picker */
+
+function renderPicker() {
+  const select = byId("slice");
+  select.replaceChildren();
+  SLICES.forEach((slice) => {
+    const option = el(
+      "option",
+      "",
+      `${title(slice.sport)} · ${slice.season}` +
+        (slice.rated_teams ? ` · ${slice.rated_teams} teams` : " · no results")
+    );
+    option.value = `${slice.season}/${slice.sport}/${slice.region}`;
+    select.append(option);
+  });
+  if (CURRENT) select.value = `${CURRENT.season}/${CURRENT.sport}/${CURRENT.region}`;
+  select.onchange = () => {
+    location.hash = "#/" + select.value;
+  };
+}
+
+function emptyView() {
+  const wrap = el("section");
+  wrap.append(el("h1", "", `${title(CURRENT.sport)} ${CURRENT.season}`));
+  wrap.append(el("p", "", "No results have been loaded for this slice yet."));
+  wrap.append(
+    el(
+      "p",
+      "muted",
+      `Add rows to data/inbox/${CURRENT.sport}/games.csv and run make all. The ${CURRENT.region} alignment and the rating rule are already in place.`
+    )
+  );
   return wrap;
 }
 
 /* ------------------------------------------------------------------ router */
 
-function renderRoute() {
-  if (!DATA) return;
+function parseRoute() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  if (parts.length < 3) return null;
+  return {
+    season: parts[0],
+    sport: parts[1],
+    region: parts[2],
+    team: parts[3] === "team" ? parts[4] : null,
+  };
+}
+
+async function renderRoute() {
+  if (!SLICES.length) return;
+
+  let route = parseRoute();
+  if (!route) {
+    const best = SLICES.find((s) => s.rated_teams > 0) || SLICES[0];
+    history.replaceState(null, "", `#/${best.season}/${best.sport}/${best.region}`);
+    route = parseRoute();
+  }
+
+  const slice = SLICES.find(
+    (s) => s.season === route.season && s.sport === route.sport && s.region === route.region
+  );
   const view = byId("view");
   view.replaceChildren();
 
-  const hash = location.hash.replace(/^#\/?/, "");
-  if (hash.startsWith("team/")) {
-    view.append(teamView(hash.slice(5)));
-  } else {
-    view.append(standingsView());
-  }
-  window.scrollTo(0, 0);
-}
-
-function render(data) {
-  DATA = data;
-  const verified = data.rule && data.rule.verified;
-  byId("subtitle").textContent =
-    (data.sport || "football").charAt(0).toUpperCase() +
-    (data.sport || "football").slice(1) +
-    " · Region " + (data.region || "") + " · " + (data.season || "") + " season";
-  byId("rule-tag").textContent = verified ? "verified rule" : "unverified rule";
-  byId("rule-tag").classList.toggle("warn", !verified);
-  byId("demo-banner").hidden = !data.demo;
-  byId("rule-banner").hidden = Boolean(verified) || !data.rated_teams || Boolean(data.demo);
-
-  const days = data.as_of
-    ? Math.floor((Date.now() - new Date(data.as_of + "T12:00:00")) / 86400000)
-    : null;
-  const when = days === null ? "" : days === 0 ? "today" : days === 1 ? "1 day ago" : days + " days ago";
-  byId("freshness").textContent = data.as_of
-    ? `Data as of ${data.as_of} (${when}) · ${data.rated_teams} of ${data.member_teams} teams have counted games · ${data.games_counted} games`
-    : "No completed games in the dataset.";
-  byId("freshness").classList.toggle("stale", days !== null && days > 2);
-
-  const sources = [...new Set(data.teams.flatMap((t) => t.breakdown.map((b) => b.source)).filter(Boolean))];
-  if (sources.length) byId("freshness").textContent += ` · sources: ${sources.join(", ")}`;
-  if (dataSource) byId("freshness").textContent += ` · read from ${dataSource}`;
-
-  if (!data.rated_teams) {
-    byId("empty").hidden = false;
+  if (!slice) {
+    view.append(el("h1", "", "Unknown slice"));
     return;
   }
-  renderRoute();
+
+  CURRENT = slice;
+  renderPicker();
+  byId("subtitle").textContent = `${title(slice.sport)} · Region ${slice.region} · ${slice.season} season`;
+  byId("rule-tag").textContent = slice.verified ? "verified rule" : "unverified rule";
+  byId("rule-tag").classList.toggle("warn", !slice.verified);
+
+  if (!slice.file) {
+    DATA = null;
+    byId("rule-banner").hidden = true;
+    byId("freshness").textContent = "No data for this slice.";
+    view.append(emptyView());
+    return;
+  }
+
+  if (
+    !DATA ||
+    DATA.season !== route.season ||
+    DATA.sport !== route.sport ||
+    DATA.region !== route.region
+  ) {
+    try {
+      const response = await fetch(slice.file + "?v=" + Date.now());
+      if (!response.ok) throw new Error(`${response.status} for ${slice.file}`);
+      DATA = await response.json();
+    } catch (error) {
+      DATA = null;
+      byId("freshness").textContent = `Could not load ${slice.file} (${error.message}).`;
+      return;
+    }
+  }
+
+  DISTRICT = "all";
+  byId("rule-banner").hidden =
+    Boolean(DATA.rule && DATA.rule.verified) || !DATA.rated_teams || Boolean(DATA.demo);
+
+  const days = DATA.as_of
+    ? Math.floor((Date.now() - new Date(DATA.as_of + "T12:00:00")) / 86400000)
+    : null;
+  const when =
+    days === null ? "" : days === 0 ? "today" : days === 1 ? "1 day ago" : days + " days ago";
+  byId("freshness").textContent = DATA.as_of
+    ? `Data as of ${DATA.as_of} (${when}) · ${DATA.rated_teams} of ${DATA.member_teams} teams have counted games · ${DATA.games_counted} games`
+    : "No completed games in this dataset.";
+  byId("freshness").classList.toggle("stale", days !== null && days > 2);
+
+  const sources = [...new Set(DATA.teams.flatMap((t) => t.breakdown.map((b) => b.source)).filter(Boolean))];
+  if (sources.length) byId("freshness").textContent += ` · sources: ${sources.join(", ")}`;
+  if (dataSource) byId("freshness").textContent += ` · ${dataSource}`;
+
+  if (!DATA.rated_teams) {
+    view.append(emptyView());
+    return;
+  }
+
+  view.append(route.team ? teamView(route.team) : standingsView());
+  window.scrollTo(0, 0);
 }
 
 window.addEventListener("hashchange", renderRoute);
 
-let DATA_SOURCE_USED = "";
-const SOURCES = [window.VHSL_DATA_URL, "data/ratings.json"].filter(Boolean);
-
-async function loadData() {
-  for (const url of SOURCES) {
-    try {
-      const response = await fetch(url, { cache: "no-cache" });
-      if (response.ok) {
-        const resolved = new URL(url, location.href);
-        dataSource = resolved.host + resolved.pathname;
-        return response.json();
-      }
-    } catch (error) {
-      /* try the next source */
-    }
-  }
-  throw new Error("no data source reachable");
+async function boot() {
+  const response = await fetch("data/index.json?v=" + Date.now());
+  if (!response.ok) throw new Error(`${response.status} for data/index.json`);
+  const index = await response.json();
+  SLICES = index.slices;
+  dataSource = `${index.slices.length} slices staged`;
+  await renderRoute();
 }
 
-loadData()
-  .then(render)
-  .catch((error) => {
-    byId("empty").hidden = false;
-    byId("freshness").textContent = `Could not load ratings (${error.message}).`;
-  });
+boot().catch((error) => {
+  byId("empty").hidden = false;
+  byId("freshness").textContent = `Could not load the data index (${error.message}). Run make all, then reload.`;
+});

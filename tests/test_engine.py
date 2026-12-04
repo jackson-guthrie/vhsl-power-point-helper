@@ -184,6 +184,17 @@ class RateTest(unittest.TestCase):
         self.assertEqual(teams["Bravo"]["games_counted"], 1)   # its first game, not two
         self.assertEqual(teams["Bravo"]["record"]["wins"], 0)  # the win came second
 
+    def test_as_of_reproduces_a_mid_season_snapshot(self):
+        games = [
+            game("a", "b", 7, 0, date="2026-09-01", is_district=True),
+            game("a", "b", 0, 7, date="2026-11-01", is_district=True),
+        ]
+        before = {t["name"]: t for t in rate(games, ALIGNMENT, RULE, as_of="2026-09-15")["teams"]}["Alpha"]
+        after = {t["name"]: t for t in rate(games, ALIGNMENT, RULE)["teams"]}["Alpha"]
+        self.assertEqual(before["games_counted"], 1)
+        self.assertEqual(before["record"], {"wins": 1, "losses": 0, "ties": 0})
+        self.assertEqual(after["record"], {"wins": 1, "losses": 1, "ties": 0})
+
     def test_equal_ratings_are_flagged_as_tied(self):
         games = [
             game("a", "d", 1, 0, is_district=False),

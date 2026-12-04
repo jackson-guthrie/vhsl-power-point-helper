@@ -10,6 +10,7 @@ Rider points need every team's win count, including schools outside the region, 
 engine takes the whole game set as input and counts wins across it before scoring.
 """
 
+from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 
 COUNTED_STATUS = ("final", "forfeit")
@@ -94,9 +95,18 @@ def win_counts(windows):
     return wins
 
 
-def rate(games, alignment, rule):
+def rate(games, alignment, rule, as_of=None):
+    """`as_of` reproduces a mid-season snapshot: only games on or before that date."""
+    if as_of:
+        games = [g for g in games if g["date"] <= as_of]
     schools = {s["id"]: s for s in alignment["schools"]}
-    with_results = {g["home"] for g in games} | {g["away"] for g in games}
+    # How much of each team's season we actually have. An opponent with a partial
+    # record gives a floor, not a total, for rider points.
+    seen_games = Counter()
+    for game in games:
+        seen_games[game["home"]] += 1
+        seen_games[game["away"]] += 1
+    complete = rule.get("counted_games_limit") or 1
     region = rule["region"]
     members = [s for s in alignment["schools"] if s.get("region") == region]
     windows = regular_season(
@@ -132,7 +142,7 @@ def rate(games, alignment, rule):
                     "opponent_wins": wins.get(opponent["id"], 0),
                     # No games for this opponent in the dataset means its win count is a
                     # floor, so rider points are a floor too. Callers must show that.
-                    "opponent_unresolved": opponent["id"] not in with_results,
+                    "opponent_unresolved": seen_games.get(opponent["id"], 0) < complete,
                     "is_district": game["is_district"],
                     "result": result,
                     "base_points": base,
@@ -191,6 +201,7 @@ def rate(games, alignment, rule):
     ordered = rated + unrated
     dates = [g["date"] for g in games if g["status"] in COUNTED_STATUS]
     return {
+        "snapshot_at": as_of,
         "season": rule["season"],
         "sport": rule["sport"],
         "region": region,

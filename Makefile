@@ -43,8 +43,7 @@ football: ingest rate site
 # Pages serves site/ as its own root, so the published JSON is copied in here rather
 # than committed twice. site/data/ is generated and gitignored.
 site: rate
-	mkdir -p site/data
-	cp $(RATINGS) site/data/ratings.json
+	$(PY) tools/build_index.py --source data/ratings --dest site/data
 
 # Full build first, so a fresh clone can serve without running anything else.
 serve: all
@@ -69,8 +68,9 @@ demo:
 		--inbox demo/inbox --out demo/games.ndjson
 	$(PY) -m rating.build --alignment demo/alignment.json \
 		--rules data/rules/2024-25/baseball/6B.json \
-		--games demo/games.ndjson --out site/data/ratings.json --demo
-	@echo "demo written to site/data/ratings.json - run 'make serve' to view it"
+		--games demo/games.ndjson --out data/ratings/2024-25/baseball/6B.json --demo
+	$(PY) tools/build_index.py --source data/ratings --dest site/data
+	@echo "demo loaded into the baseball slice - run 'make serve' and pick it in the menu"
 
 clean:
-	rm -rf site/data data/games
+	rm -rf site/data data/games data/ratings
