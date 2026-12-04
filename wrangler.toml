@@ -1,0 +1,12 @@
+# Cloudflare Workers, serving site/ as static assets.
+#
+#   npx wrangler deploy
+#
+# Nothing is built: the page fetches its numbers from Supabase at runtime, so the only
+# artefact is the four files in site/. Worker name matches the live deployment, so this file
+# reproduces what is already at vhsl-power-point-helper.<account>.workers.dev.
+name = "vhsl-power-point-helper"
+compatibility_date = "2026-12-04"
+
+[assets]
+directory = "./site"

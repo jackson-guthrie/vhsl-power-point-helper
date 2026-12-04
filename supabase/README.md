@@ -1,4 +1,4 @@
-# Hosting: Supabase for the data, Cloudflare Pages for the app
+# Hosting: Supabase for the data, Cloudflare for the app
 
 The site is four static files. The data lives in Postgres and is read over HTTPS through two
 views, so a nightly build never has to redeploy the front end and the games stay queryable.
@@ -12,7 +12,7 @@ GitHub Actions (nightly)          Browser
    Supabase Postgres  ----------------------+
    slices / teams / games  (RLS: reads only via the views)
 
-Cloudflare Pages serves site/ on push to main. No build step, no data in the repo.
+Cloudflare serves site/ as a Worker with static assets. No build step, no data in the repo.
 ```
 
 ## One-time setup
@@ -46,19 +46,16 @@ probably do not want for an unattended nightly run.
 The service role key bypasses RLS, so it must never appear in the repo, the site, or a chat
 message. It is only ever read from the environment by `publish_supabase.py`.
 
-**4. Point Cloudflare Pages at the repo.** *Workers & Pages → Create → Pages → Connect to Git*,
-pick this repo, and set:
+**4. Deploy the four files.** `wrangler.toml` already points at `site/`:
 
-| setting | value |
-| --- | --- |
-| Framework preset | None |
-| Build command | `exit 0` |
-| Build output directory | `site` |
-| Root directory | *(leave blank)* |
+```bash
+npx wrangler deploy
+```
 
-`exit 0` is deliberate: the page fetches its numbers at runtime, so there is nothing to build,
-and Cloudflare's image does not need Python or `make`. Every push to `main` redeploys the four
-files; the nightly data refresh reaches users without a deploy.
+That is the whole deployment — no build, no Python, no environment variables. The page fetches
+its numbers at runtime, so a data refresh never needs a redeploy. If you would rather deploy
+from Git, connect the repo as a Worker (build command `exit 0`, assets directory `site`) or as a
+Pages project with the same two settings; both serve the identical files.
 
 ## Key hygiene
 

@@ -69,8 +69,9 @@ read-only views from Supabase at runtime, so a nightly refresh never touches `ma
 needs a redeploy.
 
 - Local: with `site/config.js` empty, `make serve` reads `site/data/` and works offline.
-- Deployed: `site/config.js` carries the project URL and the anon key, and Cloudflare Pages
-  serves the four static files. See `supabase/README.md` for the setup.
+- Deployed: `site/config.js` carries the project URL and the anon key, and Cloudflare serves
+  the four static files as a Worker with static assets (`wrangler.toml`, `npx wrangler deploy`).
+  Pages works the same way if you prefer it. See `supabase/README.md`.
 - `publish_supabase.py` runs with the service role key from Actions secrets and only ever in
   the workflow; the browser never sees it.
 - A slice is replaced rather than merged on each publish, so a team that leaves the region
@@ -129,8 +130,8 @@ site down, because the page keeps reading the last rows that were successfully w
 run that dies before the publish step leaves the previous night's data untouched. An
 out-of-season night with no games exits 0.
 
-Deployment is Cloudflare Pages' job: it builds nothing and serves `site/`, so a data refresh
-does not need a redeploy. See `supabase/README.md`.
+Deployment is Cloudflare's job: it builds nothing and serves `site/`, so a data refresh does
+not need a redeploy — the nightly run only touches Postgres. See `supabase/README.md`.
 
 ### Making it actually update daily
 
