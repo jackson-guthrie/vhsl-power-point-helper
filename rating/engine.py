@@ -115,6 +115,17 @@ def rate(games, alignment, rule, as_of=None):
         rule.get("season_start"),
     )
     wins = win_counts(windows)
+    played = {team_id: len(games) for team_id, games in windows.items()}
+
+    def win_pct(team_id):
+        count = played.get(team_id, 0)
+        return (wins.get(team_id, 0) / count) if count else 0.0
+
+    def opponents_of(team_id):
+        return [
+            game["away"] if game["home"] == team_id else game["home"]
+            for game in windows.get(team_id, [])
+        ]
 
     entries = {s["id"]: [] for s in members}
     for team_id, team_games in windows.items():
@@ -124,13 +135,18 @@ def rate(games, alignment, rule, as_of=None):
             other = game["away"] if game["home"] == team_id else game["home"]
             opponent = schools[other]
             result = result_for(team_id, game)
-            total, base, rider, note = points_for(
-                rule,
-                game["is_district"],
-                result,
-                opponent["class"],
-                wins.get(opponent["id"], 0),
-            )
+            if rule.get("family") == "rpi":
+                # RPI has no per-game points; the row exists to show who was played.
+                total = base = rider = 0
+                note = ""
+            else:
+                total, base, rider, note = points_for(
+                    rule,
+                    game["is_district"],
+                    result,
+                    opponent["class"],
+                    wins.get(opponent["id"], 0),
+                )
             entries[team_id].append(
                 {
                     "game_id": game["id"],
@@ -160,6 +176,19 @@ def rate(games, alignment, rule, as_of=None):
             row["week"] = week
         counted = len(rows)
         total = sum(row["points"] for row in rows)
+        if rule.get("family") == "rpi":
+            # 40% your win rate, 40% your opponents', 20% theirs. No class, no point totals.
+            faced = [row["opponent_id"] for row in rows]
+            owp = sum(win_pct(o) for o in faced) / len(faced) if faced else 0.0
+            nested = [x for o in faced for x in opponents_of(o) if x != school["id"]]
+            oowp = sum(win_pct(x) for x in nested) / len(nested) if nested else 0.0
+            wp = win_pct(school["id"])
+            value = 0.40 * wp + 0.40 * owp + 0.20 * oowp
+            rating = float(Decimal(str(value)).quantize(Decimal("0.0001"), ROUND_HALF_UP))
+            components = {"wp": round(wp, 4), "owp": round(owp, 4), "oowp": round(oowp, 4)}
+        else:
+            rating = _quantize(total, counted) if counted else None
+            components = None
         teams.append(
             {
                 "id": school["id"],
@@ -167,8 +196,9 @@ def rate(games, alignment, rule, as_of=None):
                 "class": school["class"],
                 "district": school["district"],
                 "games_counted": counted,
-                "total_points": total,
-                "rating": _quantize(total, counted) if counted else None,
+                "total_points": None if rule.get("family") == "rpi" else total,
+                "components": components,
+                "rating": rating if counted else None,
                 "record": {
                     "wins": sum(1 for r in rows if r["result"] == "win"),
                     "losses": sum(1 for r in rows if r["result"] == "loss"),
@@ -181,6 +211,32 @@ def rate(games, alignment, rule, as_of=None):
 
     rated = [t for t in teams if t["rating"] is not None]
     rated.sort(key=lambda t: (-t["rating"], t["name"]))
+
+    if rule.get("seed_by") == "district_champion":
+        # District champions take the top seeds, ordered among themselves by rating; everyone
+        # else follows by rating. This is 6D's published order, not a straight sort.
+        district_record = {}
+        for team in rated:
+            district_games = [row for row in team["breakdown"] if row["is_district"]]
+            district_record[team["id"]] = (
+                sum(1 for row in district_games if row["result"] == "win"),
+                len(district_games),
+            )
+        champions = {}
+        for team in rated:
+            district = team["district"]
+            if not district:
+                continue
+            best = champions.get(district)
+            score = district_record[team["id"]]
+            if best is None or score > district_record[best["id"]] or (
+                score == district_record[best["id"]] and team["rating"] > best["rating"]
+            ):
+                champions[district] = team
+        winners = list(champions.values())
+        others = [team for team in rated if team not in winners]
+        key = lambda t: (-t["rating"], t["name"])
+        rated = sorted(winners, key=key) + sorted(others, key=key)
     for rank, team in enumerate(rated, start=1):
         team["rank"] = rank
         team["qualifies"] = rank <= rule["qualifiers"] if rule.get("qualifiers") else None

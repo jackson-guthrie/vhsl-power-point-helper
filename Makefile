@@ -6,7 +6,7 @@ PORT ?= 8000
 SEASON ?= 2026-27
 SPORT ?= football
 REGION ?= 6B
-ALIGNMENT ?= data/alignment/$(SEASON).json data/schools/$(SEASON).json
+ALIGNMENT ?= $(wildcard data/alignment/$(SEASON)*.json) data/schools/$(SEASON).json
 RULES ?= data/rules/$(SEASON)/$(SPORT)/$(REGION).json
 INBOX ?= data/inbox/$(SPORT)
 GAMES ?= data/games/$(SEASON)/$(SPORT).ndjson
@@ -34,9 +34,15 @@ ingest:
 	$(PY) -m ingest.load --alignment $(ALIGNMENT) --rules $(RULES) \
 		--inbox $(INBOX) --out $(GAMES)
 
+# One ratings file per region. Every rule file under the season is a region we publish.
+REGIONS ?= $(notdir $(basename $(wildcard data/rules/$(SEASON)/$(SPORT)/*.json)))
+
 rate:
-	$(PY) -m rating.build --alignment $(ALIGNMENT) --rules $(RULES) \
-		--games $(GAMES) --out $(RATINGS)
+	@for region in $(REGIONS); do \
+		$(PY) -m rating.build --alignment $(ALIGNMENT) \
+			--rules data/rules/$(SEASON)/$(SPORT)/$$region.json \
+			--games $(GAMES) --out data/ratings/$(SEASON)/$(SPORT)/$$region.json || exit 1; \
+	done
 
 football: ingest rate site
 

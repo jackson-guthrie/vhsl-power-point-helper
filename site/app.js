@@ -87,6 +87,8 @@ let DISTRICT = "all";
 let DISTRICT_SLICE = "";  // which slice the filter belongs to
 
 const title = (s) => (s || "").charAt(0).toUpperCase() + (s || "").slice(1);
+const isRpi = () => Boolean(DATA && DATA.rule && DATA.rule.family === "rpi");
+const decimals = () => (isRpi() ? 4 : 2);
 const shortRecord = (team) => {
   const { wins, losses, ties } = team.record;
   return ties ? `${wins}–${losses}–${ties}` : `${wins}–${losses}`;
@@ -171,8 +173,11 @@ function standingsView() {
         cell(team.district || "—", "hide-sm"),
         cell(shortRecord(team), "num"),
         cell(String(team.games_counted), "num hide-sm"),
-        cell(team.rating === null ? "—" : String(team.total_points), "num hide-sm"),
-        cell(team.rating === null ? "—" : team.rating.toFixed(2), "num strong"),
+        cell(
+          team.rating === null || team.total_points === null ? "—" : String(team.total_points),
+          "num hide-sm"
+        ),
+        cell(team.rating === null ? "—" : team.rating.toFixed(decimals()), "num strong"),
         cell(team.qualifies ? "in" : "", "cut hide-sm")
       );
       tbody.append(tr);
@@ -220,8 +225,8 @@ function teamView(id) {
   };
   addKpi(
     "Rating",
-    team.rating === null ? "—" : team.rating.toFixed(2),
-    team.provisional ? "floor, see note" : "points per game"
+    team.rating === null ? "—" : team.rating.toFixed(decimals()),
+    team.provisional ? "floor, see note" : isRpi() ? "0.4 WP + 0.4 OWP + 0.2 OOWP" : "points per game"
   );
   addKpi(
     "Rank",
@@ -229,7 +234,13 @@ function teamView(id) {
     team.qualifies ? "inside the cut" : `of ${DATA.rated_teams}`
   );
   addKpi("Record", shortRecord(team), `${team.games_counted} games counted`);
-  addKpi("Points", String(team.total_points), "season total");
+  if (isRpi()) {
+    const c = team.components || {};
+    addKpi("Win rate", (c.wp ?? 0).toFixed(3), "your record");
+    addKpi("Opp win rate", (c.owp ?? 0).toFixed(3), "who you played");
+  } else {
+    addKpi("Points", String(team.total_points), "season total");
+  }
   head.append(kpis);
   wrap.append(head);
 
@@ -239,24 +250,42 @@ function teamView(id) {
   }
 
   const equation = el("p", "equation");
-  equation.textContent = `${team.total_points} points ÷ ${team.games_counted} games = ${team.rating.toFixed(2)}`;
+  if (isRpi()) {
+    const c = team.components || {};
+    equation.textContent =
+      `0.40 × ${(c.wp ?? 0).toFixed(3)} + 0.40 × ${(c.owp ?? 0).toFixed(3)} + ` +
+      `0.20 × ${(c.oowp ?? 0).toFixed(3)} = ${team.rating.toFixed(4)}`;
+  } else {
+    equation.textContent = `${team.total_points} points ÷ ${team.games_counted} games = ${team.rating.toFixed(2)}`;
+  }
   wrap.append(equation);
 
   const table = el("table", "games");
   const thead = el("thead");
   const hr = el("tr");
-  [
-    ["Wk", "num"],
-    ["Date", "hide-sm"],
-    ["", ""],
-    ["Opponent", ""],
-    ["Type", "hide-sm"],
-    ["Result", "num"],
-    ["Opp rec", "num hide-sm"],
-    ["Base", "num hide-sm"],
-    ["Rider", "num hide-sm"],
-    ["Pts", "num"],
-  ].forEach(([label, cls]) => {
+  const columns = isRpi()
+    ? [
+        ["Wk", "num"],
+        ["Date", "hide-sm"],
+        ["", ""],
+        ["Opponent", ""],
+        ["Type", "hide-sm"],
+        ["Result", "num"],
+        ["Opp win%", "num"],
+      ]
+    : [
+        ["Wk", "num"],
+        ["Date", "hide-sm"],
+        ["", ""],
+        ["Opponent", ""],
+        ["Type", "hide-sm"],
+        ["Result", "num"],
+        ["Opp rec", "num hide-sm"],
+        ["Base", "num hide-sm"],
+        ["Rider", "num hide-sm"],
+        ["Pts", "num"],
+      ];
+  columns.forEach(([label, cls]) => {
     const th = el("th", cls, label);
     th.scope = "col";
     hr.append(th);
@@ -277,23 +306,34 @@ function teamView(id) {
       cell(row.is_home ? "vs" : "at", "ha"),
       opponentCell,
       cell(row.is_district ? "district" : "non-league", "hide-sm"),
-      cell(row.result === "win" ? "W" : row.result === "loss" ? "L" : "T", "num result"),
-      cell(String(row.opponent_wins), "num hide-sm"),
-      cell(String(row.base_points), "num hide-sm"),
-      cell(String(row.rider_points), "num hide-sm"),
-      cell(String(row.points), "num strong")
+      cell(row.result === "win" ? "W" : row.result === "loss" ? "L" : "T", "num result")
     );
+    if (isRpi()) {
+      const opponent = teamById(row.opponent_id);
+      const pct = opponent && opponent.components ? opponent.components.wp : null;
+      tr.append(cell(pct === null ? "—" : pct.toFixed(3), "num"));
+    } else {
+      tr.append(
+        cell(String(row.opponent_wins), "num hide-sm"),
+        cell(String(row.base_points), "num hide-sm"),
+        cell(String(row.rider_points), "num hide-sm"),
+        cell(String(row.points), "num strong")
+      );
+    }
     tbody.append(tr);
   });
 
-  const tfoot = el("tfoot");
-  const foot = el("tr");
-  const totalLabel = cell("Season total");
-  totalLabel.colSpan = 9;
-  foot.append(totalLabel, cell(String(team.total_points), "num strong"));
-  tfoot.append(foot);
-
-  table.append(thead, tbody, tfoot);
+  if (!isRpi()) {
+    const tfoot = el("tfoot");
+    const foot = el("tr");
+    const totalLabel = cell("Season total");
+    totalLabel.colSpan = 9;
+    foot.append(totalLabel, cell(String(team.total_points), "num strong"));
+    tfoot.append(foot);
+    table.append(thead, tbody, tfoot);
+  } else {
+    table.append(thead, tbody);
+  }
   const scroll = el("div", "scroll");
   scroll.append(table);
   wrap.append(scroll);
@@ -302,7 +342,9 @@ function teamView(id) {
     el(
       "p",
       "muted note",
-      "Base is 26 for a win and 14 for a loss. Rider is 2 points per game won by an opponent you beat, 1 per game won by an opponent you lost to. Rating is total ÷ games counted."
+      isRpi()
+        ? "RPI is 40% your win rate, 40% the win rate of the teams you played, 20% the win rate of the teams they played. No points, no class."
+        : "Base is 26 for a win and 14 for a loss. Rider is 2 points per game won by an opponent you beat, 1 per game won by an opponent you lost to. Rating is total ÷ games counted."
     )
   );
   return wrap;

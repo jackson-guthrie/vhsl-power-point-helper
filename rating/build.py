@@ -38,6 +38,12 @@ def check(ratings):
             if team["breakdown"]:
                 problems.append("%s: no rating but games present" % team["name"])
             continue
+        if ratings["rule"].get("family") == "rpi":
+            # RPI has no point total to reconcile; the weight sum is the thing to check.
+            weights = ratings["rule"].get("weights", {})
+            if round(sum(weights.values()), 6) != 1.0:
+                problems.append("%s: RPI weights do not sum to 1" % team["name"])
+            continue
         total = sum(row["points"] for row in team["breakdown"])
         if total != team["total_points"]:
             problems.append(

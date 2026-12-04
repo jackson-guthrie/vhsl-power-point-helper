@@ -1,0 +1,22 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "6C",
+  "family": "rpi",
+  "verified": false,
+  "qualifiers": 8,
+  "counted_games_limit": 10,
+  "season_start": "2026-08-25",
+  "weights": {
+    "wp": 0.4,
+    "owp": 0.4,
+    "oowp": 0.2
+  },
+  "source_url": "https://www.harpcrate.com/regions/6c",
+  "source_note": "VHSL football rating scale as described by vafbmatrix.com/about/power-points (which attributes it to VHSL Handbook 68-4-6) and harpcrate.com/rules. The region's own ordering was read from published 2026 standings, not from a VHSL document: vhsl.org disallows crawling and the handbook copies we could reach do not include the text of the rule. Confirm with the region before treating any number here as official.",
+  "assumptions": [
+    "Region 6C seeds by RPI: the published standings order matches the RPI column, not power points.",
+    "OWP and OOWP exclude games against the team being rated.",
+    "Games counted are the first ten of the regular season, as in 6B."
+  ]
+}

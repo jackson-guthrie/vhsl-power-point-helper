@@ -1,0 +1,25 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "6D",
+  "family": "flat_rider",
+  "verified": false,
+  "qualifiers": 8,
+  "max_games": null,
+  "counted_games_limit": 10,
+  "season_start": "2026-08-25",
+  "win": 26,
+  "loss": 14,
+  "rider": {
+    "win": 2,
+    "loss": 1,
+    "tie": 1
+  },
+  "seed_by": "district_champion",
+  "source_url": "https://www.harpcrate.com/regions/6d",
+  "source_note": "VHSL football rating scale as described by vafbmatrix.com/about/power-points (which attributes it to VHSL Handbook 68-4-6) and harpcrate.com/rules. The region's own ordering was read from published 2026 standings, not from a VHSL document: vhsl.org disallows crawling and the handbook copies we could reach do not include the text of the rule. Confirm with the region before treating any number here as official.",
+  "assumptions": [
+    "Class 6 games score 26 for a win and 14 for a loss whatever the opponent's class: the higher class sets the rate.",
+    "District champions take the top seeds, ordered among themselves by power points; everyone else follows by power points. Observed in the 2026 final standings, where Oakton (5-0, 36.80) and Langley (6-0, 30.90) are seeded above South Lakes (4-1, 35.20)."
+  ]
+}

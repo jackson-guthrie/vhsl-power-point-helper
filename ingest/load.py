@@ -76,19 +76,22 @@ def load_json(path):
 def load_alignment(paths):
     """Merge identity files, first file winning.
 
-    The first file is the VHSL alignment: it alone carries region and district, and it alone
-    decides membership. Later files are the schools registry, which knows everyone we have
-    games for. Their region and district labels are dropped on load, so an opponent can never
-    become a region member by being scraped; their class survives, because non-district points
-    are priced by the opponent's class.
+    Every file but the last is VHSL alignment: those carry region and district, and they alone
+    decide membership. The last file is the schools registry, which knows everyone we have games
+    for; its region and district are dropped on load, so an opponent can never become a region
+    member by being scraped. Its class survives, because non-district points are priced by the
+    opponent's class.
     """
     schools, seen = [], set()
+    # Every file except the last is alignment (membership); the last is the registry, whose
+    # region and district are dropped. Adding a region means adding a file before it.
+    trusted = len(paths) - 1
     for position, path in enumerate(paths):
         for school in load_json(path)["schools"]:
             if school["id"] in seen:
                 continue
             seen.add(school["id"])
-            if position:
+            if position >= trusted:
                 school = dict(school, region=None, district=None)
             schools.append(school)
     return {"schools": schools}
