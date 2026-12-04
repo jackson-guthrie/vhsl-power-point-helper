@@ -333,11 +333,26 @@ function renderPicker() {
     .reverse();
   fillSelect(seasonSelect, seasons, CURRENT.season);
   seasonSelect.onchange = () => goTo(CURRENT.sport, seasonSelect.value);
+
+  // Region only matters once the same sport and season exist in more than one region.
+  const regionSelect = byId("region");
+  const regions = SLICES.filter(
+    (slice) => slice.sport === CURRENT.sport && slice.season === CURRENT.season
+  )
+    .map((slice) => slice.region)
+    .sort();
+  regionSelect.hidden = regions.length < 2;
+  if (!regionSelect.hidden) {
+    fillSelect(regionSelect, regions, CURRENT.region);
+    regionSelect.onchange = () => goTo(CURRENT.sport, CURRENT.season, regionSelect.value);
+  }
 }
 
 /* Pick the slice for a sport/season pair; a season with no results still has to open. */
-function goTo(sport, season) {
-  const candidates = SLICES.filter((slice) => slice.sport === sport);
+function goTo(sport, season, region) {
+  const candidates = SLICES.filter(
+    (slice) => slice.sport === sport && (!region || slice.region === region)
+  );
   const match =
     candidates.find((slice) => slice.season === season && slice.rated_teams) ||
     candidates.find((slice) => slice.season === season) ||
