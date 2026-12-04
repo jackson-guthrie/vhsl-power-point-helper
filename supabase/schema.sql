@@ -104,3 +104,7 @@ revoke all on public.slice_index from anon, authenticated;
 revoke all on public.slice_documents from anon, authenticated;
 grant select on public.slice_index to anon, authenticated;
 grant select on public.slice_documents to anon, authenticated;
+
+-- PostgREST caches the schema; without this the first request after a fresh run can still
+-- answer "Could not find the table" for a view that exists.
+notify pgrst, 'reload schema';
