@@ -126,6 +126,8 @@ def rate(games, alignment, rule):
                     "game_id": game["id"],
                     "date": game["date"],
                     "opponent": opponent["name"],
+                    "opponent_id": opponent["id"],
+                    "is_home": game["home"] == team_id,
                     "opponent_class": opponent.get("class"),
                     "opponent_wins": wins.get(opponent["id"], 0),
                     # No games for this opponent in the dataset means its win count is a

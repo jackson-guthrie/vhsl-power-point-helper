@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VHSL power points — Class 6 Region B baseball, 2025</title>
+<title>VHSL power points</title>
+<link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>VHSL power points</h1>
-  <p class="sub">
-    <strong id="sub-sport">Football</strong> · <span id="sub-region">Region 6B</span> ·
-    <span id="sub-season">2026-27</span>
-    <span class="tag" id="rule-tag"></span>
-  </p>
+<header class="masthead">
+  <a class="brand" href="#/">
+    <img src="logo.png" alt="" width="48" height="48" class="logo">
+    <span class="brand-text">
+      <span class="wordmark">Power points</span>
+      <span class="sub" id="subtitle">Virginia high school sport</span>
+    </span>
+  </a>
+  <span class="tag" id="rule-tag"></span>
 </header>
 
 <main>
   <p class="banner" id="demo-banner" hidden>
-    <strong>Demo data.</strong> These are six fictional schools with synthetic results, built
-    to show the arithmetic. No real school's season is in here, and these are not standings.
-    Run <code>make demo</code> to regenerate it.
+    <strong>Demo data.</strong> Six fictional schools with synthetic results. Not standings.
   </p>
-
   <p class="banner" id="rule-banner" hidden>
     This rating rule is <strong>unverified</strong>. It was inferred from the region's
     published points sheet, not confirmed by the region, so treat the numbers as a
@@ -32,45 +32,20 @@
   <section id="empty" hidden>
     <h2>No results loaded yet</h2>
     <p>
-      This site publishes whatever is in <code>data/inbox/*.csv</code>. Add one row per
-      game, then run <code>make ingest rate site</code>. Header:
-    </p>
-    <pre><code>date,sport,season,level,home_school,away_school,home_score,away_score,status,source,source_url</code></pre>
-    <p class="muted">
-      <code>status</code> is one of final, forfeit, canceled, postponed. The district flag is
-      derived from the alignment file, so it is never typed.
+      This page publishes whatever is in <code>data/inbox/&lt;sport&gt;/games.csv</code>.
+      Add rows, then run <code>make all</code>.
     </p>
   </section>
 
-  <section id="standings" hidden>
-    <table>
-      <caption id="caption"></caption>
-      <thead>
-        <tr>
-          <th scope="col" class="num">#</th>
-          <th scope="col">Team</th>
-          <th scope="col">District</th>
-          <th scope="col" class="num">W–L–T</th>
-          <th scope="col" class="num">GP</th>
-          <th scope="col" class="num">Pts</th>
-          <th scope="col" class="num">Rating</th>
-          <th scope="col">Cut</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <p class="muted">
-      Select a team to see its exact equation. <span id="cut-note"></span>
-    </p>
-  </section>
+  <section id="view"></section>
 </main>
 
 <footer>
   <p id="freshness"></p>
   <p class="muted">
-    Unofficial. Every number is recomputed by this project from the games listed in
-    <code>data/</code> — nothing is copied from a vendor's page. Not affiliated with or
-    endorsed by VHSL, ArbiterSports, or any school. Spotted an error?
+    Unofficial. Every number is recomputed from the games in <code>data/</code>, nothing is
+    copied from a vendor's page. Not affiliated with or endorsed by VHSL, ArbiterSports, or
+    any school. Spotted an error?
     <a href="https://github.com/jackson-guthrie/vhsl-power-point-helper/issues">Open an issue</a>.
   </p>
 </footer>
