@@ -22,15 +22,18 @@ It is idempotent. It creates three tables, two views, and grants the anon role s
 views only. The tables themselves are closed to the browser.
 
 **2. Fill in the read key.** In `site/config.js`, set `url` and `anonKey` from
-*Settings → API*. The anon key is public by design; row level security is what limits it. Commit
-that change — it is the only secret-shaped value that belongs in the repo.
+*Project Settings → API* (older dashboards) or *Project Settings → API Keys* (newer ones, which
+call the same two things **publishable** and **secret**). Take the key marked `anon` /
+`publishable` / `sb_publishable_…`, plus the Project URL from the same page. That key is public
+by design; row level security is what limits it. Commit that change — it is the only
+secret-shaped value that belongs in the repo.
 
 **3. Give Actions the write key.** In GitHub *Settings → Secrets and variables → Actions*, add:
 
 | secret | value |
 | --- | --- |
 | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
-| `SUPABASE_SERVICE_KEY` | the **service_role** key, from *Settings → API* |
+| `SUPABASE_SERVICE_KEY` | the **service_role** key (newer dashboards: **secret** / `sb_secret_…`) |
 
 The service role key bypasses RLS, so it must never appear in the repo, the site, or a chat
 message. It is only ever read from the environment by `publish_supabase.py`.
