@@ -35,6 +35,12 @@ secret-shaped value that belongs in the repo.
 | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
 | `SUPABASE_SERVICE_KEY` | the **service_role** key (newer dashboards: **secret** / `sb_secret_…`) |
 
+These are **repository** secrets, not environment secrets: the `build` job in
+`.github/workflows/nightly.yml` declares no `environment:`, so secrets scoped to one would not
+be visible to it and the publish step would fail asking for them. Switch to environment secrets
+only if you also add `environment: production` to that job, which buys an approval gate you
+probably do not want for an unattended nightly run.
+
 The service role key bypasses RLS, so it must never appear in the repo, the site, or a chat
 message. It is only ever read from the environment by `publish_supabase.py`.
 
