@@ -17,9 +17,11 @@ Cloudflare Pages serves site/ on push to main. No build step, no data in the rep
 
 ## One-time setup
 
-**1. Create the tables.** In the Supabase SQL editor, paste and run `supabase/schema.sql`.
-It is idempotent. It creates three tables, two views, and grants the anon role select on the
-views only. The tables themselves are closed to the browser.
+**1. Create the tables.** Either paste `supabase/schema.sql` into the SQL editor
+(`pbcopy < supabase/schema.sql`), or add the connection string as a repository secret
+`SUPABASE_DB_URL` and run the **schema** workflow from the Actions tab. Both apply the same
+idempotent file: three tables, two views, and a select grant for `anon` on the views only. The
+tables themselves stay closed to the browser.
 
 **2. Fill in the read key.** In `site/config.js`, set `url` and `anonKey` from
 *Project Settings → API* (older dashboards) or *Project Settings → API Keys* (newer ones, which
