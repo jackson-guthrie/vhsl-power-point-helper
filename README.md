@@ -78,6 +78,26 @@ with no games exits 0.
 Deploy is switched off until the repo is public and Pages is enabled — set the repository
 variable `DEPLOY_ENABLED=true` when it is.
 
+### Making it actually update daily
+
+The workflow runs every night, but a nightly run can only publish what is in
+`data/inbox/`. So the cadence is set by the input, not by cron. Three ways, in order of
+effort:
+
+1. **Sixty seconds a day.** Paste the day's results into `data/inbox/baseball-2024-25.csv`
+   (or drop a new dated CSV beside it), then `make all && make publish`. Two or three rows
+   is a normal day.
+2. **An AD's export.** Whoever runs the team's ArbiterSports account can export the
+   schedule report; drop it in the inbox and the same nightly job handles the rest.
+3. **A written grant** (`ingest/README.md`). Then one adapter makes it unattended — and an
+   adapter is small: it calls `ingest.permissions.fetch` and writes CSV rows to the inbox.
+   Nothing in `rating/` or `site/` changes.
+
+The page is built to make the difference visible: it prints how long ago the last result
+was entered, and turns that line bold once the data is more than two days old. A green
+workflow with week-old data reads as stale, not as fresh — that is the failure mode worth
+guarding against.
+
 ## What this project will not do
 
 It does not scrape ArbiterSports, ArbiterLive, MaxPreps or any other vendor site, and it

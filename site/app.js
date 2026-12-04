@@ -119,9 +119,18 @@ function render(data) {
   // Nothing to verify when nothing has been computed yet; the demo banner covers the rest.
   byId("rule-banner").hidden = Boolean(verified) || !data.rated_teams || Boolean(data.demo);
 
+  // as_of is the last result in the dataset, so its age is the honest freshness signal:
+  // a run that "succeeded" but found nothing new must not look like a fresh update.
+  const days = data.as_of
+    ? Math.floor((Date.now() - new Date(data.as_of + "T12:00:00")) / 86400000)
+    : null;
+  const when =
+    days === null ? "" : days === 0 ? "today" : days === 1 ? "1 day ago" : days + " days ago";
   byId("freshness").textContent = data.as_of
-    ? `Data as of ${data.as_of} · ${data.rated_teams} of ${data.member_teams} teams have counted games · ${data.games_counted} games`
+    ? "Data as of " + data.as_of + " (" + when + ") · " + data.rated_teams + " of " +
+      data.member_teams + " teams have counted games · " + data.games_counted + " games"
     : "No completed games in the dataset.";
+  byId("freshness").classList.toggle("stale", days !== null && days > 2);
 
   const sources = [...new Set((data.teams || []).flatMap((t) => t.breakdown.map((b) => b.source)).filter(Boolean))];
   if (sources.length) byId("freshness").textContent += ` · sources: ${sources.join(", ")}`;

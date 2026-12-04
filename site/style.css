@@ -133,6 +133,8 @@ tr.detail tr.total td { font-weight: 600; border-bottom: 0; }
 .scroll table { margin: 0; }
 tr.detail > td > p.equation { margin: .75rem 1rem .25rem 1.25rem; }
 
+#freshness.stale { color: var(--warn-ink); font-weight: 600; }
+
 .equation { font-weight: 600; }
 
 footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
