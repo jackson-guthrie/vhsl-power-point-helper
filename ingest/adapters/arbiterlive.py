@@ -1,7 +1,9 @@
 """Read football results from ArbiterLive team pages into `raw/arbiterlive.csv`.
 
-Ids come from `data/arbiter/<season>-teams.json` (see `tools/resolve_teams.py`); nothing is
-searched for here. The page carries three kinds of row and only one is a countable game:
+Ids come from `data/arbiter/<season>-teams.json` (see `tools/resolve_teams.py`). A name that
+is not in the region is looked up and crawled once, because its wins are rider points for the
+region team that played it; it is recorded in `data/schools/`, never in the alignment, so it
+cannot become a region member. The page carries three kinds of row and only one is countable:
 
 - `result_W"> W 40-23` with type `L` (league) or `N` (non-league) -> a real game
 - type `T` (trial/scrimmage), often `T 0-0` -> not a game; excluded
@@ -19,6 +21,7 @@ import json
 import os
 import re
 import time
+import urllib.parse
 import urllib.request
 
 BASE = "https://www.arbiterlive.com"
@@ -61,6 +64,42 @@ def fetch(url):
         return response.read().decode("utf-8", "replace")
 
 
+def search_schools(term):
+    """[(entity_id, label)] from the public school search."""
+    url = "%s/School/Search?searchString=%s" % (BASE, urllib.parse.quote(term))
+    request = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(request, timeout=25) as response:
+        html = response.read().decode("utf-8", "replace")
+    time.sleep(1.0)
+    found = []
+    for match in re.finditer(r'href="/School/(\d+)"[^>]*>(.*?)</a>', html, re.S):
+        label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", match.group(2))).strip()
+        found.append((match.group(1), label))
+    return found
+
+
+def varsity_team(entity_id):
+    """(display name, varsity football team id) from a school page, or (name, None)."""
+    request = urllib.request.Request(
+        "%s/Teams?entityId=%s" % (BASE, entity_id), headers={"User-Agent": UA}
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        html = response.read().decode("utf-8", "replace")
+    time.sleep(1.0)
+    heading = re.search(r"<h1[^>]*>\s*([^<]+?)\s*</h1>", html)
+    name = heading.group(1).strip() if heading else ""
+    for block in html.split('<div class="sportBox">')[1:]:
+        sport = re.search(r"<h3>\s*([^<]+?)\s*<", block)
+        if not sport or "football" not in sport.group(1).lower():
+            continue
+        for team_id, label in re.findall(
+            r'data-teamid="(\d+)"[^>]*>\s*<a[^>]*>\s*([^<]+)', block
+        ):
+            if label.strip().lower().startswith(("boys varsity", "varsity", "girls varsity")):
+                return name, team_id
+    return name, None
+
+
 def parse_rows(html, start_year):
     """[(date, is_home, opponent, score_for, score_against)] for countable games only."""
     body = html[html.find('id="gameContent"'):]
@@ -101,25 +140,27 @@ def main(argv=None):
     parser.add_argument("--alignment", nargs="+", default=None)
     parser.add_argument("--inbox", default="data/inbox/football")
     parser.add_argument("--limit", type=int, default=40)
+    parser.add_argument("--max-opponents", type=int, default=25, help="opponent pages to chase")
     parser.add_argument(
-        "--alignment-out",
+        "--schools-out",
         default=None,
-        help="where to register opponents outside coverage; defaults to <season>-scraped.json",
+        help="identity registry for every school seen; defaults to data/schools/<season>.json",
     )
     args = parser.parse_args(argv)
 
     season_path = args.teams or "data/arbiter/%s-teams.json" % args.season
-    alignment_paths = args.alignment or [
-        "data/alignment/%s.json" % args.season,
-        "data/alignment/%s-scraped.json" % args.season,
-    ]
+    schools_out = args.schools_out or "data/schools/%s.json" % args.season
+    # Membership comes from VHSL, identity from everyone we have ever seen. Keeping them in
+    # separate files is what stops an opponent from becoming a region member by accident.
+    alignment_paths = args.alignment or ["data/alignment/%s.json" % args.season]
+    registry_paths = ([] if schools_out in alignment_paths else [schools_out])
     start_year = int(args.season.split("-")[0])
 
     with open(season_path, encoding="utf-8") as fh:
         resolved = json.load(fh)["resolved"]
 
     index = {}
-    for path in alignment_paths:
+    for path in alignment_paths + registry_paths:
         if not os.path.exists(path):
             continue
         with open(path, encoding="utf-8") as fh:
@@ -129,43 +170,43 @@ def main(argv=None):
                 for alias in school.get("aliases", []):
                     index.setdefault(norm(alias), school["id"])
 
-    alignment_out = args.alignment_out or "data/alignment/%s-scraped.json" % args.season
-    known_ids, new_schools = set(), []
-    if os.path.exists(alignment_out):
-        with open(alignment_out, encoding="utf-8") as fh:
-            known_ids = {school["id"] for school in json.load(fh)["schools"]}
+    payload = {"season": args.season, "sport": "football", "schools": []}
+    if os.path.exists(schools_out):
+        with open(schools_out, encoding="utf-8") as fh:
+            payload = json.load(fh)
+    by_id = {school["id"]: school for school in payload["schools"]}
+    added = 0
 
-    def register(school_id, name, why):
-        """A school we have results for but no class for: enough to keep its games."""
-        if school_id in known_ids:
-            return
-        known_ids.add(school_id)
-        new_schools.append(
-            {"id": school_id, "name": name, "class": None, "region": None,
-             "district": None, "aliases": [], "note": why}
-        )
+    def register(school_id, name, why, arbiter=None):
+        """Note a school we have games for. No region: membership is VHSL's to define."""
+        nonlocal added
+        school = by_id.get(school_id)
+        if school is None:
+            added += 1
+            school = {"id": school_id, "name": name, "class": None, "region": None,
+                      "district": None, "aliases": [], "note": why, "arbiter": None}
+            by_id[school_id] = school
+            payload["schools"].append(school)
+        if arbiter and not school.get("arbiter"):
+            school["arbiter"] = arbiter
+        return school
 
-    rows, unresolved, fetched = {}, set(), 0
-    for entry in resolved[: args.limit]:
-        team_id = entry.get("football_varsity_team_id")
-        if not team_id:
-            continue
-        html = fetch("%s/Teams/Schedule/%s" % (BASE, team_id))
+    rows, unresolved, crawled, fetched = {}, set(), set(), 0
+
+    def absorb(team_id, school_id):
+        """Read one team page into `rows`, noting any opponent we have never seen."""
+        nonlocal fetched
         fetched += 1
+        html = fetch("%s/Teams/Schedule/%s" % (BASE, team_id))
         time.sleep(1.0)
         for date, is_home, opponent, team_score, opponent_score in parse_rows(html, start_year):
             other = index.get(norm(opponent)) or index.get(ALIASES.get(norm(opponent), ""))
             if not other:
-                # Outside the region: keep the game, mark the school as unresolved so its
-                # own record is never mistaken for a complete one.
                 other = slugify(opponent)
                 index[norm(opponent)] = other
-                register(other, opponent, "outside region coverage; its own record is unknown")
-                unresolved.add(opponent)
-            home = entry["school"] if is_home else other
-            away = other if is_home else entry["school"]
-            home_score = team_score if is_home else opponent_score
-            away_score = opponent_score if is_home else team_score
+                register(other, opponent, "opponent: record not fetched yet")
+            home = school_id if is_home else other
+            away = other if is_home else school_id
             rows[(date, home, away)] = {
                 "date": date,
                 "sport": "football",
@@ -173,12 +214,56 @@ def main(argv=None):
                 "level": "varsity",
                 "home_school": home,
                 "away_school": away,
-                "home_score": home_score,
-                "away_score": away_score,
+                "home_score": team_score if is_home else opponent_score,
+                "away_score": opponent_score if is_home else team_score,
                 "status": "final",
                 "source": "arbiterlive",
                 "source_url": "%s/Teams/Schedule/%s" % (BASE, team_id),
             }
+
+    for entry in resolved[: args.limit]:
+        team_id = entry.get("football_varsity_team_id")
+        if team_id:
+            absorb(team_id, entry["school"])
+            crawled.add(entry["school"])
+
+    # One hop, derived from the games rather than stored: the opponents of a region member
+    # are the schools whose records we need, because their wins are rider points. Anyone
+    # further out is named so the game has a home, but never crawled.
+    member_ids = set()
+    for path in alignment_paths:
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                member_ids |= {school["id"] for school in json.load(fh)["schools"]}
+
+    first_hop = sorted(
+        ({row["home_school"] for row in rows.values() if row["away_school"] in member_ids}
+         | {row["away_school"] for row in rows.values() if row["home_school"] in member_ids})
+        - member_ids
+    )
+
+    chased = 0
+    for school_id in first_hop:
+        if chased >= args.max_opponents:
+            break
+        if school_id in crawled:
+            continue  # already read in the first pass
+        school = by_id.get(school_id)
+        if school is None or school.get("class"):
+            continue  # another source already carries their results
+        if not school.get("arbiter"):
+            hits = [
+                hit for hit in search_schools(school["name"]) if norm(hit[1]) == norm(school["name"])
+            ]
+            entity_id = hits[0][0] if len(hits) == 1 else None
+            display, team_id = varsity_team(entity_id) if entity_id else ("", None)
+            if not team_id:
+                unresolved.add(school["name"])
+                continue
+            school["arbiter"] = {"entity_id": entity_id, "team_id": team_id}
+            school["note"] = "opponent of a region team: crawled for its own record"
+        absorb(school["arbiter"]["team_id"], school_id)
+        chased += 1
 
     raw_dir = os.path.join(args.inbox, "raw")
     os.makedirs(raw_dir, exist_ok=True)
@@ -195,23 +280,21 @@ def main(argv=None):
             register(
                 entry["school"],
                 entry.get("arbiter_name") or entry["school"],
-                "crawled for results; class and region not established",
+                "region team; crawled for results",
+                arbiter={"entity_id": entry.get("entity_id"),
+                         "team_id": entry["football_varsity_team_id"]},
             )
-    if new_schools:
-        payload = {"season": args.season, "sport": "football", "schools": []}
-        if os.path.exists(alignment_out):
-            with open(alignment_out, encoding="utf-8") as fh:
-                payload = json.load(fh)
-        payload["schools"].extend(new_schools)
-        with open(alignment_out, "w", encoding="utf-8") as fh:
-            json.dump(payload, fh, indent=2)
-            fh.write("\n")
+
+    os.makedirs(os.path.dirname(schools_out) or ".", exist_ok=True)
+    with open(schools_out, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
 
     print("read %d team pages, wrote %d games to %s" % (fetched, len(rows), out))
-    if new_schools:
-        print("registered %d schools in %s" % (len(new_schools), alignment_out))
+    print("schools: %d known (%d new), %d opponent pages chased"
+          % (len(payload["schools"]), added, chased))
     if unresolved:
-        print("unmatched opponents (%d): %s" % (len(unresolved), ", ".join(sorted(unresolved)[:12])))
+        print("unresolved opponents (%d): %s" % (len(unresolved), ", ".join(sorted(unresolved)[:8])))
     return 0
 
 

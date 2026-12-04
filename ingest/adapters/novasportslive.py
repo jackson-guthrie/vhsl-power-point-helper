@@ -7,7 +7,7 @@ the rate is one per second, and robots is re-checked on every call.
 
     python3 -m ingest.adapters.novasportslive --season 2026-27
 
-Writes `data/inbox/football/<season>.csv` and `data/alignment/<season>-scraped.json` (the
+Writes `data/inbox/football/<season>.csv` and `data/schools/<season>.json` (the
 opponents discovered outside the region, with their class, so rider points can be priced).
 """
 
@@ -87,7 +87,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     source = next(s for s in load_sources() if s["name"] == "novasportslive")
-    alignment_out = args.alignment_out or "data/alignment/%s-scraped.json" % args.season
+    alignment_out = args.alignment_out or "data/schools/%s.json" % args.season
 
     pages = {}          # slug -> parsed
     queue = list(SLUGS)
@@ -184,10 +184,20 @@ def main(argv=None):
             {"id": slug, "name": name, "class": None, "region": None, "district": None,
              "aliases": [], "note": "results not found on the source; rider points are a floor"}
         )
+    # Merge into the identity registry rather than replacing it: other adapters write here
+    # too, and a rebuild from one source must not drop what another one learned.
+    payload = {"season": args.season, "sport": args.sport, "schools": []}
+    if os.path.exists(alignment_out):
+        with open(alignment_out, encoding="utf-8") as fh:
+            payload = json.load(fh)
+    by_id = {school["id"]: school for school in payload["schools"]}
+    for school in schools:
+        by_id.setdefault(school["id"], school)
+    payload["schools"] = sorted(by_id.values(), key=lambda school: school["id"])
+
     with open(alignment_out, "w", encoding="utf-8") as fh:
-        json.dump(
-            {"season": args.season, "sport": args.sport, "schools": schools}, fh, indent=2
-        )
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
 
     print("wrote %d games to %s and %d schools to %s" % (len(games), out, len(schools), alignment_out))
     return 0

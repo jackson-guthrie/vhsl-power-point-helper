@@ -77,14 +77,21 @@ cannot leave the repository half-written.
   exists (and is readable with a token) but 404s to the browser. Swap in an R2/S3 URL if you
   would rather keep the repo private.
 
-- `data/alignment/<season>.json` — who is in Region 6B, their class and district.
+- `data/alignment/<season>.json` — who is in Region 6B, their class and district. This is the
+  only file that grants membership; VHSL defines it, by season, and nothing generated writes
+  to it.
+- `data/schools/<season>.json` — every school we have a game for, including opponents from
+  other regions and states. Region and district are dropped when this is loaded, so a scraped
+  school can never become a member of Region 6B; its class is kept, because non-district
+  points are priced by the opponent's class.
 - `data/rules/<season>/<sport>/6B.json` — the point table, plus a `verified` flag and the
   assumptions the rule rests on. Every rule carries its source. The page shows numbers only;
   the rule's verification state lives here and in `the project notes`, not as a disclaimer on screen.
 
 ### Views and the sport picker
 
-Two hash-routed views, no framework, and a picker in the masthead that switches slice:
+Two hash-routed views, no framework, and two menus in the masthead — sport and season — that
+pick the slice to show:
 
 - `#/<season>/<sport>/<region>` — standings, filterable by district.
 - `#/<season>/<sport>/<region>/team/<id>` — one team's season: rating, rank, record and

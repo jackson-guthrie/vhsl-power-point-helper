@@ -8,7 +8,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "26180",
+        "team_id": "7487389"
+      }
     },
     {
       "id": "gar-field",
@@ -16,7 +20,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "8268",
+        "team_id": "7635163"
+      }
     },
     {
       "id": "forest-park",
@@ -24,7 +32,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "7711",
+        "team_id": "7633534"
+      }
     },
     {
       "id": "charles-colgan",
@@ -32,7 +44,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "43358",
+        "team_id": "7630190"
+      }
     },
     {
       "id": "potomac",
@@ -40,7 +56,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "18476",
+        "team_id": "7635826"
+      }
     },
     {
       "id": "c-d-hylton",
@@ -48,7 +68,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "27447",
+        "team_id": "7630122"
+      }
     },
     {
       "id": "freedom-woodbridge",
@@ -56,7 +80,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "8018",
+        "team_id": "7771527"
+      }
     },
     {
       "id": "battlefield",
@@ -64,7 +92,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "27268",
+        "team_id": "7530741"
+      }
     },
     {
       "id": "gainesville",
@@ -72,7 +104,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "118381",
+        "team_id": "9256533"
+      }
     },
     {
       "id": "patriot",
@@ -80,7 +116,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "37095",
+        "team_id": "7635789"
+      }
     },
     {
       "id": "independence",
@@ -88,7 +128,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "50043",
+        "team_id": "8276713"
+      }
     },
     {
       "id": "osbourn",
@@ -96,7 +140,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "17190",
+        "team_id": "7635736"
+      }
     },
     {
       "id": "unity-reed",
@@ -104,7 +152,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "22593",
+        "team_id": "9323602"
+      }
     },
     {
       "id": "osbourn-park",
@@ -112,7 +164,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "17189",
+        "team_id": "7635741"
+      }
     },
     {
       "id": "colonial-forge",
@@ -120,7 +176,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "4745",
+        "team_id": "7630401"
+      }
     },
     {
       "id": "brooke-point",
@@ -128,7 +188,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "2525",
+        "team_id": "7630107"
+      }
     },
     {
       "id": "stafford",
@@ -136,7 +200,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "22428",
+        "team_id": "7308763"
+      }
     },
     {
       "id": "mountain-view",
@@ -144,7 +212,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "15397",
+        "team_id": "7635440"
+      }
     },
     {
       "id": "north-stafford",
@@ -152,7 +224,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "16379",
+        "team_id": "7635669"
+      }
     },
     {
       "id": "hartwood",
@@ -160,7 +236,11 @@
       "class": 6,
       "region": "6B",
       "district": null,
-      "aliases": []
+      "aliases": [],
+      "arbiter": {
+        "entity_id": "123445",
+        "team_id": "11558325"
+      }
     },
     {
       "id": "c-g-woodson",
@@ -609,7 +689,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "results not found on the source; rider points are a floor"
+      "note": "results not found on the source; rider points are a floor",
+      "arbiter": {
+        "entity_id": "11375",
+        "team_id": "7536614"
+      }
     },
     {
       "id": "albemarle",
@@ -987,7 +1071,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "results not found on the source; rider points are a floor"
+      "note": "results not found on the source; rider points are a floor",
+      "arbiter": {
+        "entity_id": "12602",
+        "team_id": "7536592"
+      }
     },
     {
       "id": "goochland",
@@ -1050,7 +1138,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "outside region coverage; its own record is unknown"
+      "note": "outside region coverage; its own record is unknown",
+      "arbiter": {
+        "entity_id": "10708",
+        "team_id": "11880484"
+      }
     },
     {
       "id": "menchville-high-school",
@@ -1059,7 +1151,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "outside region coverage; its own record is unknown"
+      "note": "outside region coverage; its own record is unknown",
+      "arbiter": {
+        "entity_id": "14431",
+        "team_id": "1079859"
+      }
     },
     {
       "id": "armstrong-high-school",
@@ -1077,7 +1173,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "outside region coverage; its own record is unknown"
+      "note": "outside region coverage; its own record is unknown",
+      "arbiter": {
+        "entity_id": "941",
+        "team_id": "7629923"
+      }
     },
     {
       "id": "charles-city-county-high-school",
@@ -1086,7 +1186,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "outside region coverage; its own record is unknown"
+      "note": "outside region coverage; its own record is unknown",
+      "arbiter": {
+        "entity_id": "3918",
+        "team_id": "7536565"
+      }
     },
     {
       "id": "granby-high-school",
@@ -1095,7 +1199,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "outside region coverage; its own record is unknown"
+      "note": "outside region coverage; its own record is unknown",
+      "arbiter": {
+        "entity_id": "8820",
+        "team_id": "1074529"
+      }
     },
     {
       "id": "john-randolph-tucker-high-school",
@@ -1104,7 +1212,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "outside region coverage; its own record is unknown"
+      "note": "outside region coverage; its own record is unknown",
+      "arbiter": {
+        "entity_id": "11388",
+        "team_id": "7536619"
+      }
     },
     {
       "id": "hewlett-sports-academy",
@@ -1114,6 +1226,306 @@
       "district": null,
       "aliases": [],
       "note": "outside region coverage; its own record is unknown"
+    },
+    {
+      "id": "blue-ridge-school",
+      "name": "Blue Ridge School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "north-cross-high-school",
+      "name": "North Cross High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "isle-of-wight-academy",
+      "name": "Isle of Wight Academy",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "roanoke-catholic-school",
+      "name": "Roanoke Catholic School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "lancaster-high-school",
+      "name": "Lancaster High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "northumberland-high-school",
+      "name": "Northumberland High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "surry-county-high-school",
+      "name": "Surry County High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "cumberland-high-school",
+      "name": "Cumberland High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "middlesex-high-school",
+      "name": "Middlesex High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "west-point-high-school",
+      "name": "West Point High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "indian-river-high-school",
+      "name": "Indian River High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "dinwiddie-high-school",
+      "name": "Dinwiddie High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "churchland-high-school",
+      "name": "Churchland High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "norview-high-school",
+      "name": "Norview High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "lake-taylor-high-school",
+      "name": "Lake Taylor High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "manor-high-school",
+      "name": "Manor High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "booker-t-washington-high-school",
+      "name": "Booker T Washington High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "prince-george-high-school",
+      "name": "Prince George High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "mills-e-godwin-high-school",
+      "name": "Mills E Godwin High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "douglas-s-freeman-high-school",
+      "name": "Douglas S. Freeman High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "patrick-henry-high-school",
+      "name": "Patrick Henry High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "deep-run-high-school",
+      "name": "Deep Run High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "richmond-high-school-of-the-arts",
+      "name": "Richmond High School of the Arts",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "southampton-high-school",
+      "name": "Southampton High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "hampton-high-school",
+      "name": "Hampton High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "woodside-high-school",
+      "name": "Woodside High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "warwick-high-school",
+      "name": "Warwick High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "denbigh-high-school",
+      "name": "Denbigh High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "bethel-high-school",
+      "name": "Bethel High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "phoebus-high-school",
+      "name": "Phoebus High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
     }
   ]
 }

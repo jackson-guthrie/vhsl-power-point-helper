@@ -245,8 +245,8 @@ footer a { color: var(--accent); }
   body { padding: 1rem .75rem 3rem; }
   .masthead { flex-direction: column; align-items: stretch; gap: .75rem; }
   .brand-text { min-width: 0; }
-  .controls { width: 100%; }
-  select { width: 100%; max-width: none; }
+  .controls { width: 100%; flex-wrap: wrap; }
+  select { flex: 1 1 8rem; width: auto; max-width: none; }
   .wordmark { font-size: 1rem; }
   th, td { padding: .45rem .35rem; }
   .hide-sm { display: none; }

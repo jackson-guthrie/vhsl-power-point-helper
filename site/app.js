@@ -245,23 +245,40 @@ function teamView(id) {
 
 /* ------------------------------------------------------------- slice picker */
 
-function renderPicker() {
-  const select = byId("slice");
+function fillSelect(select, values, current, label = (value) => value) {
   select.replaceChildren();
-  SLICES.forEach((slice) => {
-    const option = el(
-      "option",
-      "",
-      `${title(slice.sport)} · ${slice.season}` +
-        (slice.rated_teams ? ` · ${slice.rated_teams} teams` : " · no results")
-    );
-    option.value = `${slice.season}/${slice.sport}/${slice.region}`;
+  values.forEach((value) => {
+    const option = el("option", "", label(value));
+    option.value = value;
     select.append(option);
   });
-  if (CURRENT) select.value = `${CURRENT.season}/${CURRENT.sport}/${CURRENT.region}`;
-  select.onchange = () => {
-    location.hash = "#/" + select.value;
-  };
+  select.value = current;
+}
+
+function renderPicker() {
+  const sportSelect = byId("sport");
+  const seasonSelect = byId("season");
+  const sports = [...new Set(SLICES.map((slice) => slice.sport))].sort();
+  fillSelect(sportSelect, sports, CURRENT.sport, title);
+  sportSelect.onchange = () => goTo(sportSelect.value, CURRENT.season);
+
+  const seasons = SLICES.filter((slice) => slice.sport === CURRENT.sport)
+    .map((slice) => slice.season)
+    .sort()
+    .reverse();
+  fillSelect(seasonSelect, seasons, CURRENT.season);
+  seasonSelect.onchange = () => goTo(CURRENT.sport, seasonSelect.value);
+}
+
+/* Pick the slice for a sport/season pair; a season with no results still has to open. */
+function goTo(sport, season) {
+  const candidates = SLICES.filter((slice) => slice.sport === sport);
+  const match =
+    candidates.find((slice) => slice.season === season && slice.rated_teams) ||
+    candidates.find((slice) => slice.season === season) ||
+    candidates.find((slice) => slice.rated_teams) ||
+    candidates[0];
+  if (match) location.hash = `#/${match.season}/${match.sport}/${match.region}`;
 }
 
 function emptyView() {

@@ -35,7 +35,7 @@ def main(argv=None):
     games = args.games or "data/games/%s/%s.ndjson" % (season, sport)
     alignment = args.alignment or [
         "data/alignment/%s.json" % season,
-        "data/alignment/%s-scraped.json" % season,
+        "data/schools/%s.json" % season,
     ]
     rules = args.rules or "data/rules/%s/%s/%s.json" % (season, sport, region)
 
