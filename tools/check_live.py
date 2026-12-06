@@ -29,8 +29,12 @@ def get(url, headers=None):
         return response.read()
 
 
+# Cloudflare appends its analytics beacon to served HTML, so compare with the edge out.
+EDGE_INJECTION = re.compile(rb"<script[^>]*static\.cloudflareinsights\.com[^>]*></script>\s*")
+
+
 def digest(body):
-    return hashlib.sha256(body).hexdigest()[:12]
+    return hashlib.sha256(EDGE_INJECTION.sub(b"", body)).hexdigest()[:12]
 
 
 def api(base, key, path, **query):
