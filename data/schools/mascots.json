@@ -91,6 +91,15 @@
         "to": null
       }
     ],
+    "chancellor": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Chargers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
     "chantilly": [
       {
         "first_seen": "2026-12-06",
@@ -118,11 +127,38 @@
         "to": null
       }
     ],
+    "courtland": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Cougars",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "culpeper-county": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Blue Devils",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
     "dominion": [
       {
         "first_seen": "2026-12-06",
         "from": "2026-27",
         "mascot": "Titans",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "eastern-view": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Cyclones",
         "source": "novasportslive",
         "to": null
       }
@@ -262,6 +298,15 @@
         "to": null
       }
     ],
+    "james-monroe": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Yellow Jackets",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
     "james-robinson": [
       {
         "first_seen": "2026-12-06",
@@ -307,6 +352,15 @@
         "to": null
       }
     ],
+    "king-george": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Foxes",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
     "lake-braddock": [
       {
         "first_seen": "2026-12-06",
@@ -338,7 +392,7 @@
       {
         "first_seen": "2026-12-06",
         "from": "2026-27",
-        "mascot": "Bolts",
+        "mascot": "Lightning",
         "source": "novasportslive",
         "to": null
       }
@@ -442,6 +496,15 @@
         "to": null
       }
     ],
+    "orange-county": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Fighting Hornets",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
     "osbourn": [
       {
         "first_seen": "2026-12-06",
@@ -541,6 +604,15 @@
         "to": null
       }
     ],
+    "spotsylvania": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Knights",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
     "stafford": [
       {
         "first_seen": "2026-12-06",
@@ -573,6 +645,15 @@
         "first_seen": "2026-12-06",
         "from": "2026-27",
         "mascot": "Colonials",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "tuscarora": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Huskies",
         "source": "novasportslive",
         "to": null
       }

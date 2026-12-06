@@ -52,6 +52,11 @@ def merge(document, found, season, today):
                  "first_seen": today, "source": "novasportslive"}
             )
             added += 1
+        elif entries[-1]["mascot"] != mascot and entries[-1]["from"] == season:
+            # Same season, different source: a correction, not a rename. Overwrite in place so
+            # the history keeps one entry per season instead of a zero-length transition.
+            changed.append((slug, entries[-1]["mascot"], mascot))
+            entries[-1]["mascot"] = mascot
         elif entries[-1]["mascot"] != mascot:
             entries[-1]["to"] = season
             entries.append(
@@ -69,12 +74,24 @@ def main(argv=None):
     parser.add_argument("--sport", default="football")
     parser.add_argument("--out", default=DEFAULT_OUT)
     parser.add_argument("--today", default=None, help="ISO date; defaults to today")
+    parser.add_argument(
+        "--registry",
+        default=None,
+        help="schools file whose mascot field seeds members the directory does not list",
+    )
     args = parser.parse_args(argv)
 
     today = args.today or __import__("datetime").date.today().isoformat()
     source = next(s for s in load_sources() if s["name"] == "novasportslive")
     html = fetch("%s/%s" % (BASE, args.sport), source)
     found = parse_directory(html)
+    # Team pages we already crawl for games also carry the nickname, and they cover schools the
+    # directory omits. The directory wins where both have it.
+    registry = args.registry or "data/schools/%s.json" % args.season
+    if os.path.exists(registry):
+        for school in json.load(open(registry, encoding="utf-8"))["schools"]:
+            if school.get("mascot"):
+                found[school["id"]] = school["mascot"]
     if not found:
         print("no mascots found in the directory; the page format may have changed")
         return 1
@@ -84,6 +101,13 @@ def main(argv=None):
         with open(args.out, encoding="utf-8") as fh:
             document = json.load(fh)
     document["as_of"] = today
+
+    # Collapse any zero-length transition an earlier run may have written.
+    for slug, entries in list(document["schools"].items()):
+        kept = [e for e in entries if e["to"] is None or e["to"] > e["from"]]
+        if len(kept) != len(entries):
+            print("  collapsed %s: %d entries had no span" % (slug, len(entries) - len(kept)))
+            document["schools"][slug] = kept
 
     added, changed = merge(document, found, args.season, today)
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

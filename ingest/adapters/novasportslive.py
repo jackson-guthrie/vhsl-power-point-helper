@@ -41,7 +41,7 @@ def _one(pattern, text, group=1):
 
 
 def parse_team(html):
-    """(name, class, region, games) from one /teams/<slug> page."""
+    """(name, class, region, games, mascot) from one /teams/<slug> page."""
     body = html.replace("<!-- -->", "")
     name = _one(r'<h1[^>]*>\s*([^<]+?)\s*</h1>', body) or _one(r'aria-label="([^"]+)"', body)
     # The page ships entities: "Thomas Jefferson S&amp;T" slugified to `...-s-amp-t`, which
@@ -50,6 +50,8 @@ def parse_team(html):
         name = html_lib.unescape(name).strip()
     klass = _one(r"Class (\d)", body)
     region = _one(r"Region (\d[A-D])", body)
+    # The subtitle under the school name is the nickname, when the source has one.
+    mascot = _one(r'<p class="mt-2 text-zinc-500">\s*([^<]+?)\s*</p>', body)
 
     games = []
     for block in body.split('<div data-game-id="')[1:]:
@@ -75,7 +77,7 @@ def parse_team(html):
                 "opponent_score": opponent_score,
             }
         )
-    return name, klass, region, games
+    return name, klass, region, games, mascot
 
 
 def slugify(name):
@@ -112,11 +114,12 @@ def main(argv=None):
             print("  skip %-22s %s" % (slug, error))
             continue
         seen_pages += 1
-        name, klass, region, games = parse_team(html)
+        name, klass, region, games, mascot = parse_team(html)
         if not name or not games:
             pages[slug] = None
             continue
-        pages[slug] = {"name": name, "class": klass, "region": region, "games": games, "url": url}
+        pages[slug] = {"name": name, "class": klass, "region": region, "games": games,
+                       "mascot": mascot, "url": url}
         known_ids[slug] = name
         print("  %-22s %2d games  Class %s %s" % (slug, len(games), klass, region or ""))
 
@@ -181,6 +184,7 @@ def main(argv=None):
                 "class": int(page["class"]),
                 "region": page["region"],
                 "district": None,
+                "mascot": page.get("mascot"),
                 "aliases": [],
             }
         )
@@ -197,7 +201,11 @@ def main(argv=None):
             payload = json.load(fh)
     by_id = {school["id"]: school for school in payload["schools"]}
     for school in schools:
-        by_id.setdefault(school["id"], school)
+        existing = by_id.get(school["id"])
+        if existing is None:
+            by_id[school["id"]] = school
+        elif school.get("mascot"):
+            existing["mascot"] = school["mascot"]
     payload["schools"] = sorted(by_id.values(), key=lambda school: school["id"])
 
     with open(alignment_out, "w", encoding="utf-8") as fh:
