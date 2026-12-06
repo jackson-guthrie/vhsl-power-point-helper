@@ -1,0 +1,19 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "1B",
+  "class": 1,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "luray",
+      "name": "Luray",
+      "class": 1,
+      "region": "1B",
+      "district": "Bull Run",
+      "aliases": []
+    }
+  ]
+}

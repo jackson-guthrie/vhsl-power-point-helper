@@ -1,0 +1,155 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "4B",
+  "class": 4,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "atlee",
+      "name": "Atlee",
+      "class": 4,
+      "region": "4B",
+      "district": "Capital",
+      "aliases": []
+    },
+    {
+      "id": "caroline",
+      "name": "Caroline",
+      "class": 4,
+      "region": "4B",
+      "district": "Battlefield",
+      "aliases": []
+    },
+    {
+      "id": "chancellor",
+      "name": "Chancellor",
+      "class": 4,
+      "region": "4B",
+      "district": "Battlefield",
+      "aliases": []
+    },
+    {
+      "id": "courtland",
+      "name": "Courtland",
+      "class": 4,
+      "region": "4B",
+      "district": "Battlefield",
+      "aliases": []
+    },
+    {
+      "id": "dinwiddie",
+      "name": "Dinwiddie",
+      "class": 4,
+      "region": "4B",
+      "district": "Central",
+      "aliases": []
+    },
+    {
+      "id": "eastern-view",
+      "name": "Eastern View",
+      "class": 4,
+      "region": "4B",
+      "district": "Battlefield",
+      "aliases": []
+    },
+    {
+      "id": "hanover",
+      "name": "Hanover",
+      "class": 4,
+      "region": "4B",
+      "district": "Capital",
+      "aliases": []
+    },
+    {
+      "id": "henrico",
+      "name": "Henrico",
+      "class": 4,
+      "region": "4B",
+      "district": "Capital",
+      "aliases": []
+    },
+    {
+      "id": "huguenot",
+      "name": "Huguenot",
+      "class": 4,
+      "region": "4B",
+      "district": "Dominion",
+      "aliases": []
+    },
+    {
+      "id": "king-george",
+      "name": "King George",
+      "class": 4,
+      "region": "4B",
+      "district": "Battlefield",
+      "aliases": []
+    },
+    {
+      "id": "louisa-county",
+      "name": "Louisa County",
+      "class": 4,
+      "region": "4B",
+      "district": "Jefferson",
+      "aliases": []
+    },
+    {
+      "id": "mechanicsville",
+      "name": "Mechanicsville",
+      "class": 4,
+      "region": "4B",
+      "district": "Capital",
+      "aliases": []
+    },
+    {
+      "id": "monacan",
+      "name": "Monacan",
+      "class": 4,
+      "region": "4B",
+      "district": "Dominion",
+      "aliases": []
+    },
+    {
+      "id": "patrick-henry-ashland",
+      "name": "Patrick Henry (Ashland)",
+      "class": 4,
+      "region": "4B",
+      "district": "Capital",
+      "aliases": []
+    },
+    {
+      "id": "powhatan",
+      "name": "Powhatan",
+      "class": 4,
+      "region": "4B",
+      "district": "Dominion",
+      "aliases": []
+    },
+    {
+      "id": "richmond-hs-for-the-arts",
+      "name": "Richmond HS for the Arts",
+      "class": 4,
+      "region": "4B",
+      "district": "Dominion",
+      "aliases": []
+    },
+    {
+      "id": "spotsylvania",
+      "name": "Spotsylvania",
+      "class": 4,
+      "region": "4B",
+      "district": "Battlefield",
+      "aliases": []
+    },
+    {
+      "id": "varina",
+      "name": "Varina",
+      "class": 4,
+      "region": "4B",
+      "district": "Capital",
+      "aliases": []
+    }
+  ]
+}

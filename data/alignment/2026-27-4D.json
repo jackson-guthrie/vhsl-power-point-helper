@@ -1,0 +1,51 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "4D",
+  "class": 4,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "james-wood",
+      "name": "James Wood",
+      "class": 4,
+      "region": "4D",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "john-handley",
+      "name": "John Handley",
+      "class": 4,
+      "region": "4D",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "liberty-bealeton",
+      "name": "Liberty (Bealeton)",
+      "class": 4,
+      "region": "4D",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "millbrook",
+      "name": "Millbrook",
+      "class": 4,
+      "region": "4D",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "sherando",
+      "name": "Sherando",
+      "class": 4,
+      "region": "4D",
+      "district": "Northwestern",
+      "aliases": []
+    }
+  ]
+}

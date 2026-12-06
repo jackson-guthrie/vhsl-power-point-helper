@@ -1,0 +1,83 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "4C",
+  "class": 4,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "broad-run",
+      "name": "Broad Run",
+      "class": 4,
+      "region": "4C",
+      "district": "Catoctin",
+      "aliases": []
+    },
+    {
+      "id": "dominion",
+      "name": "Dominion",
+      "class": 4,
+      "region": "4C",
+      "district": "Dulles",
+      "aliases": []
+    },
+    {
+      "id": "heritage-leesburg",
+      "name": "Heritage (Leesburg)",
+      "class": 4,
+      "region": "4C",
+      "district": "Dulles",
+      "aliases": []
+    },
+    {
+      "id": "loudoun-county",
+      "name": "Loudoun County",
+      "class": 4,
+      "region": "4C",
+      "district": "Catoctin",
+      "aliases": []
+    },
+    {
+      "id": "loudoun-valley",
+      "name": "Loudoun Valley",
+      "class": 4,
+      "region": "4C",
+      "district": "Dulles",
+      "aliases": []
+    },
+    {
+      "id": "park-view",
+      "name": "Park View",
+      "class": 4,
+      "region": "4C",
+      "district": "Catoctin",
+      "aliases": []
+    },
+    {
+      "id": "rock-ridge",
+      "name": "Rock Ridge",
+      "class": 4,
+      "region": "4C",
+      "district": "Dulles",
+      "aliases": []
+    },
+    {
+      "id": "tuscarora",
+      "name": "Tuscarora",
+      "class": 4,
+      "region": "4C",
+      "district": "Dulles",
+      "aliases": []
+    },
+    {
+      "id": "woodgrove",
+      "name": "Woodgrove",
+      "class": 4,
+      "region": "4C",
+      "district": "Catoctin",
+      "aliases": []
+    }
+  ]
+}

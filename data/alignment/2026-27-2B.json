@@ -1,0 +1,83 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "2B",
+  "class": 2,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "buckingham-county",
+      "name": "Buckingham County",
+      "class": 2,
+      "region": "2B",
+      "district": "James River",
+      "aliases": []
+    },
+    {
+      "id": "central-woodstock",
+      "name": "Central (Woodstock)",
+      "class": 2,
+      "region": "2B",
+      "district": "Bull Run",
+      "aliases": []
+    },
+    {
+      "id": "clarke-county",
+      "name": "Clarke County",
+      "class": 2,
+      "region": "2B",
+      "district": "Bull Run",
+      "aliases": []
+    },
+    {
+      "id": "fort-defiance",
+      "name": "Fort Defiance",
+      "class": 2,
+      "region": "2B",
+      "district": "Shenandoah",
+      "aliases": []
+    },
+    {
+      "id": "madison-county",
+      "name": "Madison County",
+      "class": 2,
+      "region": "2B",
+      "district": "Bull Run",
+      "aliases": []
+    },
+    {
+      "id": "page-county",
+      "name": "Page County",
+      "class": 2,
+      "region": "2B",
+      "district": "Bull Run",
+      "aliases": []
+    },
+    {
+      "id": "stonewall-jackson",
+      "name": "Stonewall Jackson",
+      "class": 2,
+      "region": "2B",
+      "district": "Bull Run",
+      "aliases": []
+    },
+    {
+      "id": "strasburg",
+      "name": "Strasburg",
+      "class": 2,
+      "region": "2B",
+      "district": "Bull Run",
+      "aliases": []
+    },
+    {
+      "id": "stuarts-draft",
+      "name": "Stuarts Draft",
+      "class": 2,
+      "region": "2B",
+      "district": "Shenandoah",
+      "aliases": []
+    }
+  ]
+}

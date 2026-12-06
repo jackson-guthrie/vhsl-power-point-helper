@@ -1,0 +1,83 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "5D",
+  "class": 5,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "briar-woods",
+      "name": "Briar Woods",
+      "class": 5,
+      "region": "5D",
+      "district": "Potomac",
+      "aliases": []
+    },
+    {
+      "id": "freedom-south-riding",
+      "name": "Freedom (South Riding)",
+      "class": 5,
+      "region": "5D",
+      "district": "Potomac",
+      "aliases": []
+    },
+    {
+      "id": "john-champe",
+      "name": "John Champe",
+      "class": 5,
+      "region": "5D",
+      "district": "Potomac",
+      "aliases": []
+    },
+    {
+      "id": "lightridge",
+      "name": "Lightridge",
+      "class": 5,
+      "region": "5D",
+      "district": "Potomac",
+      "aliases": []
+    },
+    {
+      "id": "potomac-falls",
+      "name": "Potomac Falls",
+      "class": 5,
+      "region": "5D",
+      "district": "Potomac",
+      "aliases": []
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside",
+      "class": 5,
+      "region": "5D",
+      "district": "Potomac",
+      "aliases": []
+    },
+    {
+      "id": "stone-bridge",
+      "name": "Stone Bridge",
+      "class": 5,
+      "region": "5D",
+      "district": "Potomac",
+      "aliases": []
+    },
+    {
+      "id": "riverbend",
+      "name": "Riverbend",
+      "class": 5,
+      "region": "5D",
+      "district": "Commonwealth",
+      "aliases": []
+    },
+    {
+      "id": "massaponax",
+      "name": "Massaponax",
+      "class": 5,
+      "region": "5D",
+      "district": "Commonwealth",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "3B",
+  "class": 3,
+  "source_url": "https://www.novasportslive.com/regions",
+  "source_note": "Directory membership as published by NOVA Sports Live, which states it is transcribed from the checked-in 2026 VHSL alignment. Confirm against VHSL before treating any region as official.",
+  "verified": false,
+  "schools": [
+    {
+      "id": "brentsville-district",
+      "name": "Brentsville District",
+      "class": 3,
+      "region": "3B",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "culpeper-county",
+      "name": "Culpeper County",
+      "class": 3,
+      "region": "3B",
+      "district": "Battlefield",
+      "aliases": []
+    },
+    {
+      "id": "fauquier",
+      "name": "Fauquier",
+      "class": 3,
+      "region": "3B",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "goochland",
+      "name": "Goochland",
+      "class": 3,
+      "region": "3B",
+      "district": "Jefferson",
+      "aliases": []
+    },
+    {
+      "id": "james-monroe",
+      "name": "James Monroe",
+      "class": 3,
+      "region": "3B",
+      "district": "Battlefield",
+      "aliases": []
+    },
+    {
+      "id": "kettle-run",
+      "name": "Kettle Run",
+      "class": 3,
+      "region": "3B",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "manassas-park",
+      "name": "Manassas Park",
+      "class": 3,
+      "region": "3B",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "meridian",
+      "name": "Meridian",
+      "class": 3,
+      "region": "3B",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "skyline",
+      "name": "Skyline",
+      "class": 3,
+      "region": "3B",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "warren-county",
+      "name": "Warren County",
+      "class": 3,
+      "region": "3B",
+      "district": "Northwestern",
+      "aliases": []
+    },
+    {
+      "id": "william-monroe",
+      "name": "William Monroe",
+      "class": 3,
+      "region": "3B",
+      "district": "Valley",
+      "aliases": []
+    }
+  ]
+}

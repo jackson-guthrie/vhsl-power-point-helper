@@ -22,7 +22,7 @@ def _quantize(numerator, denominator):
     )
 
 
-def points_for(rule, is_district, result, opponent_class, opponent_wins=0):
+def points_for(rule, is_district, result, opponent_class, opponent_wins=0, team_class=None):
     """Points for one game, as (total, base, rider, explanation).
 
     Raises KeyError when the rule has no value for the case, which is how a missing
@@ -38,6 +38,17 @@ def points_for(rule, is_district, result, opponent_class, opponent_wins=0):
         else:
             base = rule["non_district"]["loss"]
         return base, base, 0, ""
+
+    if rule["family"] == "class_points":
+        # The higher class of the two teams sets the rate, which is why a Class 6 side still
+        # scores 26 against a Class 4 opponent.
+        higher = max(team_class or 0, opponent_class or 0)
+        table = rule["by_class"][str(higher)]
+        base = table["win"] if result == "win" else table["loss"]
+        weight = rule["rider"][result]
+        rider = weight * opponent_wins
+        note = "%d + %d×%d" % (base, weight, opponent_wins)
+        return base + rider, base, rider, note
 
     if rule["family"] == "flat_rider":
         base = rule["win"] if result == "win" else rule["loss"]
@@ -146,6 +157,7 @@ def rate(games, alignment, rule, as_of=None):
                     result,
                     opponent["class"],
                     wins.get(opponent["id"], 0),
+                    schools[team_id].get("class"),
                 )
             entries[team_id].append(
                 {
