@@ -79,13 +79,23 @@ def main(argv=None):
     median = played[len(played) // 2] if played else 0
     floor = (ratings["rule"].get("counted_games_limit") or 10) - 2
     if median < floor:
-        if os.path.exists(args.out):
-            os.remove(args.out)
+        # Publish the slice with no table, so the page can say why it is empty instead of the
+        # region simply vanishing from the picker.
+        games_seen = ratings["games_counted"]
+        members = ratings["member_teams"]
+        ratings["teams"] = []
+        ratings["rated_teams"] = 0
+        ratings["rule"]["coverage"] = {
+            "status": "insufficient",
+            "median_games": median,
+            "need": floor,
+            "games_seen": games_seen,
+            "member_teams": members,
+        }
         print(
-            "skipping %s: median team has %d games (need %d); not enough of the season"
-            % (ratings["region"], median, floor)
+            "no table for %s: median team has %d games (need %d); %d games collected"
+            % (ratings["region"], median, floor, games_seen)
         )
-        return 0
     if args.demo:
         ratings["demo"] = True
 

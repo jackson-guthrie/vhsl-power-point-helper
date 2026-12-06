@@ -1,0 +1,46 @@
+{
+  "season": "2026-27",
+  "sport": "football",
+  "region": "4B",
+  "family": "class_points",
+  "verified": false,
+  "qualifiers": null,
+  "counted_games_limit": 10,
+  "season_start": "2026-08-25",
+  "by_class": {
+    "1": {
+      "win": 16,
+      "loss": 4
+    },
+    "2": {
+      "win": 18,
+      "loss": 6
+    },
+    "3": {
+      "win": 20,
+      "loss": 8
+    },
+    "4": {
+      "win": 22,
+      "loss": 10
+    },
+    "5": {
+      "win": 24,
+      "loss": 12
+    },
+    "6": {
+      "win": 26,
+      "loss": 14
+    }
+  },
+  "rider": {
+    "win": 2,
+    "loss": 1,
+    "tie": 1
+  },
+  "source_url": "https://vafbmatrix.com/about/power-points",
+  "source_note": "VHSL football power points as described by vafbmatrix.com/about/power-points and harpcrate.com/rules: the higher class of the two teams sets the rate. This region's own scheme has NOT been confirmed - the default is assumed.",
+  "assumptions": [
+    "Uses the VHSL default points scheme; this region may differ."
+  ]
+}

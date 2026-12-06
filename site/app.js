@@ -409,17 +409,43 @@ function goTo(sport, season, region) {
   if (match) location.hash = `#/${match.season}/${match.sport}/${match.region}`;
 }
 
+/* The empty state is the whole point when a region has no data: say what is missing and why,
+   not what command to run. */
 function emptyView() {
   const wrap = el("section");
-  wrap.append(el("h1", "", `${title(CURRENT.sport)} ${CURRENT.season}`));
-  wrap.append(el("p", "", "No results have been loaded for this slice yet."));
-  wrap.append(
-    el(
-      "p",
-      "muted",
-      `Add rows to data/inbox/${CURRENT.sport}/games.csv and run make all. The ${CURRENT.region} alignment and the rating rule are already in place.`
-    )
+  wrap.append(el("h1", "", `${title(CURRENT.sport)} · Region ${CURRENT.region} · ${CURRENT.season}`));
+
+  const coverage = DATA && DATA.rule ? DATA.rule.coverage : null;
+  const box = el("div", "notice");
+
+  if (coverage) {
+    box.append(el("strong", "", "No public results for this region"));
+    box.append(
+      el(
+        "p",
+        "",
+        `We found ${coverage.games_seen} games for ${coverage.member_teams} teams — ` +
+          "not enough of a season to rank anyone."
+      )
+    );
+    box.append(
+      el("p", "muted", `A table appears once most teams have played ${coverage.need} games.`)
+    );
+  } else {
+    box.append(el("strong", "", `No ${title(CURRENT.sport)} results for ${CURRENT.season}`));
+    box.append(
+      el(
+        "p",
+        "",
+        "None of the sources we are able to read publish results for this sport and season yet, so there is nothing to rank."
+      )
+    );
+  }
+
+  box.append(
+    el("p", "muted", "Sources: ArbiterLive and NOVA Sports Live, read at one page per second.")
   );
+  wrap.append(box);
   return wrap;
 }
 
