@@ -133,6 +133,13 @@ def request(url, key, method, table, params=None, body=None, prefer=None):
 
 
 def publish(url, key, slices, games):
+    # A slice we no longer produce has to disappear, or a retired region lingers forever.
+    for season, sport in {(s["season"], s["sport"]) for s, _ in slices}:
+        keep = ",".join(sorted({s["region"] for s, _ in slices
+                                if s["season"] == season and s["sport"] == sport}))
+        request(url, key, "DELETE", "slices",
+                {"season": "eq." + season, "sport": "eq." + sport, "region": "not.in.(%s)" % keep})
+
     # Replace rather than merge: a team that dropped out of the region must not linger.
     for season, sport, region in {(s["season"], s["sport"], s["region"]) for s, _ in slices}:
         request(url, key, "DELETE", "teams",
