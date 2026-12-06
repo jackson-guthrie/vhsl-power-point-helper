@@ -32,6 +32,11 @@ jobs:
       - name: Tests
         run: make test
 
+      # Mascots are dated, so the first run after a school renames itself records the change.
+      - name: Mascots
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 tools/build_mascots.py --season 2026-27
+
       - name: Ingest + rate + site
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: make all

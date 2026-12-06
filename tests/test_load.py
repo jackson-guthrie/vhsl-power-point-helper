@@ -5,7 +5,25 @@ import os
 import tempfile
 import unittest
 
-from ingest.load import load_alignment
+from ingest.load import load_alignment, mascot_for
+
+
+class MascotTest(unittest.TestCase):
+    """A nickname is dated: a page showing 2026 must not print a name retired in 2021."""
+
+    def test_lookup_uses_the_season_in_force(self):
+        entries = [
+            {"mascot": "Indians", "from": "2000-01", "to": "2020-21"},
+            {"mascot": "Hawks", "from": "2020-21", "to": None},
+        ]
+        self.assertEqual(mascot_for(entries, "2019-20"), "Indians")
+        self.assertEqual(mascot_for(entries, "2020-21"), "Hawks")
+        self.assertEqual(mascot_for(entries, "2026-27"), "Hawks")
+
+    def test_unknown_school_has_no_mascot(self):
+        self.assertIsNone(mascot_for([], "2026-27"))
+        self.assertIsNone(mascot_for(None, "2026-27"))
+        self.assertIsNone(mascot_for([{"mascot": "Hawks", "from": "2027-28", "to": None}], "2026-27"))
 
 
 def write(directory, name, schools):

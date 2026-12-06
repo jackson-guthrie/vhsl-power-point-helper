@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-from ingest.load import load_alignment
+from ingest.load import attach_mascots, load_alignment
 from rating.engine import rate
 
 DEFAULTS = {
@@ -69,7 +69,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     ratings = rate(
-        load_games(args.games), load_alignment(args.alignment), load_json(args.rules), args.as_of
+        load_games(args.games),
+        attach_mascots(load_alignment(args.alignment), load_json(args.rules)["season"]),
+        load_json(args.rules),
+        args.as_of,
     )
     check(ratings)
 

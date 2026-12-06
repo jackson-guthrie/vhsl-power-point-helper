@@ -208,7 +208,7 @@ function teamView(id) {
   wrap.append(back);
 
   const head = el("div", "team-head");
-  head.append(el("h1", "", team.name));
+  head.append(el("h1", "", team.mascot ? `${team.name} ${team.mascot}` : team.name));
   head.append(
     el(
       "p",

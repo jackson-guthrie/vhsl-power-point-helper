@@ -97,6 +97,24 @@ def load_alignment(paths):
     return {"schools": schools}
 
 
+def mascot_for(entries, season):
+    """The name a school used in that season; entries are dated ranges, newest last."""
+    for entry in reversed(entries or []):
+        if entry["from"] <= season and (entry["to"] is None or season < entry["to"]):
+            return entry["mascot"]
+    return None
+
+
+def attach_mascots(alignment, season, path="data/schools/mascots.json"):
+    """Mascots change, so each school carries the one in force for the season being built."""
+    if not os.path.exists(path):
+        return alignment
+    entries = load_json(path).get("schools", {})
+    for school in alignment["schools"]:
+        school["mascot"] = mascot_for(entries.get(school["id"]), season)
+    return alignment
+
+
 def name_index(alignment):
     index = {}
     for school in alignment["schools"]:
@@ -117,6 +135,7 @@ def read_inbox(path):
 
 
 def build_games(rows, alignment, rule, alignment_path="data/alignment/2024-25.json"):
+    alignment = attach_mascots(alignment, rule["season"])
     index = name_index(alignment)
 
     def school(value):

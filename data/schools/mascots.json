@@ -1,0 +1,663 @@
+{
+  "as_of": "2026-12-06",
+  "schools": {
+    "alexandria-city": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Titans",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "annandale": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Atoms",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "battlefield": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bobcats",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "brentsville-district": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Tigers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "briar-woods": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Falcons",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "broad-run": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Spartans",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "brooke-point": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Black-Hawks",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "c-d-hylton": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bulldogs",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "c-g-woodson": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Cavaliers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "centreville": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Wildcats",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "chantilly": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Chargers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "charles-colgan": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Sharks",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "colonial-forge": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Eagles",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "dominion": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Titans",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "fairfax": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Lions",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "falls-church": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Jaguars",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "fauquier": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Falcons",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "forest-park": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bruins",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "freedom-south-riding": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Eagles",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "freedom-woodbridge": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Eagles",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "gainesville": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Cardinals",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "gar-field": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Red Wolves",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "george-marshall": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Statesmen",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "hartwood": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Stallions",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "hayfield": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Hawks",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "heritage-leesburg": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Pride",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "herndon": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Hornets",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "independence": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Tigers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "james-madison": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Warhawks",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "james-robinson": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Rams",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "john-champe": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Knights",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "john-r-lewis": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Lancers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "justice": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Wolves",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "kettle-run": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Cougars",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "lake-braddock": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bruins",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "langley": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Saxons",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "liberty-bealeton": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Eagles",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "lightridge": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bolts",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "loudoun-county": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Captains",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "loudoun-valley": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Vikings",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "luray": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bulldogs",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "manassas-park": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Cougars",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "massaponax": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Panthers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "mclean": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Highlanders",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "meridian": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Mustangs",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "mount-vernon": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Majors",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "mountain-view": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Wildcats",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "north-stafford": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Wolverines",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "oakton": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Cougars",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "osbourn": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Eagles",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "osbourn-park": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Yellow Jackets",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "park-view": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Patriots",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "patriot": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Pioneers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "potomac": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Panthers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "potomac-falls": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Panthers",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "riverbend": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bears",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "riverside": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Rams",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "rock-ridge": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Phoenix",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "south-county": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Stallions",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "south-lakes": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Seahawks",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "stafford": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Indians",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "stone-bridge": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bulldogs",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "thomas-edison": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Eagles",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "thomas-jefferson-s-u0026t": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Colonials",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "unity-reed": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Lions",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "wakefield": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Warriors",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "washington-liberty": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Generals",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "west-potomac": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Wolverines",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "west-springfield": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Spartans",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "westfield": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Bulldogs",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "woodbridge": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Vikings",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "woodgrove": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Wolverines",
+        "source": "novasportslive",
+        "to": null
+      }
+    ],
+    "yorktown": [
+      {
+        "first_seen": "2026-12-06",
+        "from": "2026-27",
+        "mascot": "Patriots",
+        "source": "novasportslive",
+        "to": null
+      }
+    ]
+  },
+  "source": "https://www.novasportslive.com/football"
+}

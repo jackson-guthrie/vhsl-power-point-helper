@@ -205,6 +205,7 @@ def rate(games, alignment, rule, as_of=None):
             {
                 "id": school["id"],
                 "name": school["name"],
+                "mascot": school.get("mascot"),
                 "class": school["class"],
                 "district": school["district"],
                 "games_counted": counted,
