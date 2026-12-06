@@ -72,6 +72,20 @@ def main(argv=None):
         load_games(args.games), load_alignment(args.alignment), load_json(args.rules), args.as_of
     )
     check(ratings)
+
+    # A region with a handful of games produces a table sorted by who happened to have two
+    # results, which is worse than no table. Ship it only when most teams have a season.
+    played = sorted(team["games_counted"] for team in ratings["teams"])
+    median = played[len(played) // 2] if played else 0
+    floor = (ratings["rule"].get("counted_games_limit") or 10) - 2
+    if median < floor:
+        if os.path.exists(args.out):
+            os.remove(args.out)
+        print(
+            "skipping %s: median team has %d games (need %d); not enough of the season"
+            % (ratings["region"], median, floor)
+        )
+        return 0
     if args.demo:
         ratings["demo"] = True
 

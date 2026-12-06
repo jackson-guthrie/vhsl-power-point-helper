@@ -371,8 +371,12 @@ function renderPicker() {
   fillSelect(sportSelect, sports, CURRENT.sport, title);
   sportSelect.onchange = () => goTo(sportSelect.value, CURRENT.season);
 
-  const seasons = SLICES.filter((slice) => slice.sport === CURRENT.sport)
-    .map((slice) => slice.season)
+  // One entry per season, not one per slice: a season has a row per region.
+  const seasons = [
+    ...new Set(
+      SLICES.filter((slice) => slice.sport === CURRENT.sport).map((slice) => slice.season)
+    ),
+  ]
     .sort()
     .reverse();
   fillSelect(seasonSelect, seasons, CURRENT.season);
