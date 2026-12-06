@@ -420,13 +420,12 @@ function emptyView() {
 
   if (coverage) {
     box.append(el("strong", "", "No public results for this region"));
+    const seen = coverage.games_seen
+      ? `${coverage.games_seen} games`
+      : "no games";
+    const teams = coverage.member_teams === 1 ? "1 team" : `${coverage.member_teams} teams`;
     box.append(
-      el(
-        "p",
-        "",
-        `We found ${coverage.games_seen} games for ${coverage.member_teams} teams — ` +
-          "not enough of a season to rank anyone."
-      )
+      el("p", "", `We found ${seen} for ${teams} — not enough of a season to rank anyone.`)
     );
     box.append(
       el("p", "muted", `A table appears once most teams have played ${coverage.need} games.`)
