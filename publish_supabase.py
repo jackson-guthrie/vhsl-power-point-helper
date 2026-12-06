@@ -76,7 +76,16 @@ def collect(source="data/ratings", games_source="data/games"):
                     "member_teams": 0,
                     "games_counted": 0,
                     "demo": False,
-                    "rule": rule,
+                    # A slice with no results still has to say why, or the page shows nothing.
+                    "rule": dict(
+                        rule,
+                        coverage={
+                            "status": "no_games",
+                            "games_seen": 0,
+                            "member_teams": 0,
+                            "need": (rule.get("counted_games_limit") or 10) - 2,
+                        },
+                    ),
                 },
                 [],
             )
