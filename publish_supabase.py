@@ -24,6 +24,10 @@ def collect(source="data/ratings", games_source="data/games"):
     for path in sorted(glob.glob(os.path.join(source, "**", "*.json"), recursive=True)):
         with open(path, encoding="utf-8") as fh:
             ratings = json.load(fh)
+        # A region with no public results is not published at all: the menus must not offer a
+        # slice that has nothing to show.
+        if not ratings.get("rated_teams"):
+            continue
         teams = [
             {
                 "season": ratings["season"],
@@ -53,41 +57,6 @@ def collect(source="data/ratings", games_source="data/games"):
                     "rule": ratings["rule"],
                 },
                 teams,
-            )
-        )
-
-    # A rule file with no results yet is still a slice the menus should offer, so the page can
-    # say "no results" instead of pretending the sport does not exist.
-    built = {(row["season"], row["sport"], row["region"]) for row, _ in slices}
-    for path in sorted(glob.glob("data/rules/*/*/*.json")):
-        with open(path, encoding="utf-8") as fh:
-            rule = json.load(fh)
-        key = (rule["season"], rule["sport"], rule["region"])
-        if key in built:
-            continue
-        slices.append(
-            (
-                {
-                    "season": rule["season"],
-                    "sport": rule["sport"],
-                    "region": rule["region"],
-                    "as_of": None,
-                    "rated_teams": 0,
-                    "member_teams": 0,
-                    "games_counted": 0,
-                    "demo": False,
-                    # A slice with no results still has to say why, or the page shows nothing.
-                    "rule": dict(
-                        rule,
-                        coverage={
-                            "status": "no_games",
-                            "games_seen": 0,
-                            "member_teams": 0,
-                            "need": (rule.get("counted_games_limit") or 10) - 2,
-                        },
-                    ),
-                },
-                [],
             )
         )
 
@@ -142,12 +111,15 @@ def request(url, key, method, table, params=None, body=None, prefer=None):
 
 
 def publish(url, key, slices, games):
-    # A slice we no longer produce has to disappear, or a retired region lingers forever.
-    for season, sport in {(s["season"], s["sport"]) for s, _ in slices}:
-        keep = ",".join(sorted({s["region"] for s, _ in slices
-                                if s["season"] == season and s["sport"] == sport}))
-        request(url, key, "DELETE", "slices",
-                {"season": "eq." + season, "sport": "eq." + sport, "region": "not.in.(%s)" % keep})
+    # Anything the payload no longer carries is deleted, whatever its season or sport: a
+    # region dropped for having no results, or a whole season that stopped producing.
+    keep = {(s["season"], s["sport"], s["region"]) for s, _ in slices}
+    for row in request(url, key, "GET", "slices", {"select": "season,sport,region"}):
+        key_of = (row["season"], row["sport"], row["region"])
+        if key_of not in keep:
+            request(url, key, "DELETE", "slices",
+                    {"season": "eq." + row["season"], "sport": "eq." + row["sport"],
+                     "region": "eq." + row["region"]})
 
     # Replace rather than merge: a team that dropped out of the region must not linger.
     for season, sport, region in {(s["season"], s["sport"], s["region"]) for s, _ in slices}:

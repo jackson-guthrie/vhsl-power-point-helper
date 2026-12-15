@@ -22,15 +22,15 @@ def main(argv=None):
     os.makedirs(args.dest, exist_ok=True)
     entries = []
 
-    # A rule file with no ratings yet is still a slice the UI should offer, so the picker
-    # can say "no results" instead of pretending the sport does not exist.
-    built = set()
+    # A slice with nothing to show is not offered: a region with no public results is left out
+    # of the pickers entirely rather than listed and empty.
     for path in sorted(glob.glob(os.path.join(args.source, "**", "*.json"), recursive=True)):
         with open(path, encoding="utf-8") as fh:
             ratings = json.load(fh)
+        if not ratings.get("rated_teams"):
+            continue
         name = "%s-%s-%s.json" % (ratings["season"], ratings["sport"], ratings["region"])
         shutil.copyfile(path, os.path.join(args.dest, name))
-        built.add((ratings["season"], ratings["sport"], ratings["region"]))
         entries.append(
             {
                 "season": ratings["season"],
@@ -45,25 +45,11 @@ def main(argv=None):
             }
         )
 
-    for rule_path in sorted(glob.glob("data/rules/*/*/*.json")):
-        with open(rule_path, encoding="utf-8") as fh:
-            rule = json.load(fh)
-        key = (rule["season"], rule["sport"], rule["region"])
-        if key in built:
-            continue
-        entries.append(
-            {
-                "season": rule["season"],
-                "sport": rule["sport"],
-                "region": rule["region"],
-                "file": None,
-                "rated_teams": 0,
-                "member_teams": 0,
-                "games": 0,
-                "as_of": None,
-                "verified": bool(rule.get("verified")),
-            }
-        )
+    # Drop slice files left over from a run that offered them, so a local serve matches.
+    kept = {e["file"].split("/", 1)[1] for e in entries}
+    for stale in glob.glob(os.path.join(args.dest, "*.json")):
+        if os.path.basename(stale) not in kept and os.path.basename(stale) != "index.json":
+            os.remove(stale)
 
     entries.sort(key=lambda e: (e["season"], e["sport"]), reverse=True)
     with open(os.path.join(args.dest, "index.json"), "w", encoding="utf-8") as fh:
