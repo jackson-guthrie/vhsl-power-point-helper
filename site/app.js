@@ -442,7 +442,7 @@ function emptyView() {
   }
 
   box.append(
-    el("p", "muted", "Sources: ArbiterLive and NOVA Sports Live, read at one page per second.")
+    el("p", "muted", "Sources: ArbiterLive and NOVA Sports Live.")
   );
   wrap.append(box);
   return wrap;
