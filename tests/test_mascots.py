@@ -31,5 +31,32 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(len(doc["schools"]["woodbridge"]), 1)
 
 
+class OutageTest(unittest.TestCase):
+    """A 503 from the source must not fail the nightly; the file keeps what it had."""
+
+    def test_source_outage_keeps_the_existing_file(self):
+        import json
+        import os
+        import tempfile
+
+        import tools.build_mascots as build
+
+        original = build.fetch
+        build.fetch = lambda *a, **k: (_ for _ in ()).throw(
+            PermissionError("robots.txt disallows https://www.novasportslive.com/football")
+        )
+        try:
+            path = os.path.join(tempfile.mkdtemp(), "mascots.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump({"schools": {"woodbridge": [
+                    {"mascot": "Vikings", "from": "2026-27", "to": None}]}}, handle)
+            self.assertEqual(build.main(["--season", "2026-27", "--out", path]), 0)
+            with open(path, encoding="utf-8") as handle:
+                kept = json.load(handle)["schools"]["woodbridge"][0]["mascot"]
+            self.assertEqual(kept, "Vikings")
+        finally:
+            build.fetch = original
+
+
 if __name__ == "__main__":
     unittest.main()

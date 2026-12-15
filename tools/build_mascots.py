@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -83,7 +84,13 @@ def main(argv=None):
 
     today = args.today or __import__("datetime").date.today().isoformat()
     source = next(s for s in load_sources() if s["name"] == "novasportslive")
-    html = fetch("%s/%s" % (BASE, args.sport), source)
+    # A source outage (503, a paused deployment, a robots change) is not a pipeline failure:
+    # the ratings come from the cached inbox, and mascots can wait for the site to come back.
+    try:
+        html = fetch("%s/%s" % (BASE, args.sport), source)
+    except (PermissionError, urllib.error.HTTPError, urllib.error.URLError, OSError) as error:
+        print("source unavailable, keeping existing mascots: %s" % error)
+        return 0
     found = parse_directory(html)
     # Team pages we already crawl for games also carry the nickname, and they cover schools the
     # directory omits. The directory wins where both have it.
