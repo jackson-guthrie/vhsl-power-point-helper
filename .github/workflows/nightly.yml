@@ -69,3 +69,12 @@ jobs:
           else
             gh issue create --title "$title" --label pipeline-alert --body "$body"
           fi
+
+      - name: Close the pipeline alert
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for number in $(gh issue list --label pipeline-alert --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "Fixed in ${{ github.sha }}; run ${{ github.run_id }} is green."
+          done
