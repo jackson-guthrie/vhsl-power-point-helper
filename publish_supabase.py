@@ -114,7 +114,8 @@ def publish(url, key, slices, games):
     # Anything the payload no longer carries is deleted, whatever its season or sport: a
     # region dropped for having no results, or a whole season that stopped producing.
     keep = {(s["season"], s["sport"], s["region"]) for s, _ in slices}
-    for row in request(url, key, "GET", "slices", {"select": "season,sport,region"}):
+    _, listing = request(url, key, "GET", "slices", {"select": "season,sport,region"})
+    for row in json.loads(listing or "[]"):
         key_of = (row["season"], row["sport"], row["region"])
         if key_of not in keep:
             request(url, key, "DELETE", "slices",
