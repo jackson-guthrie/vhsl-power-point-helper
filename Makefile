@@ -12,7 +12,7 @@ INBOX ?= data/inbox/$(SPORT)
 GAMES ?= data/games/$(SEASON)/$(SPORT).ndjson
 RATINGS ?= data/ratings/$(SEASON)/$(SPORT)/$(REGION).json
 
-.PHONY: all fetch merge ingest rate site serve test clean publish publish-dry demo football teams check check-live check-cloud
+.PHONY: all crawl fetch merge ingest rate site serve test clean publish publish-dry demo football teams check check-live check-cloud
 
 # Every sport with an inbox is built; SPORT still overrides for a single one.
 SPORTS ?= $(shell ls -d data/inbox/*/ 2>/dev/null | xargs -n1 basename)
@@ -26,6 +26,14 @@ all:
 # Resolve each school to its Arbiter ids. Runs once a season, not nightly.
 teams:
 	$(PY) tools/resolve_teams.py --season $(SEASON)
+
+# Nightly pull. A source being down is not a build failure: the cached raw files stay in
+# place and make all rebuilds from them, so an outage freezes coverage instead of the site.
+crawl:
+	-$(PY) -m ingest.adapters.arbiterlive --season $(SEASON) --sport football
+	-$(PY) -m ingest.adapters.arbiterlive --season $(SEASON) --sport boys-basketball
+	-$(PY) -m ingest.adapters.arbiterlive --season $(SEASON) --sport girls-basketball
+	-$(PY) -m ingest.adapters.novasportslive --season $(SEASON) --limit 75
 
 # Reads novasportslive.com, which permits crawling (see ingest/sources.json).
 fetch:

@@ -37,6 +37,12 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 tools/build_mascots.py --season 2026-27
 
+      # Pulls new results before rebuilding. Each source tolerates its own outage, so a
+      # paused or rate-limited site freezes that source rather than failing the night.
+      - name: Crawl sources
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: make crawl
+
       - name: Ingest + rate + site
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: make all
