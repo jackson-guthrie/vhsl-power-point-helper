@@ -7,81 +7,997 @@
       "school": "woodbridge",
       "arbiter_name": "Woodbridge Senior High School",
       "entity_id": "26180",
-      "address": "0.8; } Woodbridge Senior High School 3001 Old Bridge Rd Woodbridge, VA 22192",
+      "address": "3001 Old Bridge Rd Woodbridge, VA 22192",
       "football_varsity_team_id": "7487389",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "4952533",
+          "Boys Junior Varsity": "4952532"
+        },
+        "Basketball": {
+          "Boys Varsity": "8788004",
+          "Boys Junior Varsity": "599478",
+          "Boys Freshman": "800385",
+          "Girls Varsity": "7652703",
+          "Girls Junior Varsity": "7718490"
+        },
+        "Bowling": {
+          "Coed Varsity": "11989855"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11780519"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11786553",
+          "Girls Varsity": "11786554"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "7556224",
+          "Girls Junior Varsity": "7556217"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11766326"
+        },
+        "Football": {
+          "Boys Varsity": "7487389",
+          "Boys Junior Varsity": "7647081",
+          "Boys Freshman": "7647080"
+        },
+        "Golf": {
+          "Boys Varsity": "11787125"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11786552"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873170",
+          "Boys Junior Varsity": "8873171"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7655124",
+          "Girls Junior Varsity": "7655122"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11786562"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity": "11786558"
+        },
+        "Soccer": {
+          "Boys Varsity": "7654091",
+          "Boys Junior Varsity": "7654085",
+          "Girls Varsity": "7654084",
+          "Girls Junior Varsity": "7654086"
+        },
+        "Softball": {
+          "Girls Varsity": "4952535",
+          "Girls Junior Varsity": "4952534"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11879592",
+          "Girls Varsity": "11879595"
+        },
+        "Tennis": {
+          "Boys Varsity": "11713475",
+          "Girls Varsity": "11713482"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11641599",
+          "Girls Varsity": "11641600"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11810270",
+          "Girls Varsity": "11810271"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11641133",
+          "Boys Junior Varsity": "11641134",
+          "Girls Varsity": "8848517",
+          "Girls Junior Varsity": "7029979",
+          "Girls Freshman": "7030042"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11713839",
+          "Boys Junior Varsity": "11786548",
+          "Coed Varsity": "11645354",
+          "Girls Varsity": "11977170",
+          "Girls Junior Varsity": "11844885"
+        }
+      },
       "sports": 22
     },
     {
       "school": "gar-field",
       "arbiter_name": "Gar-Field High School",
       "entity_id": "8268",
-      "address": "0.8; } Gar-Field High School 14000 Smoketown Rd Woodbridge, VA 22192",
+      "address": "14000 Smoketown Rd Woodbridge, VA 22192",
       "football_varsity_team_id": "7635163",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "5494082",
+          "Boys Junior Varsity": "5494081"
+        },
+        "Basketball": {
+          "Boys Varsity": "7650360",
+          "Boys Junior Varsity": "7653282",
+          "Boys Freshman": "7653281",
+          "Girls Varsity": "7650470",
+          "Girls Junior Varsity": "7653284"
+        },
+        "Bowling": {
+          "Coed Varsity": "11964058"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11635382"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11635384",
+          "Girls Varsity": "11635386"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "7549148",
+          "Girls Junior Varsity": "7549144"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11787086"
+        },
+        "Football": {
+          "Boys Varsity": "7635163",
+          "Boys Junior Varsity": "7635162",
+          "Girls Varsity": "11235710"
+        },
+        "Golf": {
+          "Boys Varsity": "11635390"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873035",
+          "Boys Junior Varsity": "8873036"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7654054",
+          "Girls Junior Varsity": "7654053"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11635397"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655767",
+          "Boys Junior Varsity": "7655764",
+          "Girls Varsity": "7655768",
+          "Girls Junior Varsity": "7655766"
+        },
+        "Softball": {
+          "Girls Varsity": "5494084",
+          "Girls Junior Varsity": "5494083"
+        },
+        "Swimming": {
+          "Boys Varsity": "11786735",
+          "Girls Varsity": "11786736"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11985890",
+          "Girls Varsity": "11985892"
+        },
+        "Tennis": {
+          "Boys Varsity": "11635409",
+          "Girls Varsity": "11635411"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11635413",
+          "Girls Varsity": "11635414"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11635415",
+          "Girls Varsity": "11635416"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11635418",
+          "Girls Varsity": "8848484",
+          "Girls Junior Varsity": "8874682",
+          "Girls Freshman": "8874681"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11635419",
+          "Boys Junior Varsity": "11635421",
+          "Coed Junior Varsity": "11471733",
+          "Girls Varsity": "11635423",
+          "Girls Junior Varsity": "11844884"
+        }
+      },
       "sports": 21
     },
     {
       "school": "forest-park",
       "arbiter_name": "Forest Park High School",
       "entity_id": "7711",
-      "address": "0.8; } Forest Park High School 15721 Forest Park Drive Woodbridge, VA 22193",
+      "address": "15721 Forest Park Drive Woodbridge, VA 22193",
       "football_varsity_team_id": "7633534",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "6100968",
+          "Boys Junior Varsity": "6100967"
+        },
+        "Basketball": {
+          "Boys Varsity": "5981263",
+          "Boys Junior Varsity": "7650713",
+          "Boys Freshman": "7650714",
+          "Girls Varsity": "5981264",
+          "Girls Junior Varsity": "7650715"
+        },
+        "Bowling": {
+          "Coed Varsity": "11964038"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11786465"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11783220",
+          "Girls Varsity": "11786457"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "7549130",
+          "Girls Junior Varsity": "7549121"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11330156"
+        },
+        "Football": {
+          "Boys Varsity": "7633534",
+          "Boys Junior Varsity": "7633530",
+          "Girls Varsity": "11235711"
+        },
+        "Golf": {
+          "Boys Varsity": "11787124"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873027",
+          "Boys Junior Varsity": "8873028"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7654017",
+          "Girls Junior Varsity": "7654016"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11343868"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity": "11786464"
+        },
+        "Soccer": {
+          "Boys Varsity": "6126110",
+          "Boys Junior Varsity": "6126108",
+          "Girls Varsity": "6126111",
+          "Girls Junior Varsity": "6126109"
+        },
+        "Softball": {
+          "Girls Varsity": "6100970",
+          "Girls Junior Varsity": "6100969"
+        },
+        "Swimming": {
+          "Boys Varsity": "11385318",
+          "Girls Varsity": "11360890"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11879591",
+          "Girls Varsity": "11879594"
+        },
+        "Tennis": {
+          "Boys Varsity": "11360891",
+          "Girls Varsity": "11360892"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11914506",
+          "Girls Varsity": "11914508"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11339130"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11641144",
+          "Girls Varsity": "8848481",
+          "Girls Junior Varsity": "7758379",
+          "Girls Freshman": "8926324"
+        },
+        "Wrestling": {
+          "Boys Varsity": "8862898",
+          "Boys Junior Varsity": "11842785",
+          "Coed Junior Varsity": "11986405",
+          "Girls Varsity": "11786459"
+        }
+      },
       "sports": 22
     },
     {
       "school": "charles-colgan",
       "arbiter_name": "Colgan High School",
       "entity_id": "43358",
-      "address": "0.8; } Colgan High School 13833 Dumfries Road Manassas, VA 20112",
+      "address": "13833 Dumfries Road Manassas, VA 20112",
       "football_varsity_team_id": "7630190",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "6979192",
+          "Boys Junior Varsity": "6979191"
+        },
+        "Basketball": {
+          "Boys Varsity": "8786577",
+          "Boys Junior Varsity": "8788564",
+          "Boys Freshman": "8788563",
+          "Girls Varsity": "8786578",
+          "Girls Junior Varsity": "8788566"
+        },
+        "Bowling": {
+          "Coed Varsity": "11964027"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11788987"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11754688",
+          "Girls Varsity": "11755009"
+        },
+        "Esports": {
+          "Coed Varsity": "11931035"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "6273558",
+          "Girls Junior Varsity": "6273559"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11744917"
+        },
+        "Football": {
+          "Boys Varsity": "7630190",
+          "Boys Junior Varsity": "7630189",
+          "Boys Freshman": "7630188",
+          "Girls Varsity": "11235703"
+        },
+        "Golf": {
+          "Boys Varsity": "11787123",
+          "Coed Varsity": "11768170",
+          "Girls Varsity": "11800634"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11788996"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873002",
+          "Boys Junior Varsity": "8873003"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7653923",
+          "Girls Junior Varsity": "7653922"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11955192"
+        },
+        "Soccer": {
+          "Boys Varsity": "7654862",
+          "Boys Junior Varsity": "7654860",
+          "Girls Varsity": "7654864",
+          "Girls Junior Varsity": "7654861"
+        },
+        "Softball": {
+          "Girls Varsity": "6979194",
+          "Girls Junior Varsity": "6979193"
+        },
+        "Swimming": {
+          "Boys Varsity": "11977631",
+          "Girls Varsity": "11977639"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11789000",
+          "Girls Varsity": "11788999"
+        },
+        "Tennis": {
+          "Boys Varsity": "11713476",
+          "Girls Varsity": "11713483"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11641592",
+          "Girls Varsity": "11641588"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11991110",
+          "Girls Varsity": "11991112"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11641424",
+          "Girls Varsity": "8865375",
+          "Girls Junior Varsity": "9780280",
+          "Girls Freshman": "9780279"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11641552",
+          "Boys Junior Varsity": "11844882",
+          "Girls Varsity": "11788998"
+        }
+      },
       "sports": 23
     },
     {
       "school": "potomac",
       "arbiter_name": "Potomac Senior High School",
       "entity_id": "18476",
-      "address": "0.8; } Potomac Senior High School 3401 Four Year Trl Dumfries, VA 22026",
+      "address": "3401 Four Year Trl Dumfries, VA 22026",
       "football_varsity_team_id": "7635826",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "7666725",
+          "Boys Junior Varsity": "7666724"
+        },
+        "Basketball": {
+          "Boys Varsity": "7898852",
+          "Boys Junior Varsity": "8791958",
+          "Boys Freshman": "8791957",
+          "Girls Varsity": "8787481",
+          "Girls Junior Varsity": "8791960"
+        },
+        "Bowling": {
+          "Coed Varsity": "11976180"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11641429"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11785930",
+          "Girls Varsity": "11715174"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "11641024",
+          "Girls Junior Varsity": "11641153"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11715164"
+        },
+        "Football": {
+          "Boys Varsity": "7635826",
+          "Boys Junior Varsity": "7635825",
+          "Boys Freshman": "7635824"
+        },
+        "Golf": {
+          "Boys Varsity": "11787126"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873112",
+          "Boys Junior Varsity": "8873111"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7654597",
+          "Girls Junior Varsity": "7654595"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11715167"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655489",
+          "Boys Junior Varsity": "7655469",
+          "Girls Varsity": "7655494",
+          "Girls Junior Varsity": "7655472"
+        },
+        "Softball": {
+          "Girls Varsity": "5521141",
+          "Girls Junior Varsity": "5521140"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11800697",
+          "Girls Varsity": "11800699"
+        },
+        "Tennis": {
+          "Boys Varsity": "11713474",
+          "Girls Varsity": "11713481"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11786274",
+          "Girls Varsity": "11787234"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11715166",
+          "Girls Varsity": "11715178"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11641431",
+          "Girls Varsity": "10191787",
+          "Girls Junior Varsity": "10191790",
+          "Girls Freshman": "10707687"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11785924",
+          "Boys Junior Varsity": "11785923",
+          "Coed Junior Varsity": "11986406",
+          "Girls Varsity": "11785925"
+        }
+      },
       "sports": 20
     },
     {
       "school": "c-d-hylton",
       "arbiter_name": "C.D. Hylton High School",
       "entity_id": "27447",
-      "address": "0.8; } C.D. Hylton High School 14051 Spriggs Road Woodbridge, VA 22193",
+      "address": "14051 Spriggs Road Woodbridge, VA 22193",
       "football_varsity_team_id": "7630122",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "5498763",
+          "Boys Junior Varsity": "5498762"
+        },
+        "Basketball": {
+          "Boys Varsity": "7871363",
+          "Boys Junior Varsity": "7871360",
+          "Girls Varsity": "7871365",
+          "Girls Junior Varsity": "7871364"
+        },
+        "Bowling": {
+          "Coed Varsity": "11977174"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11713992",
+          "Girls Varsity": "11713993"
+        },
+        "Esports": {
+          "Coed Varsity - Esports Fall": "11800911"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "7549251",
+          "Girls Junior Varsity": "7549246"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11739926"
+        },
+        "Football": {
+          "Boys Varsity": "7630122",
+          "Boys Junior Varsity": "7630121"
+        },
+        "Golf": {
+          "Boys Varsity": "11782366"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11800664"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873055",
+          "Boys Junior Varsity": "8873056"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7654321",
+          "Girls Junior Varsity": "7654320"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11800686"
+        },
+        "Soccer": {
+          "Boys Varsity": "7656001",
+          "Boys Junior Varsity": "7655995",
+          "Girls Varsity": "7656002",
+          "Girls Junior Varsity": "7655997"
+        },
+        "Softball": {
+          "Girls Varsity": "5498765",
+          "Girls Junior Varsity": "5498764"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11714058",
+          "Girls Varsity": "11714059"
+        },
+        "Tennis": {
+          "Boys Varsity": "11713478",
+          "Girls Varsity": "11713480"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11641559",
+          "Girls Varsity": "11641560"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11713996",
+          "Girls Varsity": "11713997"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11641128",
+          "Girls Varsity": "8848490",
+          "Girls Junior Varsity": "7706667"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11641513",
+          "Boys Junior Varsity": "11641519",
+          "Girls Varsity": "11641527"
+        }
+      },
       "sports": 21
     },
     {
       "school": "freedom-woodbridge",
       "arbiter_name": "Freedom High School",
       "entity_id": "8018",
-      "address": "0.8; } Freedom High School 15201 Neabsco Mills Road Woodbridge, VA 22191",
+      "address": "15201 Neabsco Mills Road Woodbridge, VA 22191",
       "football_varsity_team_id": "7771527",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "8123142",
+          "Boys Junior Varsity": "11583680"
+        },
+        "Basketball": {
+          "Boys Varsity": "824628",
+          "Boys Junior Varsity": "600362",
+          "Boys Freshman": "8786995",
+          "Girls Varsity": "7650460",
+          "Girls Junior Varsity": "8787003",
+          "Girls Freshman": "8787002"
+        },
+        "Bowling": {
+          "Coed Varsity": "11986385"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11765031",
+          "Girls Varsity": "11765032"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "9522147",
+          "Girls Junior Varsity": "10282452"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11739920"
+        },
+        "Football": {
+          "Boys Varsity": "7771527",
+          "Boys Junior Varsity": "7919746"
+        },
+        "Golf": {
+          "Boys Varsity": "11766033"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873033",
+          "Boys Junior Varsity": "8873034"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7654044",
+          "Girls Junior Varsity": "10921161"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity": "11786356"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655706",
+          "Boys Junior Varsity": "7655702",
+          "Girls Varsity": "7655708",
+          "Girls Junior Varsity": "7655704"
+        },
+        "Softball": {
+          "Girls Varsity": "5521151",
+          "Girls Junior Varsity": "5521150"
+        },
+        "Swimming": {
+          "Boys Varsity": "11786350",
+          "Girls Varsity": "11786351"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11986386",
+          "Girls Varsity": "11986387"
+        },
+        "Tennis": {
+          "Boys Varsity": "11713477",
+          "Girls Varsity": "11713479"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11713832",
+          "Girls Varsity": "11713834"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11786353",
+          "Girls Varsity": "11786354"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11641428",
+          "Girls Varsity": "8848482",
+          "Girls Junior Varsity": "10191791",
+          "Girls Freshman": "11713473"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11641551",
+          "Boys Junior Varsity": "11990820",
+          "Coed Junior Varsity": "11986382",
+          "Girls Varsity": "11986383"
+        }
+      },
       "sports": 20
     },
     {
       "school": "battlefield",
       "arbiter_name": "Battlefield High School",
       "entity_id": "27268",
-      "address": "0.8; } Battlefield High School 15000 Graduation Drive Haymarket, VA 20169",
+      "address": "15000 Graduation Drive Haymarket, VA 20169",
       "football_varsity_team_id": "7530741",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "8865365",
+          "Boys Junior Varsity": "8865364"
+        },
+        "Basketball": {
+          "Boys Varsity": "7670140",
+          "Boys Junior Varsity": "7670138",
+          "Boys Freshman": "7670135",
+          "Girls Varsity": "7649813",
+          "Girls Junior Varsity": "7670143",
+          "Girls Freshman": "7670142"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11780579",
+          "Coed Junior Varsity": "11780580"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11754686",
+          "Girls Varsity": "11804005"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "7536381",
+          "Girls Junior Varsity": "7536374"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11772070"
+        },
+        "Football": {
+          "Boys Varsity": "7530741",
+          "Boys Junior Varsity": "7630053",
+          "Boys Freshman": "7630052",
+          "Boys 7/8th": "7630056"
+        },
+        "Golf": {
+          "Boys Varsity": "11583264",
+          "Girls Varsity": "11583268"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11803841"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8315121",
+          "Boys Junior Varsity": "8872984"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7636097",
+          "Girls Junior Varsity": "7636099"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11791827"
+        },
+        "Soccer": {
+          "Boys Varsity": "6777603",
+          "Boys Junior Varsity": "7654368",
+          "Girls Varsity": "6777604",
+          "Girls Junior Varsity": "7654370"
+        },
+        "Softball": {
+          "Girls Varsity": "7670295",
+          "Girls Junior Varsity": "7670291"
+        },
+        "Swimming": {
+          "Boys Varsity": "11977634",
+          "Girls Varsity": "11977642"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11914504",
+          "Girls Varsity": "11914507"
+        },
+        "Tennis": {
+          "Boys Varsity": "11583224",
+          "Girls Varsity": "11583234"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11865213",
+          "Girls Varsity": "11865217"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11769384",
+          "Girls Varsity": "619406",
+          "Girls Junior Varsity": "5020876",
+          "Girls Freshman": "5022451"
+        },
+        "Wrestling": {
+          "Boys Varsity": "8862881",
+          "Boys Junior Varsity": "11848618",
+          "Girls Varsity": "11889502"
+        }
+      },
       "sports": 20
     },
     {
       "school": "gainesville",
       "arbiter_name": "Gainesville High School",
       "entity_id": "118381",
-      "address": "0.8; } Gainesville High School 13150 University Blvd. Gainesville, VA 20155",
+      "address": "13150 University Blvd. Gainesville, VA 20155",
       "football_varsity_team_id": "9256533",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "9724030",
+          "Boys Junior Varsity": "9724029"
+        },
+        "Basketball": {
+          "Boys Varsity": "9365981",
+          "Boys Junior Varsity": "9365982",
+          "Boys Freshman": "9365983",
+          "Girls Varsity": "9365984",
+          "Girls Junior Varsity": "9365985"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11889621"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11777399",
+          "Girls Varsity": "11777401"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "9344238",
+          "Girls Junior Varsity": "9344239"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11772105"
+        },
+        "Football": {
+          "Boys Varsity": "9256533",
+          "Boys Junior Varsity": "9256534",
+          "Boys Freshman": "9256535"
+        },
+        "Golf": {
+          "Boys Varsity": "11777403",
+          "Girls Varsity": "11777405"
+        },
+        "Gymnastics": {
+          "Coed Varsity": "11971499",
+          "Girls Varsity": "11788204"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "9783091",
+          "Boys Junior Varsity": "9783092"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "9578600",
+          "Girls Junior Varsity": "9578599"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity - Cardinals": "11955509"
+        },
+        "Soccer": {
+          "Boys Varsity": "9320132",
+          "Boys Junior Varsity": "9320134",
+          "Girls Varsity": "9320133",
+          "Girls Junior Varsity": "9320135"
+        },
+        "Softball": {
+          "Girls Varsity": "9685426",
+          "Girls Junior Varsity": "9685427"
+        },
+        "Swimming": {
+          "Boys Varsity": "11977632",
+          "Coed Varsity": "11951524",
+          "Girls Varsity": "11977640"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11777416",
+          "Girls Varsity": "11777418"
+        },
+        "Tennis": {
+          "Boys Varsity": "11749892",
+          "Girls Varsity": "11749893"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11788207",
+          "Girls Varsity": "11788206"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11788224",
+          "Girls Varsity": "11788223"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11771780",
+          "Girls Varsity": "9292828",
+          "Girls Junior Varsity": "9292827",
+          "Girls Freshman": "9292829"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11795488",
+          "Boys Junior Varsity": "11865143",
+          "Coed Varsity": "10943299",
+          "Girls Varsity": "11749894"
+        }
+      },
       "sports": 21
     },
     {
       "school": "patriot",
       "arbiter_name": "Patriot High School",
       "entity_id": "37095",
-      "address": "0.8; } Patriot High School 10504 Kettle Run Road Nokesville, VA 20181",
+      "address": "10504 Kettle Run Road Nokesville, VA 20181",
       "football_varsity_team_id": "7635789",
-      "sports": 20
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "8851832",
+          "Boys Junior Varsity": "10166364"
+        },
+        "Basketball": {
+          "Boys Varsity": "8787465",
+          "Boys Junior Varsity": "8791884",
+          "Boys Freshman": "8791882",
+          "Girls Varsity": "8787466",
+          "Girls Junior Varsity": "8791888",
+          "Girls Freshman": "8791886"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11641390"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11769093",
+          "Girls Varsity": "11769095"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "7553104",
+          "Girls Junior Varsity": "7553100"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11641394"
+        },
+        "Football": {
+          "Boys Varsity": "7635789",
+          "Boys Junior Varsity": "7635787"
+        },
+        "Golf": {
+          "Boys Varsity": "11769085",
+          "Coed Varsity": "11641399",
+          "Girls Varsity": "11769086"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11641395"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873106",
+          "Boys Junior Varsity": "8873105"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7654580",
+          "Girls Junior Varsity": "7654579"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655455",
+          "Boys Junior Varsity": "7655452",
+          "Girls Varsity": "7655456",
+          "Girls Junior Varsity": "7655453"
+        },
+        "Softball": {
+          "Girls Varsity": "7830416",
+          "Girls Junior Varsity": "7830415"
+        },
+        "Swimming": {
+          "Girls Varsity": "11641397"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11889378",
+          "Girls Varsity": "11889380"
+        },
+        "Tennis": {
+          "Boys Varsity": "11641387",
+          "Girls Varsity": "11641398"
+        },
+        "Theater": {
+          "Coed Varsity": "12001483"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11769088",
+          "Girls Varsity": "11769090"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11769091",
+          "Girls Varsity": "11769092"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11775950",
+          "Girls Varsity": "8848502",
+          "Girls Junior Varsity": "5020887",
+          "Girls Freshman": "5035472"
+        },
+        "Wrestling": {
+          "Boys Varsity": "8878288",
+          "Boys Junior Varsity": "11844862",
+          "Girls Varsity": "11844868",
+          "Girls Junior Varsity": "11844866"
+        }
+      },
+      "sports": 21
     },
     {
       "school": "independence",
@@ -89,87 +1005,941 @@
       "entity_id": "50043",
       "address": "23115 Learning Circle Ashburn, VA 20148",
       "football_varsity_team_id": "8276713",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "8865379",
+          "Boys Junior Varsity": "8865380"
+        },
+        "Basketball": {
+          "Boys Varsity": "8374334",
+          "Boys Junior Varsity": "8374335",
+          "Boys Freshman": "8374336",
+          "Girls Varsity": "8374337",
+          "Girls Junior Varsity": "8374338"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11560671"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11560672",
+          "Girls Varsity": "11560673"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "8266389"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11560697"
+        },
+        "Football": {
+          "Boys Varsity - Varsity Football": "8276713",
+          "Boys Junior Varsity": "8276714",
+          "Boys Freshman": "8276715",
+          "Girls Varsity": "11785199"
+        },
+        "Golf": {
+          "Boys Varsity": "11867450"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11786616"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873058",
+          "Boys Junior Varsity": "8873059"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "8267513",
+          "Girls Junior Varsity": "8267514"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11955529"
+        },
+        "Soccer": {
+          "Boys Varsity": "7746987",
+          "Boys Junior Varsity": "7746989",
+          "Girls Varsity": "7746988",
+          "Girls Junior Varsity": "7746990"
+        },
+        "Softball": {
+          "Girls Varsity": "8094930",
+          "Girls Junior Varsity": "8094929"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11889398",
+          "Girls Varsity": "11889399"
+        },
+        "Tennis": {
+          "Boys Varsity": "11560685",
+          "Girls Varsity": "11560687"
+        },
+        "Tennis - Team": {
+          "Boys Varsity": "11562011",
+          "Girls Varsity": "11562045"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11560678",
+          "Girls Varsity": "11560679"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11560680",
+          "Girls Varsity": "11560683"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11560698",
+          "Girls Varsity": "11685834",
+          "Girls Junior Varsity": "8381993",
+          "Girls Freshman": "7736999"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11560695",
+          "Boys Junior Varsity": "11786613",
+          "Girls Varsity": "11989544",
+          "Girls Junior Varsity": "11844887"
+        }
+      },
       "sports": 21
     },
     {
       "school": "osbourn",
       "arbiter_name": "Osbourn High School",
       "entity_id": "17190",
-      "address": "0.8; } Osbourn High School 1977 Eagle Way Manassas, VA 20110",
+      "address": "1977 Eagle Way Manassas, VA 20110",
       "football_varsity_team_id": "7635736",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "8865395"
+        },
+        "Basketball": {
+          "Boys Varsity": "8787416",
+          "Boys Junior Varsity": "8791876",
+          "Boys Freshman": "8791875",
+          "Girls Varsity": "7749872",
+          "Girls Junior Varsity": "7749873"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11692813"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11629503",
+          "Girls Varsity": "11727624"
+        },
+        "Debate": {
+          "Coed Varsity": "11629504"
+        },
+        "Esports": {
+          "Coed Varsity": "11629505"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "11637876"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11739916"
+        },
+        "Football": {
+          "Boys Varsity": "7635736",
+          "Boys Junior Varsity": "7635735"
+        },
+        "Golf": {
+          "Boys Varsity": "11379845",
+          "Girls Varsity": "11727708"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "10205682",
+          "Boys Junior Varsity": "10205690"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "8123327",
+          "Girls Junior Varsity": "8123328"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11341288"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655421",
+          "Boys Junior Varsity": "7655412",
+          "Girls Varsity": "7655422",
+          "Girls Junior Varsity": "7655419"
+        },
+        "Softball": {
+          "Girls Varsity": "1796131"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11803732",
+          "Girls Varsity": "11810610"
+        },
+        "Tennis": {
+          "Boys Varsity": "11354885",
+          "Girls Varsity": "11354886"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11810621",
+          "Girls Varsity": "11810622"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11785752",
+          "Girls Varsity": "11341287"
+        },
+        "Volleyball": {
+          "Girls Varsity": "8848501",
+          "Girls Junior Varsity": "10191789"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11783444",
+          "Boys Junior Varsity": "11793089",
+          "Girls Varsity": "11783446",
+          "Girls Junior Varsity": "11793090"
+        }
+      },
       "sports": 21
     },
     {
       "school": "unity-reed",
       "arbiter_name": "Unity Reed High School",
       "entity_id": "22593",
-      "address": "0.8; } Unity Reed High School 8820 Rixlew Ln Manassas, VA 20109",
+      "address": "8820 Rixlew Ln Manassas, VA 20109",
       "football_varsity_team_id": "9323602",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "7395561",
+          "Boys Junior Varsity": "7395560"
+        },
+        "Basketball": {
+          "Boys Varsity": "92453",
+          "Boys Junior Varsity": "1480860",
+          "Boys Freshman": "8792810",
+          "Girls Varsity": "1434817",
+          "Girls Junior Varsity": "1795899"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11706817"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11706877",
+          "Girls Varsity": "11706878"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "7554110",
+          "Girls Junior Varsity": "7554105"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11744903"
+        },
+        "Football": {
+          "Boys Varsity": "9323602",
+          "Boys Junior Varsity": "7635985"
+        },
+        "Golf": {
+          "Boys Varsity": "11707007",
+          "Girls Varsity": "11707010"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873147",
+          "Boys Junior Varsity": "8873148"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7655004",
+          "Girls Junior Varsity": "7655002"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11707014"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655170",
+          "Boys Junior Varsity": "7655177",
+          "Girls Varsity": "7655141",
+          "Girls Junior Varsity": "7655172"
+        },
+        "Softball": {
+          "Girls Varsity": "7395563",
+          "Girls Junior Varsity - Softball Girl&#39;s JV": "9323595"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11707022",
+          "Girls Varsity": "11707023"
+        },
+        "Tennis": {
+          "Boys Varsity": "11707024",
+          "Girls Varsity": "11707025"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11707030",
+          "Girls Varsity": "11707031"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11707033",
+          "Girls Varsity": "11707034"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11706813",
+          "Girls Varsity": "9793940",
+          "Girls Junior Varsity": "9323608",
+          "Girls Freshman": "9323609"
+        },
+        "Wrestling": {
+          "Boys Varsity": "9323598",
+          "Boys Junior Varsity": "9323599",
+          "Girls Varsity": "11706778",
+          "Girls Junior Varsity": "11706805"
+        }
+      },
       "sports": 19
     },
     {
       "school": "osbourn-park",
       "arbiter_name": "Osbourn Park High School",
       "entity_id": "17189",
-      "address": "0.8; } Osbourn Park High School 8909 Euclid Ave Manassas, VA 20111",
+      "address": "8909 Euclid Ave Manassas, VA 20111",
       "football_varsity_team_id": "7635741",
-      "sports": 23
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "6996539",
+          "Boys Junior Varsity": "6996538"
+        },
+        "Basketball": {
+          "Boys Varsity": "376599",
+          "Boys Junior Varsity": "8791880",
+          "Boys Freshman": "804035",
+          "Girls Varsity": "1224295",
+          "Girls Junior Varsity": "1337593"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11796507"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11754703",
+          "Girls Varsity": "11755016"
+        },
+        "Esports": {
+          "Coed Varsity": "11918265"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "7552177",
+          "Girls Junior Varsity": "7553095"
+        },
+        "Flag Football": {
+          "Girls Varsity": "11746279"
+        },
+        "Football": {
+          "Boys Varsity": "7635741",
+          "Boys Junior Varsity": "7635740"
+        },
+        "Golf": {
+          "Boys Varsity": "11746647"
+        },
+        "Gymnastics": {
+          "Coed Varsity": "11971503",
+          "Girls Varsity": "11884142"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873098",
+          "Boys Junior Varsity": "8873099"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "7654573",
+          "Girls Junior Varsity": "7654571"
+        },
+        "Scholastic Bowl": {
+          "Coed Varsity": "11955510"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity": "11850221",
+          "Coed Junior Varsity": "11850222"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655426",
+          "Boys Junior Varsity": "7655424",
+          "Girls Varsity": "7655427",
+          "Girls Junior Varsity": "7655425"
+        },
+        "Softball": {
+          "Girls Varsity": "6996541",
+          "Girls Junior Varsity": "6996540"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11864461",
+          "Girls Varsity": "11864462"
+        },
+        "Tennis": {
+          "Boys Varsity": "11749859",
+          "Girls Varsity": "11749870"
+        },
+        "Tennis - Team": {
+          "Boys Varsity": "11991384"
+        },
+        "Theater": {
+          "Coed Varsity": "12009938"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11865212",
+          "Girls Varsity": "11865216"
+        },
+        "Track &amp; Field - Outdoor": {
+          "Boys Varsity": "11956472",
+          "Girls Varsity": "11956473"
+        },
+        "Volleyball": {
+          "Boys Varsity": "11734266",
+          "Girls Varsity": "5020927",
+          "Girls Junior Varsity": "5020896",
+          "Girls Freshman": "9209987"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11793088",
+          "Boys Junior Varsity": "11793091",
+          "Girls Varsity": "11793087",
+          "Girls Junior Varsity": "11793092"
+        }
+      },
+      "sports": 24
     },
     {
       "school": "colonial-forge",
       "arbiter_name": "Colonial Forge High School",
       "entity_id": "4745",
-      "address": "0.8; } Colonial Forge High School 550 Courthouse Rd Stafford, VA 22554",
+      "address": "550 Courthouse Rd Stafford, VA 22554",
       "football_varsity_team_id": "7630401",
-      "sports": 19
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "5101259",
+          "Boys Junior Varsity": "5101258"
+        },
+        "Basketball": {
+          "Boys Varsity": "7644845",
+          "Boys Junior Varsity": "7644844",
+          "Boys Freshman": "7644843",
+          "Girls Varsity": "7644849",
+          "Girls Junior Varsity": "7644848"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11761236"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11761211",
+          "Girls Varsity": "11761213"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "4278850",
+          "Girls Junior Varsity": "4278851"
+        },
+        "Football": {
+          "Boys Varsity": "7630401",
+          "Boys Junior Varsity": "7630399",
+          "Boys Freshman": "7630398"
+        },
+        "Golf": {
+          "Boys Varsity": "11796868"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11761231"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "7646847",
+          "Boys Junior Varsity": "8873004"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "4638201",
+          "Girls Junior Varsity": "4638200"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity": "11762046"
+        },
+        "Soccer": {
+          "Boys Varsity": "7654896",
+          "Boys Junior Varsity": "7654892",
+          "Girls Varsity": "7654902",
+          "Girls Junior Varsity": "7654894"
+        },
+        "Softball": {
+          "Girls Varsity": "7779163",
+          "Girls Junior Varsity": "7779162"
+        },
+        "Swimming": {
+          "Boys Varsity": "11974671",
+          "Girls Varsity": "11974670"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11761222",
+          "Girls Varsity": "11761223"
+        },
+        "Tennis": {
+          "Boys Varsity": "11761229",
+          "Girls Varsity": "11761230"
+        },
+        "Tennis - Team": {
+          "Boys Varsity": "12006013"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11761234",
+          "Girls Varsity": "11761235"
+        },
+        "Volleyball": {
+          "Girls Varsity": "7712239",
+          "Girls Junior Varsity": "7779164",
+          "Girls Freshman": "8874673"
+        },
+        "Wrestling": {
+          "Boys Varsity": "8862890",
+          "Boys Junior Varsity": "11983151",
+          "Girls Varsity": "11762043",
+          "Girls Junior Varsity": "11983552"
+        }
+      },
+      "sports": 20
     },
     {
       "school": "brooke-point",
       "arbiter_name": "Brooke Point High School",
       "entity_id": "2525",
-      "address": "0.8; } Brooke Point High School 1700 Courthouse Rd Stafford, VA 22554",
+      "address": "1700 Courthouse Rd Stafford, VA 22554",
       "football_varsity_team_id": "7630107",
-      "sports": 18
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "7762224",
+          "Boys Junior Varsity": "3329919"
+        },
+        "Basketball": {
+          "Boys Varsity": "7644827",
+          "Boys Junior Varsity": "7644826",
+          "Boys Freshman": "7644825",
+          "Girls Varsity": "7644830",
+          "Girls Junior Varsity": "7644829"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11713796"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11713791",
+          "Girls Varsity": "11713792"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "4278839",
+          "Girls Junior Varsity": "4278840"
+        },
+        "Football": {
+          "Boys Varsity": "7630107",
+          "Boys Junior Varsity": "7630106"
+        },
+        "Golf": {
+          "Boys Varsity": "11810498"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11937265"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8872989",
+          "Boys Junior Varsity": "8872990"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "4638220",
+          "Girls Junior Varsity": "4638219"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity": "11685403"
+        },
+        "Soccer": {
+          "Boys Varsity": "7654524",
+          "Boys Junior Varsity": "7654522",
+          "Girls Varsity": "7654525",
+          "Girls Junior Varsity": "7654523"
+        },
+        "Softball": {
+          "Girls Varsity": "7671295",
+          "Girls Junior Varsity": "7671316"
+        },
+        "Swimming": {
+          "Boys Varsity": "11713806",
+          "Girls Varsity": "11713807"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11978276",
+          "Girls Varsity - swimming": "11978259"
+        },
+        "Tennis": {
+          "Boys Varsity": "11713801",
+          "Girls Varsity": "11713802"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11713797",
+          "Girls Varsity": "11713798"
+        },
+        "Volleyball": {
+          "Girls Varsity": "8848471",
+          "Girls Junior Varsity": "8874668",
+          "Girls Freshman": "8874667"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11840916",
+          "Boys Junior Varsity": "11840917",
+          "Coed Varsity": "11713799",
+          "Girls Varsity": "11840918",
+          "Girls Junior Varsity": "11983239"
+        }
+      },
+      "sports": 19
     },
     {
       "school": "stafford",
       "arbiter_name": "Stafford High School",
       "entity_id": "22428",
-      "address": "0.8; } Stafford High School 63 Stafford Indians Ln Fredericksburg, VA 22405",
+      "address": "63 Stafford Indians Ln Fredericksburg, VA 22405",
       "football_varsity_team_id": "7308763",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "5395193",
+          "Boys Junior Varsity": "5395192"
+        },
+        "Basketball": {
+          "Boys Varsity": "11758580",
+          "Boys Junior Varsity": "7648763",
+          "Boys Freshman": "7648762",
+          "Girls Varsity": "7648772",
+          "Girls Junior Varsity": "7648769"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11696211"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11696201",
+          "Girls Varsity": "11696202"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "4278968",
+          "Girls Junior Varsity": "4278969"
+        },
+        "Football": {
+          "Boys Varsity": "7308763",
+          "Boys Junior Varsity": "7635978",
+          "Boys Freshman": "7635976"
+        },
+        "Golf": {
+          "Boys Varsity": "11696370"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11696212"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873144",
+          "Boys Junior Varsity": "8873145"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "4638225",
+          "Girls Junior Varsity": "4638224"
+        },
+        "Sideline Cheerleading": {
+          "Coed Junior Varsity - Fall": "11696215"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655215",
+          "Boys Junior Varsity": "7655219",
+          "Girls Varsity": "7655212",
+          "Girls Junior Varsity": "7655217"
+        },
+        "Softball": {
+          "Girls Varsity": "5395195",
+          "Girls Junior Varsity": "5395194"
+        },
+        "Swimming": {
+          "Boys Varsity": "11696220",
+          "Girls Varsity": "11696221"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11983103",
+          "Girls Varsity": "11987946"
+        },
+        "Tennis": {
+          "Boys Varsity": "11558021",
+          "Girls Varsity": "11558027"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11696222",
+          "Girls Varsity": "11696226"
+        },
+        "Volleyball": {
+          "Girls Varsity": "8848510",
+          "Girls Junior Varsity": "8857453",
+          "Girls Freshman": "8874734"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11696205",
+          "Boys Junior Varsity": "11983149",
+          "Girls Varsity": "11696210",
+          "Girls Junior Varsity": "11983150"
+        }
+      },
       "sports": 19
     },
     {
       "school": "mountain-view",
       "arbiter_name": "Mountain View High School",
       "entity_id": "15397",
-      "address": "0.8; } Mountain View High School 2135 Mountain View Road Stafford, VA 22556",
+      "address": "2135 Mountain View Road Stafford, VA 22556",
       "football_varsity_team_id": "7635440",
-      "sports": 17
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "5104097",
+          "Boys Junior Varsity": "5104096"
+        },
+        "Basketball": {
+          "Boys Varsity": "7648710",
+          "Boys Junior Varsity": "7648708",
+          "Boys Freshman": "7648706",
+          "Girls Varsity": "7648714",
+          "Girls Junior Varsity": "7648694"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11761219"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11783541",
+          "Girls Varsity": "11798531"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "4278932",
+          "Girls Junior Varsity": "4278933"
+        },
+        "Football": {
+          "Boys Varsity": "7635440",
+          "Boys Junior Varsity": "7635439",
+          "Boys Freshman": "7635437"
+        },
+        "Golf": {
+          "Boys Varsity": "11788102"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11761221"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873087",
+          "Boys Junior Varsity": "8873086"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "4638216",
+          "Girls Junior Varsity": "4638215"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity": "11824764"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655360",
+          "Boys Junior Varsity": "7655358",
+          "Girls Varsity": "7655361",
+          "Girls Junior Varsity": "7655359"
+        },
+        "Softball": {
+          "Girls Varsity": "1258596",
+          "Girls Junior Varsity": "1677023"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11970525",
+          "Girls Varsity": "11970530"
+        },
+        "Tennis - Team": {
+          "Boys Varsity": "11988035"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11968730",
+          "Girls Varsity": "11983203"
+        },
+        "Volleyball": {
+          "Girls Varsity": "8874707",
+          "Girls Junior Varsity": "8874708",
+          "Girls Freshman": "8874709"
+        },
+        "Wrestling": {
+          "Boys Varsity": "8305126",
+          "Boys Junior Varsity": "11962865",
+          "Coed Junior Varsity": "11923046",
+          "Girls Varsity": "11761224",
+          "Girls Junior Varsity": "11983243"
+        }
+      },
+      "sports": 18
     },
     {
       "school": "north-stafford",
       "arbiter_name": "North Stafford High School",
       "entity_id": "16379",
-      "address": "0.8; } North Stafford High School 839 Garrisonville Road Stafford, VA 22554",
+      "address": "839 Garrisonville Road Stafford, VA 22554",
       "football_varsity_team_id": "7635669",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "5101266",
+          "Boys Junior Varsity": "5101265"
+        },
+        "Basketball": {
+          "Boys Varsity": "7648722",
+          "Boys Junior Varsity": "7648721",
+          "Boys Freshman": "7648720",
+          "Girls Varsity": "7648736",
+          "Girls Junior Varsity": "7648734"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11792174"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11784259",
+          "Girls Varsity": "11784263"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "4278944"
+        },
+        "Football": {
+          "Boys Varsity": "7635669",
+          "Boys Junior Varsity": "7635668"
+        },
+        "Golf": {
+          "Boys Varsity": "11792153"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11792182"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "8873089",
+          "Boys Junior Varsity": "8873088"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "4638222",
+          "Girls Junior Varsity": "4638221"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity - Basketball Sideline": "11810346"
+        },
+        "Soccer": {
+          "Boys Varsity": "7655381",
+          "Boys Junior Varsity": "7655379",
+          "Girls Varsity": "7655382",
+          "Girls Junior Varsity": "7655380"
+        },
+        "Softball": {
+          "Girls Varsity": "1258599",
+          "Girls Junior Varsity": "1671549"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11784230",
+          "Girls Varsity": "11784232"
+        },
+        "Tennis": {
+          "Boys Varsity": "11792185",
+          "Girls Varsity": "11792189"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11792192",
+          "Girls Varsity": "11792193"
+        },
+        "Volleyball": {
+          "Girls Varsity": "8643873",
+          "Girls Junior Varsity": "6383616",
+          "Girls Freshman": "8874710"
+        },
+        "Wrestling": {
+          "Boys Varsity": "8862925",
+          "Boys Junior Varsity": "11983240",
+          "Coed Junior Varsity": "11962848",
+          "Girls Varsity": "11784243",
+          "Girls Junior Varsity": "11983242"
+        }
+      },
       "sports": 18
     },
     {
       "school": "hartwood",
       "arbiter_name": "Hartwood High School",
       "entity_id": "123445",
-      "address": "0.8; } Hartwood High School 555 Stafford Plaza Drive Fredericksburg, VA 22406",
+      "address": "555 Stafford Plaza Drive Fredericksburg, VA 22406",
       "football_varsity_team_id": "11558325",
+      "teams": {
+        "Baseball": {
+          "Boys Varsity": "11562139",
+          "Boys Junior Varsity": "11562082"
+        },
+        "Basketball": {
+          "Boys Varsity": "11564140",
+          "Boys Junior Varsity": "11564142",
+          "Boys Freshman": "11897312",
+          "Girls Varsity": "11564143",
+          "Girls Junior Varsity": "11564145"
+        },
+        "Competitive Cheerleading": {
+          "Coed Varsity": "11566740"
+        },
+        "Cross Country": {
+          "Boys Varsity": "11566741",
+          "Girls Varsity": "11566742"
+        },
+        "Dance": {
+          "Coed Varsity": "11566743"
+        },
+        "Field Hockey": {
+          "Girls Varsity": "11566749",
+          "Girls Junior Varsity": "11566750"
+        },
+        "Football": {
+          "Boys Varsity": "11558325",
+          "Boys Junior Varsity": "11561050",
+          "Boys Freshman": "11761054"
+        },
+        "Golf": {
+          "Boys Varsity": "11777122"
+        },
+        "Gymnastics": {
+          "Girls Varsity": "11899593"
+        },
+        "JROTC": {
+          "Coed Varsity": "11566755"
+        },
+        "Lacrosse - Boys": {
+          "Boys Varsity": "11566756",
+          "Boys Junior Varsity": "11566757"
+        },
+        "Lacrosse - Girls": {
+          "Girls Varsity": "11566765",
+          "Girls Junior Varsity": "11566766"
+        },
+        "Marching Band": {
+          "Coed Varsity": "11566762"
+        },
+        "Sideline Cheerleading": {
+          "Coed Varsity - Winter": "11777095",
+          "Coed Junior Varsity - Fall": "11566764"
+        },
+        "Soccer": {
+          "Boys Varsity": "11571545",
+          "Boys Junior Varsity": "11571550",
+          "Girls Varsity": "11571551",
+          "Girls Junior Varsity": "11571552"
+        },
+        "Softball": {
+          "Girls Varsity": "11571537",
+          "Girls Junior Varsity": "11571538"
+        },
+        "Swimming": {
+          "Boys Varsity": "11977633",
+          "Girls Varsity": "11977641"
+        },
+        "Swimming &amp; Diving": {
+          "Boys Varsity": "11777168",
+          "Girls Varsity": "11777170"
+        },
+        "Tennis": {
+          "Boys Varsity": "11586462",
+          "Girls Varsity": "11586463"
+        },
+        "Track &amp; Field - Indoor": {
+          "Boys Varsity": "11968732",
+          "Girls Varsity": "11971006"
+        },
+        "Volleyball": {
+          "Girls Varsity": "11586456",
+          "Girls Junior Varsity": "11586457",
+          "Girls Freshman": "11761185"
+        },
+        "Wrestling": {
+          "Boys Varsity": "11757724",
+          "Boys Junior Varsity": "11757723",
+          "Girls Varsity": "11757725",
+          "Girls Junior Varsity": "11983148"
+        }
+      },
       "sports": 22
-    },
-    {
-      "school": "john-marshall",
-      "arbiter_name": "John Marshall High School",
-      "entity_id": "11375",
-      "address": "4225 Old Brook Rd Richmond, VA 23227-3803",
-      "football_varsity_team_id": "7536614",
-      "sports": 18
     }
   ],
   "problems": []

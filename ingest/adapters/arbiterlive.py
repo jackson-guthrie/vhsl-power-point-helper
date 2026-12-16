@@ -41,6 +41,14 @@ SUFFIXES = (
 # A couple of opponents are named differently by the two sources; keep the mapping tiny
 # and explicit rather than guessing at fuzzy matches.
 ALIASES = {"johnlewis": "johnrlewis"}
+
+# sport slug -> (section on the school page, varsity label within it)
+SPORTS = {
+    "football": ("Football", "boys varsity"),
+    "boys-basketball": ("Basketball", "boys varsity"),
+    "girls-basketball": ("Basketball", "girls varsity"),
+}
+PLACEHOLDERS = {"", "tba", "tbd"}
 MONTHS = {
     "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
     "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
@@ -78,8 +86,8 @@ def search_schools(term):
     return found
 
 
-def varsity_team(entity_id):
-    """(display name, varsity football team id) from a school page, or (name, None)."""
+def varsity_team(entity_id, section="Football", want="boys varsity"):
+    """(display name, varsity team id for that sport) from a school page, or (name, None)."""
     request = urllib.request.Request(
         "%s/Teams?entityId=%s" % (BASE, entity_id), headers={"User-Agent": UA}
     )
@@ -90,14 +98,24 @@ def varsity_team(entity_id):
     name = heading.group(1).strip() if heading else ""
     for block in html.split('<div class="sportBox">')[1:]:
         sport = re.search(r"<h3>\s*([^<]+?)\s*<", block)
-        if not sport or "football" not in sport.group(1).lower():
+        if not sport or sport.group(1).strip().lower() != section.lower():
             continue
         for team_id, label in re.findall(
             r'data-teamid="(\d+)"[^>]*>\s*<a[^>]*>\s*([^<]+)', block
         ):
-            if label.strip().lower().startswith(("boys varsity", "varsity", "girls varsity")):
+            if label.strip().lower().startswith(want):
                 return name, team_id
     return name, None
+
+
+def team_id_for(entry, section, want):
+    """Varsity team id for a sport, from the resolved team map or the old football key."""
+    for label, team_id in (entry.get("teams") or {}).get(section, {}).items():
+        if label.strip().lower() == want:
+            return team_id
+    if section == "Football":
+        return entry.get("football_varsity_team_id")
+    return None
 
 
 def parse_rows(html, start_year):
@@ -136,9 +154,10 @@ def parse_rows(html, start_year):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--season", default="2026-27")
+    parser.add_argument("--sport", default="football", choices=sorted(SPORTS))
     parser.add_argument("--teams", default=None)
     parser.add_argument("--alignment", nargs="+", default=None)
-    parser.add_argument("--inbox", default="data/inbox/football")
+    parser.add_argument("--inbox", default=None)
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--max-opponents", type=int, default=25, help="opponent pages to chase")
     parser.add_argument(
@@ -148,6 +167,8 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
+    args.inbox = args.inbox or "data/inbox/%s" % args.sport
+    section, want = SPORTS[args.sport]
     season_path = args.teams or "data/arbiter/%s-teams.json" % args.season
     schools_out = args.schools_out or "data/schools/%s.json" % args.season
     # Membership comes from VHSL, identity from everyone we have ever seen. Keeping them in
@@ -170,7 +191,7 @@ def main(argv=None):
                 for alias in school.get("aliases", []):
                     index.setdefault(norm(alias), school["id"])
 
-    payload = {"season": args.season, "sport": "football", "schools": []}
+    payload = {"season": args.season, "sport": args.sport, "schools": []}
     if os.path.exists(schools_out):
         with open(schools_out, encoding="utf-8") as fh:
             payload = json.load(fh)
@@ -200,6 +221,8 @@ def main(argv=None):
         html = fetch("%s/Teams/Schedule/%s" % (BASE, team_id))
         time.sleep(1.0)
         for date, is_home, opponent, team_score, opponent_score in parse_rows(html, start_year):
+            if norm(opponent) in PLACEHOLDERS:
+                continue  # an opponent that was never named is not a game we can price
             other = index.get(norm(opponent)) or index.get(ALIASES.get(norm(opponent), ""))
             if not other:
                 other = slugify(opponent)
@@ -209,7 +232,7 @@ def main(argv=None):
             away = other if is_home else school_id
             rows[(date, home, away)] = {
                 "date": date,
-                "sport": "football",
+                "sport": args.sport,
                 "season": args.season,
                 "level": "varsity",
                 "home_school": home,
@@ -222,7 +245,7 @@ def main(argv=None):
             }
 
     for entry in resolved[: args.limit]:
-        team_id = entry.get("football_varsity_team_id")
+        team_id = team_id_for(entry, section, want)
         if team_id:
             absorb(team_id, entry["school"])
             crawled.add(entry["school"])
@@ -256,7 +279,9 @@ def main(argv=None):
                 hit for hit in search_schools(school["name"]) if norm(hit[1]) == norm(school["name"])
             ]
             entity_id = hits[0][0] if len(hits) == 1 else None
-            display, team_id = varsity_team(entity_id) if entity_id else ("", None)
+            display, team_id = (
+                varsity_team(entity_id, section, want) if entity_id else ("", None)
+            )
             if not team_id:
                 unresolved.add(school["name"])
                 continue
@@ -276,13 +301,13 @@ def main(argv=None):
 
     # A team whose page we crawled needs an entry of its own, or its games have no home.
     for entry in resolved[: args.limit]:
-        if entry.get("football_varsity_team_id"):
+        team_id = team_id_for(entry, section, want)
+        if team_id:
             register(
                 entry["school"],
                 entry.get("arbiter_name") or entry["school"],
                 "region team; crawled for results",
-                arbiter={"entity_id": entry.get("entity_id"),
-                         "team_id": entry["football_varsity_team_id"]},
+                arbiter={"entity_id": entry.get("entity_id"), "team_id": team_id},
             )
 
     os.makedirs(os.path.dirname(schools_out) or ".", exist_ok=True)

@@ -86,9 +86,17 @@ let CURRENT = null;   // { season, sport, region, file }
 let DISTRICT = "all";
 let DISTRICT_SLICE = "";  // which slice the filter belongs to
 
-const title = (s) => (s || "").charAt(0).toUpperCase() + (s || "").slice(1);
+const title = (s) => {
+  const text = (s || "").replace(/-/g, " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
 const isRpi = () => Boolean(DATA && DATA.rule && DATA.rule.family === "rpi");
 const decimals = () => (isRpi() ? 4 : 2);
+const rpiLabel = () => {
+  const w = (DATA && DATA.rule && DATA.rule.weights) || { wp: 0.4, owp: 0.4, oowp: 0.2 };
+  if (!w.owp && !w.oowp) return "Ranked by win rate.";
+  return "Ranked by RPI (40% own win rate, 40% opponents', 20% theirs).";
+};
 const shortRecord = (team) => {
   const { wins, losses, ties } = team.record;
   return ties ? `${wins}–${losses}–${ties}` : `${wins}–${losses}`;
@@ -114,7 +122,7 @@ function standingsView() {
       "p",
       "muted",
       isRpi()
-        ? `Ranked by RPI (40% own win rate, 40% opponents', 20% theirs). Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`
+        ? (rpiLabel() + ` Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`)
         : `Ranked by power-point rating. Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`
     )
   );
@@ -254,9 +262,10 @@ function teamView(id) {
   const equation = el("p", "equation");
   if (isRpi()) {
     const c = team.components || {};
+    const w = (DATA.rule && DATA.rule.weights) || { wp: 0.4, owp: 0.4, oowp: 0.2 };
     equation.textContent =
-      `0.40 × ${(c.wp ?? 0).toFixed(3)} + 0.40 × ${(c.owp ?? 0).toFixed(3)} + ` +
-      `0.20 × ${(c.oowp ?? 0).toFixed(3)} = ${team.rating.toFixed(4)}`;
+      `${w.wp.toFixed(2)} × ${(c.wp ?? 0).toFixed(3)} + ${w.owp.toFixed(2)} × ${(c.owp ?? 0).toFixed(3)} + ` +
+      `${w.oowp.toFixed(2)} × ${(c.oowp ?? 0).toFixed(3)} = ${team.rating.toFixed(4)}`;
   } else {
     equation.textContent = `${team.total_points} points ÷ ${team.games_counted} games = ${team.rating.toFixed(2)}`;
   }

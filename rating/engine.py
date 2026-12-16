@@ -195,7 +195,8 @@ def rate(games, alignment, rule, as_of=None):
             nested = [x for o in faced for x in opponents_of(o) if x != school["id"]]
             oowp = sum(win_pct(x) for x in nested) / len(nested) if nested else 0.0
             wp = win_pct(school["id"])
-            value = 0.40 * wp + 0.40 * owp + 0.20 * oowp
+            weights = rule.get("weights") or {"wp": 0.40, "owp": 0.40, "oowp": 0.20}
+            value = weights["wp"] * wp + weights["owp"] * owp + weights["oowp"] * oowp
             rating = float(Decimal(str(value)).quantize(Decimal("0.0001"), ROUND_HALF_UP))
             components = {"wp": round(wp, 4), "owp": round(owp, 4), "oowp": round(oowp, 4)}
         else:

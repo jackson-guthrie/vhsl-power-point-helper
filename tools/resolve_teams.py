@@ -141,6 +141,9 @@ def main(argv=None):
                 "entity_id": sid,
                 "address": address,
                 "football_varsity_team_id": varsity,
+                # Every sport and level the school page lists, so a new sport needs no
+                # re-resolution - the ids are already here.
+                "teams": teams,
                 "sports": len(teams),
             }
         )

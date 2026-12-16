@@ -14,7 +14,14 @@ RATINGS ?= data/ratings/$(SEASON)/$(SPORT)/$(REGION).json
 
 .PHONY: all fetch merge ingest rate site serve test clean publish publish-dry demo football teams check check-live check-cloud
 
-all: merge ingest site
+# Every sport with an inbox is built; SPORT still overrides for a single one.
+SPORTS ?= $(shell ls -d data/inbox/*/ 2>/dev/null | xargs -n1 basename)
+
+all:
+	@for sport in $(SPORTS); do \
+		$(MAKE) --no-print-directory merge ingest rate SPORT=$$sport || exit 1; \
+	done
+	$(PY) tools/build_index.py --source data/ratings --dest site/data
 
 # Resolve each school to its Arbiter ids. Runs once a season, not nightly.
 teams:

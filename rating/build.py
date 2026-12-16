@@ -80,7 +80,9 @@ def main(argv=None):
     # results, which is worse than no table. Ship it only when most teams have a season.
     played = sorted(team["games_counted"] for team in ratings["teams"])
     median = played[len(played) // 2] if played else 0
-    floor = (ratings["rule"].get("counted_games_limit") or 10) - 2
+    floor = ratings["rule"].get("min_median_games") or (
+        (ratings["rule"].get("counted_games_limit") or 10) - 2
+    )
     if median < floor:
         # Publish the slice with no table, so the page can say why it is empty instead of the
         # region simply vanishing from the picker.

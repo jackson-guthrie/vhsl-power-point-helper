@@ -1,0 +1,22 @@
+{
+  "season": "2026-27",
+  "sport": "boys-basketball",
+  "region": "6B",
+  "family": "rpi",
+  "verified": false,
+  "qualifiers": null,
+  "counted_games_limit": 20,
+  "min_median_games": 3,
+  "season_start": "2026-11-15",
+  "weights": {
+    "wp": 1.0,
+    "owp": 0.0,
+    "oowp": 0.0
+  },
+  "source_url": "https://www.arbiterlive.com/",
+  "source_note": "VHSL power points is a football rule; no readable source documents how Region 6B seeds basketball. Until that is confirmed this table ranks by winning percentage and nothing else.",
+  "assumptions": [
+    "Ranked by win percentage, not power points.",
+    "Every game counts; basketball has no ten-game cap."
+  ]
+}

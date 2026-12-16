@@ -983,7 +983,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "results not found on the source; rider points are a floor"
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "13639",
+        "team_id": "7652012"
+      }
     },
     {
       "id": "manchester",
@@ -1185,8 +1189,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "opponent: record not fetched yet",
-      "arbiter": null
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "16649",
+        "team_id": "7644147"
+      }
     },
     {
       "id": "oakton",
@@ -1501,7 +1508,11 @@
       "region": null,
       "district": null,
       "aliases": [],
-      "note": "results not found on the source; rider points are a floor"
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "23315",
+        "team_id": "7840521"
+      }
     },
     {
       "id": "thomas-edison",
@@ -1693,6 +1704,377 @@
       "district": null,
       "aliases": [],
       "mascot": "Patriots"
+    },
+    {
+      "id": "christ-chapel-academy",
+      "name": "Christ Chapel Academy",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "27442",
+        "team_id": "5461373"
+      }
+    },
+    {
+      "id": "heritage-high-school-newport-news",
+      "name": "Heritage High School (Newport News)",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "27541",
+        "team_id": "7752525"
+      }
+    },
+    {
+      "id": "george-c-marshall-high-school",
+      "name": "George C Marshall High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "8384",
+        "team_id": "7650472"
+      }
+    },
+    {
+      "id": "trinity-christian-school",
+      "name": "Trinity Christian School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "gillion-academy-school",
+      "name": "Gillion Academy School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "lanham-christian-high-school",
+      "name": "Lanham Christian High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "12390",
+        "team_id": "7600805"
+      }
+    },
+    {
+      "id": "northampton-high-school",
+      "name": "Northampton High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "largo-high-school",
+      "name": "Largo High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "e-c-glass-high-school",
+      "name": "E C Glass High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "6272",
+        "team_id": "4583439"
+      }
+    },
+    {
+      "id": "glen-allen-high-school",
+      "name": "Glen Allen High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "35532",
+        "team_id": "7852179"
+      }
+    },
+    {
+      "id": "fairfax-home-school",
+      "name": "Fairfax Home School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "evergreen-christian-school",
+      "name": "Evergreen Christian School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "georgetown-day-school",
+      "name": "Georgetown Day School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "trinity-school-at-meadow-view",
+      "name": "Trinity School at Meadow View",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "heritage-high-school-lynchburg",
+      "name": "Heritage High School (Lynchburg)",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "liberty-high-school-bedford",
+      "name": "Liberty High School - Bedford",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "st-albans-school",
+      "name": "St. Albans School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "kecoughtan-high-school",
+      "name": "Kecoughtan High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "grassfield-high-school",
+      "name": "Grassfield High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "chapelgate-christian-academy",
+      "name": "Chapelgate Christian Academy",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "grace-christian-academy-waldorf",
+      "name": "Grace Christian Academy (Waldorf)",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "norfolk-collegiate-high-school",
+      "name": "Norfolk Collegiate High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "hopewell-high-school",
+      "name": "Hopewell High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "western-branch-high-school",
+      "name": "Western Branch High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "meadowbrook-high-school",
+      "name": "Meadowbrook High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "mt-zion-preparatory-academy",
+      "name": "Mt. Zion Preparatory Academy",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "jefferson-high-school",
+      "name": "Jefferson High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "digital-pioneers-academy-pcs",
+      "name": "DIGITAL PIONEERS ACADEMY PCS",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "garrison-forest-school-upper-school",
+      "name": "Garrison Forest School | Upper School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "cathedral-high-school",
+      "name": "Cathedral High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "colonial-beach-high-school",
+      "name": "Colonial Beach High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent of a region team: crawled for its own record",
+      "arbiter": {
+        "entity_id": "4741",
+        "team_id": "7836766"
+      }
+    },
+    {
+      "id": "mathews-high-school",
+      "name": "Mathews High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "king-and-queen-central-high-school",
+      "name": "King and Queen Central High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "chopticon-high-school",
+      "name": "Chopticon High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
+    },
+    {
+      "id": "la-plata-high-school",
+      "name": "La Plata High School",
+      "class": null,
+      "region": null,
+      "district": null,
+      "aliases": [],
+      "note": "opponent: record not fetched yet",
+      "arbiter": null
     }
   ]
 }
