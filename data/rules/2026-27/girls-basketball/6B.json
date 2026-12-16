@@ -2,20 +2,25 @@
   "season": "2026-27",
   "sport": "girls-basketball",
   "region": "6B",
-  "family": "rpi",
+  "family": "flat_rider",
   "verified": false,
   "qualifiers": null,
+  "max_games": null,
+  "counted_games_limit": 10,
   "min_median_games": 3,
   "season_start": "2026-11-15",
-  "weights": {
-    "wp": 1.0,
-    "owp": 0.0,
-    "oowp": 0.0
+  "win": 26,
+  "loss": 14,
+  "rider": {
+    "win": 2,
+    "loss": 1,
+    "tie": 1
   },
-  "source_url": "https://www.arbiterlive.com/",
-  "source_note": "VHSL power points is a football rule; no readable source documents how Region 6B seeds basketball. Until that is confirmed this table ranks by winning percentage and nothing else.",
+  "source_url": null,
+  "source_note": "Region 6B football's power-point rule (26 for a win, 14 for a loss, plus 2 points per win by an opponent you beat and 1 per win by an opponent you lost to, divided by games counted) applied to basketball. VHSL documents power points as a football rating, so applying it here is an assumption until the region's basketball rule is confirmed.",
   "assumptions": [
-    "Ranked by win percentage, not power points.",
-    "Every game counts; basketball has no ten-game cap."
+    "Same arithmetic as 6B football: flat 26/14 with no class bonus.",
+    "First ten games count, as in football.",
+    "season_start is the basketball first-contest date, not the football one."
   ]
 }
