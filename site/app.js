@@ -116,14 +116,15 @@ function standingsView() {
   const wrap = el("section");
 
   const head = el("div", "view-head");
-  head.append(el("h1", "", `Region ${DATA.region} ${DATA.sport}`));
+  head.append(el("h1", "", `Region ${DATA.region} ${title(DATA.sport)}`));
   head.append(
     el(
       "p",
       "muted",
-      isRpi()
-        ? (rpiLabel() + ` Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`)
-        : `Ranked by power-point rating. Each team's first ${DATA.rule.counted_games_limit || "—"} games count.`
+      (isRpi() ? rpiLabel() + " " : "Ranked by power-point rating. ") +
+        (DATA.rule.counted_games_limit
+          ? `Each team's first ${DATA.rule.counted_games_limit} games count.`
+          : "Every game counts.")
     )
   );
   wrap.append(head);
@@ -205,7 +206,7 @@ function standingsView() {
 
 function teamView(id) {
   const wrap = el("section");
-  const back = el("a", "back", `← Region ${DATA.region} ${DATA.sport} standings`);
+  const back = el("a", "back", `← Region ${DATA.region} ${title(DATA.sport)} standings`);
   back.href = sliceHash();
 
   const team = teamById(id);

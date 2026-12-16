@@ -5,7 +5,6 @@
   "family": "rpi",
   "verified": false,
   "qualifiers": null,
-  "counted_games_limit": 20,
   "min_median_games": 3,
   "season_start": "2026-11-15",
   "weights": {
