@@ -154,6 +154,12 @@ def main(argv=None):
                 "source_url": page["url"],
             }
 
+    if not games:
+        # 503 or a paused deployment: every page came back empty. Writing an empty CSV would
+        # wipe the cached results this build depends on, so keep what is on disk.
+        print("source returned nothing (down or blocked); keeping the cached CSV")
+        return 0
+
     raw_dir = os.path.join(args.inbox, "raw")
     os.makedirs(raw_dir, exist_ok=True)
     out = os.path.join(raw_dir, "novasportslive.csv")

@@ -218,7 +218,11 @@ def main(argv=None):
         """Read one team page into `rows`, noting any opponent we have never seen."""
         nonlocal fetched
         fetched += 1
-        html = fetch("%s/Teams/Schedule/%s" % (BASE, team_id))
+        try:
+            html = fetch("%s/Teams/Schedule/%s" % (BASE, team_id))
+        except Exception as error:                      # an outage is not a reason to wipe data
+            print("  skip %-12s %s" % (team_id, error))
+            return
         time.sleep(1.0)
         for date, is_home, opponent, team_score, opponent_score in parse_rows(html, start_year):
             if norm(opponent) in PLACEHOLDERS:
@@ -289,6 +293,10 @@ def main(argv=None):
             school["note"] = "opponent of a region team: crawled for its own record"
         absorb(school["arbiter"]["team_id"], school_id)
         chased += 1
+
+    if not rows:
+        print("source returned nothing (down or blocked); keeping the cached CSV")
+        return 0
 
     raw_dir = os.path.join(args.inbox, "raw")
     os.makedirs(raw_dir, exist_ok=True)
