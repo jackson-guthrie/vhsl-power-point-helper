@@ -15,6 +15,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -46,13 +47,16 @@ def api(base, key, path, **query):
 def main():
     problems = []
 
+    # Cloudflare's edge can hold an old asset after a deploy; a query string reads the
+    # origin, which is what the next visitor will get once the cache expires.
+    bust = "?v=%d" % int(time.time())
     for name, path in ASSETS.items():
         try:
             with open("site/" + name, "rb") as handle:
                 local = handle.read()
         except FileNotFoundError:
             continue
-        live = get(SITE + path)
+        live = get(SITE + path + bust)
         if digest(live) != digest(local):
             problems.append("%s is stale: live %s, repo %s" % (name, digest(live), digest(local)))
 
