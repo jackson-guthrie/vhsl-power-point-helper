@@ -48,7 +48,7 @@ class SecretScanTest(unittest.TestCase):
                 if pattern.search(text):
                     offenders.append("%s: %s" % (rel, label))
             for email in EMAILS.findall(text):
-                if email not in EMAIL_ALLOW and not email.endswith("users.noreply.github.com"):
+                if email not in EMAIL_ALLOW:
                     offenders.append("%s: email %s" % (rel, email))
             for token in JWTs.findall(text):
                 try:
