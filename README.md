@@ -146,4 +146,7 @@ reports: [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[PolyForm Noncommercial 1.0.0](LICENSE). Free to use, change and share for
+noncommercial purposes — personal, educational, research, charitable. Commercial use is not
+permitted. This is a source-available licence, not an OSI-approved open-source one, because
+open-source licences by definition allow commercial use.

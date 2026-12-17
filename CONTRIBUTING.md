@@ -81,7 +81,8 @@ disagreements to `data/conflicts.json`. Never invent, infer, or fill in a missin
 - CI runs `make test` on every push. A green nightly run proves the crawl, build and publish
   paths still work end to end.
 - Commit messages: short imperative subject and a body that says why, not just what.
-- By contributing you agree your work is licensed under the project's MIT licence.
+- By contributing you agree your work is licensed under the project's PolyForm Noncommercial
+  1.0.0 licence (noncommercial use only).
 
 Be civil. Disagreement about a rating rule is fine; it is usually settled by finding the
 region's published sheet.
