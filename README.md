@@ -1,11 +1,21 @@
-# VHSL Power Point Rankings
+<p align="center">
+  <a href="https://powerpointsva.com">
+    <img src="assets/logo.png" alt="VHSL Power Point Rankings" width="180">
+  </a>
+</p>
 
-[![nightly](https://github.com/jackson-guthrie/vhsl-power-point-helper/actions/workflows/nightly.yml/badge.svg)](https://github.com/jackson-guthrie/vhsl-power-point-helper/actions/workflows/nightly.yml)
+<h2 align="center"><a href="https://powerpointsva.com">powerpointsva.com</a></h2>
 
-**powerpointsva.com** — Virginia high-school football power-point standings (Class 6,
-Regions 4C / 5D / 6B / 6C / 6D) and Region 6B boys and girls basketball, computed from game
-results. Every number is shown with the arithmetic behind it, one row per game, so a coach
-or athletic director can check it by hand.
+<p align="center">
+  Virginia high-school football power points (Class 6, Regions 4C / 5D / 6B / 6C / 6D) and
+  Region 6B boys and girls basketball, computed from game results. Every number is shown with
+  the arithmetic behind it, one row per game, so a coach or athletic director can check it by
+  hand.
+</p>
+
+<p align="center">
+  <a href="https://github.com/jackson-guthrie/vhsl-power-point-helper/actions/workflows/nightly.yml"><img src="https://github.com/jackson-guthrie/vhsl-power-point-helper/actions/workflows/nightly.yml/badge.svg" alt="nightly"></a>
+</p>
 
 - Python standard library only. No dependencies, no build step, no server.
 - Static site (four files) on Cloudflare Pages; data in Supabase; refreshed nightly by GitHub
