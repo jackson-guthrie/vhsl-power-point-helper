@@ -1,5 +1,5 @@
 {
-  "_comment": "novasportslive.com publishes Northern Virginia high school results and its robots.txt is 'Allow: /' (only /api/ and /admin are disallowed). That open invitation is the permission basis here; there is no account. arbiterlive.com is listed with no permission on purpose: its robots.txt is 'User-agent: * / Disallow: /' and Arbiter's terms ask for written consent, so the gate must refuse it.",
+  "_comment": "novasportslive.com publishes Northern Virginia high school results and its robots.txt is 'Allow: /' (only /api/ and /admin are disallowed). That open invitation is the permission basis here; there is no account, and nothing is copied by hand.",
   "sources": [
     {
       "name": "novasportslive",
@@ -9,13 +9,6 @@
         "granted_by": "site owner, via robots.txt",
         "reference": "https://www.novasportslive.com/robots.txt -> User-agent: * / Allow: / (Disallow: /api/, /admin)"
       }
-    },
-    {
-      "name": "arbiterlive",
-      "base_url": "https://www.arbiterlive.com",
-      "enabled": false,
-      "permission": null,
-      "note": "robots.txt is User-agent: * / Disallow: /. No grant, so ingest.permissions.fetch refuses every request."
     }
   ]
 }

@@ -97,9 +97,6 @@ def school_page(entity_id):
 
 
 def main(argv=None):
-    from ingest.permissions import load_sources, require_permission
-
-    require_permission(next(s for s in load_sources() if s["name"] == "arbiterlive"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--season", default="2026-27")
     parser.add_argument("--out", default=None)

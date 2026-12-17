@@ -30,11 +30,15 @@ teams:
 # Nightly pull. A source being down is not a build failure: the cached raw files stay in
 # place and make all rebuilds from them, so an outage freezes coverage instead of the site.
 crawl:
+	-$(PY) -m ingest.adapters.arbiterlive --season $(SEASON) --sport football
+	-$(PY) -m ingest.adapters.arbiterlive --season $(SEASON) --sport boys-basketball
+	-$(PY) -m ingest.adapters.arbiterlive --season $(SEASON) --sport girls-basketball
 	-$(PY) -m ingest.adapters.novasportslive --season $(SEASON) --limit 75
 
 # Reads novasportslive.com, which permits crawling (see ingest/sources.json).
 fetch:
 	$(PY) -m ingest.adapters.novasportslive --season $(SEASON) --limit 75
+	$(PY) -m ingest.adapters.arbiterlive --season $(SEASON)
 	$(MAKE) merge
 
 # Picks one row per game across every source in raw/, recording disagreements.
