@@ -1,6 +1,6 @@
 """Load hand-entered results from data/inbox/*.csv into data/games/*.ndjson.
 
-This is the only door data comes in through (see "Hard compliance rules" in the build brief).
+The only door data comes in through.
 Everything is validated up front and every problem is reported at once, because the
 person on the other end is typing scores into a spreadsheet and wants one list of fixes.
 """
