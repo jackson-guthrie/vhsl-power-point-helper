@@ -24,7 +24,7 @@ PATTERNS = {
 
 JWTs = re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")
 EMAILS = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-# Vendor documentation and the publishable Supabase key are the only addresses we ship.
+# No address ships: the publishable Supabase key is the only credential, and it is not an email.
 EMAIL_ALLOW = set()
 
 

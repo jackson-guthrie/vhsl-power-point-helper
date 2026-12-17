@@ -87,8 +87,8 @@ signup. From the published spec (`/swagger/v1/swagger.json`):
 Access is a partner agreement with an account attached, and the data you can read is
 scoped to that account's groups and schools — `GetGames` filters by `GroupIds`/`SchoolIds`,
 so a token for one school returns that school's games, not the region. The contact on the
-spec is `a sales address`, which tells you what kind of conversation it is: a
-customer/vendor one, not a developer signup.
+spec is a sales address, which tells you what kind of conversation it is: a customer/vendor
+one, not a developer signup.
 
 If you want to ask anyway, the specific ask that is easiest to say yes to is a
 **read-only token scoped to Region 6B, at a stated rate limit**, from a district that
