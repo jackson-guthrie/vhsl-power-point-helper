@@ -163,7 +163,7 @@ function regionMap() {
     if (REGION_MAP !== map) return;
     map.invalidateSize();
     if (teams.length === 1) map.setView([teams[0].lat, teams[0].lon], 13);
-    else map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13 });
+    else map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
   };
   map.setView([teams[0].lat, teams[0].lon], 10);
   setTimeout(place, 0);
@@ -191,7 +191,7 @@ function regionMap() {
             ` · Record ${shortRecord(team)}`
         )
       );
-      marker.bindTooltip(tip, { direction: "top", offset: [0, -6], className: "school-tip" });
+      marker.bindTooltip(tip, { direction: "auto", offset: [0, -6], className: "school-tip" });
       marker.on("click", () => {
         location.hash = `${sliceHash()}/team/${team.id}`;
       });
