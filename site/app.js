@@ -163,7 +163,7 @@ function regionMap() {
     if (REGION_MAP !== map) return;
     map.invalidateSize();
     if (teams.length === 1) map.setView([teams[0].lat, teams[0].lon], 13);
-    else map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+    else map.fitBounds(bounds, { padding: [12, 12], maxZoom: 13 });
   };
   map.setView([teams[0].lat, teams[0].lon], 10);
   setTimeout(place, 0);
@@ -264,9 +264,6 @@ function standingsView() {
   });
   wrap.append(nav);
 
-  const map = regionMap();
-  if (map) wrap.append(map);
-
   const rated = DATA.teams.filter((t) => t.rank !== null);
   const provisionalCount = rated.filter((t) => t.provisional).length;
   const allProvisional = rated.length > 0 && provisionalCount === rated.length;
@@ -363,6 +360,10 @@ function standingsView() {
       )
     );
   }
+
+  // Rankings first; the map is a secondary view at the bottom of the page.
+  const map = regionMap();
+  if (map) wrap.append(map);
 
   return wrap;
 }
