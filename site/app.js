@@ -162,8 +162,8 @@ function regionMap() {
   const place = () => {
     if (REGION_MAP !== map) return;
     map.invalidateSize();
-    if (teams.length === 1) map.setView([teams[0].lat, teams[0].lon], 13);
-    else map.fitBounds(bounds, { padding: [12, 12], maxZoom: 13 });
+    if (teams.length === 1) map.setView([teams[0].lat, teams[0].lon], 13, { animate: false });
+    else map.fitBounds(bounds, { padding: [12, 12], maxZoom: 13, animate: false });
   };
   map.setView([teams[0].lat, teams[0].lon], 10);
   setTimeout(place, 0);
