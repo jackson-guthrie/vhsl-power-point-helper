@@ -3,8 +3,8 @@
 /* Routes
  *   #/<season>/<sport>/<region>              standings for one slice
  *   #/<season>/<sport>/<region>/team/<id>    one team's season
- * An empty hash redirects to the slice with the most data, so the picker always has a
- * current value and every view is linkable.
+ * An empty hash is the landing page: one link per sport/season/region, so a parent who
+ * knows the sport gets to a table in one click and every view is still linkable.
  */
 
 const byId = (id) => document.getElementById(id);
@@ -86,10 +86,8 @@ let CURRENT = null;   // { season, sport, region, file }
 let DISTRICT = "all";
 let DISTRICT_SLICE = "";  // which slice the filter belongs to
 
-const title = (s) => {
-  const text = (s || "").replace(/-/g, " ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
-};
+const title = (s) =>
+  (s || "").replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 const isRpi = () => Boolean(DATA && DATA.rule && DATA.rule.family === "rpi");
 const decimals = () => (isRpi() ? 4 : 2);
 const rpiLabel = () => {
@@ -122,6 +120,150 @@ function teamLink(team, name) {
   const link = el("a", "team-link", name || team.name);
   link.href = `${sliceHash()}/team/${team.id}`;
   return link;
+}
+
+/* --------------------------------------------------------------- region map */
+
+/* Simplified Virginia outline as [lon, lat] rings (mainland, Eastern Shore), from the public
+   US Census boundary via PublicaMundi's us-states.json. Schematic, not to scale. */
+const VA_OUTLINE = [[[-75.398,38.013],[-75.244,38.03],[-75.376,37.86],[-75.513,37.8],[-75.595,37.57],[-75.803,37.197],[-75.973,37.121],[-76.028,37.258],[-75.94,37.564],[-75.672,37.953],[-75.398,38.013]],[[-78.35,39.465],[-77.829,39.131],[-77.72,39.322],[-77.567,39.306],[-77.457,39.224],[-77.457,39.076],[-77.249,39.027],[-77.117,38.934],[-77.041,38.791],[-77.128,38.632],[-77.249,38.589],[-77.326,38.446],[-77.282,38.342],[-77.013,38.375],[-76.964,38.216],[-76.614,38.15],[-76.515,38.024],[-76.236,37.888],[-76.362,37.608],[-76.247,37.389],[-76.384,37.285],[-76.4,37.159],[-76.274,37.082],[-76.411,36.962],[-76.619,37.121],[-76.668,37.066],[-76.488,36.951],[-75.995,36.924],[-75.869,36.551],[-79.511,36.54],[-80.294,36.546],[-81.68,36.589],[-83.673,36.6],[-83.137,36.743],[-83.071,36.852],[-82.879,36.891],[-82.868,36.978],[-82.72,37.044],[-82.72,37.121],[-82.353,37.269],[-81.97,37.537],[-81.986,37.455],[-81.849,37.285],[-81.68,37.203],[-81.554,37.208],[-81.362,37.34],[-81.225,37.236],[-80.968,37.291],[-80.513,37.482],[-80.475,37.422],[-80.3,37.51],[-80.294,37.69],[-80.185,37.849],[-79.998,37.997],[-79.922,38.178],[-79.724,38.364],[-79.648,38.594],[-79.478,38.457],[-79.314,38.413],[-79.21,38.495],[-78.996,38.851],[-78.87,38.764],[-78.404,39.169],[-78.35,39.465]]];
+
+function regionMap() {
+  const teams = DATA.teams.filter(
+    (t) =>
+      typeof t.lat === "number" &&
+      typeof t.lon === "number" &&
+      (DISTRICT === "all" || t.district === DISTRICT)
+  );
+  if (!teams.length) return null;
+
+  const W = 640;
+  const H = 250;
+  const PAD = 12;
+  const points = VA_OUTLINE.flat();
+  const lons = points.map((p) => p[0]);
+  const lats = points.map((p) => p[1]);
+  const minLon = Math.min(...lons);
+  const maxLon = Math.max(...lons);
+  const minLat = Math.min(...lats);
+  const maxLat = Math.max(...lats);
+  const kx = Math.cos((((minLat + maxLat) / 2) * Math.PI) / 180);
+  const scale = Math.min(
+    (W - 2 * PAD) / ((maxLon - minLon) * kx),
+    (H - 2 * PAD) / (maxLat - minLat)
+  );
+  const offX = (W - (maxLon - minLon) * kx * scale) / 2;
+  const offY = (H - (maxLat - minLat) * scale) / 2;
+  const x = (lon) => offX + (lon - minLon) * kx * scale;
+  const y = (lat) => offY + (maxLat - lat) * scale;
+
+  // Zoom to the region's own schools instead of the whole state, or a Fairfax-sized
+  // region collapses into one dot. The state outline still shows through behind them.
+  const px = teams.map((t) => x(t.lon));
+  const py = teams.map((t) => y(t.lat));
+  const pad = 26;
+  let bvW = Math.max(Math.max(...px) - Math.min(...px), 40) + 2 * pad;
+  let bvH = Math.max(Math.max(...py) - Math.min(...py), 30) + 2 * pad;
+  const ratio = W / H;
+  if (bvW / bvH < ratio) bvW = bvH * ratio;
+  else bvH = bvW / ratio;
+  const bvX = (Math.min(...px) + Math.max(...px)) / 2 - bvW / 2;
+  const bvY = (Math.min(...py) + Math.max(...py)) / 2 - bvH / 2;
+  const unit = bvW / W;
+
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `${bvX.toFixed(1)} ${bvY.toFixed(1)} ${bvW.toFixed(1)} ${bvH.toFixed(1)}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute(
+    "aria-label",
+    `Map of Region ${DATA.region} schools; filled dots are playoff qualifiers`
+  );
+  VA_OUTLINE.forEach((ring) => {
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute(
+      "d",
+      ring.map(([lon, lat], i) => `${i ? "L" : "M"}${x(lon).toFixed(1)} ${y(lat).toFixed(1)}`).join(" ") + " Z"
+    );
+    path.setAttribute("class", "map-outline");
+    svg.append(path);
+  });
+  const hasCut = Boolean(DATA.rule.qualifiers);
+  // Qualifiers last so they draw on top of everyone else.
+  [...teams]
+    .sort((a, b) => Number(Boolean(a.qualifies)) - Number(Boolean(b.qualifies)))
+    .forEach((team) => {
+      const link = document.createElementNS(NS, "a");
+      link.setAttribute("href", `${sliceHash()}/team/${team.id}`);
+      const cls = !hasCut ? "pin-team" : team.qualifies ? "pin-qual" : "pin-other";
+      link.setAttribute("class", "map-pin " + cls);
+      const label = document.createElementNS(NS, "title");
+      label.textContent =
+        team.name + (team.rating === null ? "" : ` — ${team.rating.toFixed(decimals())}`);
+      const hit = document.createElementNS(NS, "circle");
+      hit.setAttribute("class", "map-hit");
+      hit.setAttribute("cx", x(team.lon).toFixed(1));
+      hit.setAttribute("cy", y(team.lat).toFixed(1));
+      hit.setAttribute("r", (12 * unit).toFixed(2));
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("class", "map-dot");
+      dot.setAttribute("cx", x(team.lon).toFixed(1));
+      dot.setAttribute("cy", y(team.lat).toFixed(1));
+      dot.setAttribute("r", ((!hasCut || team.qualifies ? 4.5 : 3.5) * unit).toFixed(2));
+      link.append(label, hit, dot);
+      svg.append(link);
+    });
+
+  const fig = el("figure", "map-figure");
+  fig.append(svg);
+  const legend = el("figcaption", "map-legend");
+  const item = (cls, text) => {
+    const span = el("span", "");
+    span.append(el("span", "swatch " + cls), text);
+    return span;
+  };
+  if (hasCut) {
+    legend.append(
+      item("qual", `Playoff qualifiers (top ${DATA.rule.qualifiers})`),
+      item("other", "Not qualifying")
+    );
+  } else {
+    legend.append(item("qual", "Each dot is a school — click one to open its page."));
+  }
+  fig.append(legend);
+  return fig;
+}
+
+function landingView() {
+  document.title = "VHSL Power Point Rankings";
+  const wrap = el("section");
+  wrap.append(el("h1", "", "VHSL Power Point Rankings"));
+  wrap.append(
+    el(
+      "p",
+      "muted",
+      "Choose a sport to see region standings, the playoff cutoff and where each school sits."
+    )
+  );
+  const sports = [...new Set(SLICES.map((s) => s.sport))].sort();
+  sports.forEach((sport) => {
+    const card = el("div", "sport-card");
+    card.append(el("h2", "", title(sport)));
+    const list = el("ul", "slice-links");
+    SLICES.filter((s) => s.sport === sport)
+      .sort((a, b) => b.season.localeCompare(a.season) || a.region.localeCompare(b.region))
+      .forEach((s) => {
+        const li = el("li");
+        const link = el("a", "", `${s.season} · Region ${s.region}`);
+        link.href = `#/${s.season}/${s.sport}/${s.region}`;
+        const count = s.rated_teams === 1 ? "1 team" : `${s.rated_teams} teams`;
+        li.append(link, el("span", "muted", ` — ${count}`));
+        list.append(li);
+      });
+    card.append(list);
+    wrap.append(card);
+  });
+  return wrap;
 }
 
 /* ---------------------------------------------------------------- standings */
@@ -170,6 +312,9 @@ function standingsView() {
     nav.append(button);
   });
   wrap.append(nav);
+
+  const map = regionMap();
+  if (map) wrap.append(map);
 
   const rated = DATA.teams.filter((t) => t.rank !== null);
   const provisionalCount = rated.filter((t) => t.provisional).length;
@@ -589,17 +734,21 @@ async function renderRoute() {
   if (!SLICES.length) return;
 
   let route = parseRoute();
+  const view = byId("view");
+  view.replaceChildren();
+
   if (!route) {
     const best = SLICES.find((s) => s.rated_teams > 0) || SLICES[0];
-    history.replaceState(null, "", `#/${best.season}/${best.sport}/${best.region}`);
-    route = parseRoute();
+    renderPicker(best.sport, best.season, best.region);
+    byId("subtitle").textContent = "Virginia high school sports";
+    view.append(landingView());
+    window.scrollTo(0, 0);
+    return;
   }
 
   const slice = SLICES.find(
     (s) => s.season === route.season && s.sport === route.sport && s.region === route.region
   );
-  const view = byId("view");
-  view.replaceChildren();
 
   renderPicker(route.sport, route.season, route.region);
   byId("subtitle").textContent = `${title(route.sport)} · Region ${route.region} · ${route.season} season`;

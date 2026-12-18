@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 
-from ingest.load import load_alignment, mascot_for
+from ingest.load import attach_coords, load_alignment, mascot_for
 
 
 class MascotTest(unittest.TestCase):
@@ -24,6 +24,19 @@ class MascotTest(unittest.TestCase):
         self.assertIsNone(mascot_for([], "2026-27"))
         self.assertIsNone(mascot_for(None, "2026-27"))
         self.assertIsNone(mascot_for([{"mascot": "Hawks", "from": "2027-28", "to": None}], "2026-27"))
+
+
+class CoordinatesTest(unittest.TestCase):
+    def test_attach_coords_reads_the_shared_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "coordinates.json")
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump({"schools": {"a": {"lat": 38.6, "lon": -77.3}}}, fh)
+            alignment = {"schools": [{"id": "a", "name": "Alpha"}, {"id": "b", "name": "Bravo"}]}
+            attach_coords(alignment, path)
+            self.assertEqual(alignment["schools"][0]["lat"], 38.6)
+            self.assertEqual(alignment["schools"][0]["lon"], -77.3)
+            self.assertNotIn("lat", alignment["schools"][1])
 
 
 def write(directory, name, schools):

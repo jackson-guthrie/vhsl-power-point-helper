@@ -253,6 +253,71 @@ table.games tfoot td {
 }
 
 .note { margin-top: .9rem; max-width: 46rem; }
+
+/* --------------------------------------------------------------------- map */
+
+.map-figure { margin: 0 0 1rem; max-width: 40rem; }
+.map-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sunken);
+}
+.map-outline {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.map-hit { fill: transparent; }
+.pin-team .map-dot,
+.pin-qual .map-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.pin-other .map-dot {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.map-pin:hover .map-dot { stroke: var(--gold); stroke-width: 2; }
+.map-pin:focus-visible { outline: none; }
+.map-pin:focus-visible .map-dot { stroke: var(--gold); stroke-width: 2.5; }
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-top: .4rem;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.swatch {
+  display: inline-block;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  margin-right: .3rem;
+  vertical-align: -.05rem;
+}
+.swatch.qual { background: var(--accent); }
+.swatch.other { background: var(--surface); border: 1.5px solid var(--muted); }
+
+/* ---------------------------------------------------------------- landing */
+
+.sport-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .9rem 1.1rem;
+  margin-bottom: .9rem;
+  max-width: 46rem;
+  background: var(--sunken);
+}
+.sport-card h2 { margin-bottom: .35rem; }
 .slice-links { margin: .25rem 0 0; padding-left: 1.1rem; }
 .slice-links a { color: var(--accent); }
 

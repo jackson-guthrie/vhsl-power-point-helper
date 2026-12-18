@@ -1,0 +1,449 @@
+{
+  "source": "OpenStreetMap Nominatim geocodes of each school's campus (nominatim.openstreetmap.org), queried once per school under the Nominatim usage policy; manual fixes for names OSM lists differently. School locations only.",
+  "schools": {
+    "alexandria-city": {
+      "lat": 38.82434,
+      "lon": -77.08559
+    },
+    "annandale": {
+      "lat": 38.82233,
+      "lon": -77.20911
+    },
+    "atlee": {
+      "lat": 37.66463,
+      "lon": -77.41037
+    },
+    "battlefield": {
+      "lat": 38.84534,
+      "lon": -77.62999
+    },
+    "brentsville-district": {
+      "lat": 38.68976,
+      "lon": -77.56841
+    },
+    "briar-woods": {
+      "lat": 38.99438,
+      "lon": -77.53039
+    },
+    "broad-run": {
+      "lat": 39.02271,
+      "lon": -77.49069
+    },
+    "brooke-point": {
+      "lat": 38.40642,
+      "lon": -77.39667
+    },
+    "buckingham-county": {
+      "lat": 37.54008,
+      "lon": -78.50888
+    },
+    "c-d-hylton": {
+      "lat": 38.64937,
+      "lon": -77.38464
+    },
+    "c-g-woodson": {
+      "lat": 38.83995,
+      "lon": -77.27652
+    },
+    "caroline": {
+      "lat": 38.00004,
+      "lon": -77.41303
+    },
+    "central-woodstock": {
+      "lat": 38.86613,
+      "lon": -78.52311
+    },
+    "centreville": {
+      "lat": 38.82488,
+      "lon": -77.41055
+    },
+    "chancellor": {
+      "lat": 38.27353,
+      "lon": -77.55471
+    },
+    "chantilly": {
+      "lat": 38.8792,
+      "lon": -77.40694
+    },
+    "charles-colgan": {
+      "lat": 38.65389,
+      "lon": -77.43749
+    },
+    "clarke-county": {
+      "lat": 39.16211,
+      "lon": -77.99505
+    },
+    "colonial-forge": {
+      "lat": 38.43501,
+      "lon": -77.4522
+    },
+    "courtland": {
+      "lat": 38.23223,
+      "lon": -77.55174
+    },
+    "culpeper-county": {
+      "lat": 38.49426,
+      "lon": -77.98705
+    },
+    "dinwiddie": {
+      "lat": 37.11371,
+      "lon": -77.58286
+    },
+    "dominion": {
+      "lat": 39.02634,
+      "lon": -77.37322
+    },
+    "eastern-view": {
+      "lat": 38.4763,
+      "lon": -77.94605
+    },
+    "fairfax": {
+      "lat": 38.86068,
+      "lon": -77.28697
+    },
+    "falls-church": {
+      "lat": 38.86147,
+      "lon": -77.20742
+    },
+    "fauquier": {
+      "lat": 38.72108,
+      "lon": -77.81703
+    },
+    "forest-park": {
+      "lat": 38.61206,
+      "lon": -77.36452
+    },
+    "fort-defiance": {
+      "lat": 38.2473,
+      "lon": -78.97316
+    },
+    "freedom-south-riding": {
+      "lat": 38.91441,
+      "lon": -77.53537
+    },
+    "freedom-woodbridge": {
+      "lat": 38.62112,
+      "lon": -77.28827
+    },
+    "gainesville": {
+      "lat": 38.78281,
+      "lon": -77.59125
+    },
+    "gar-field": {
+      "lat": 38.64597,
+      "lon": -77.30404
+    },
+    "george-marshall": {
+      "lat": 38.90495,
+      "lon": -77.21336
+    },
+    "goochland": {
+      "lat": 37.69993,
+      "lon": -77.8964
+    },
+    "hanover": {
+      "lat": 37.68874,
+      "lon": -77.38543
+    },
+    "hartwood": {
+      "lat": 38.37763,
+      "lon": -77.52642
+    },
+    "hayfield": {
+      "lat": 38.75145,
+      "lon": -77.14306
+    },
+    "henrico": {
+      "lat": 37.60404,
+      "lon": -77.43275
+    },
+    "heritage-leesburg": {
+      "lat": 39.0834,
+      "lon": -77.56995
+    },
+    "herndon": {
+      "lat": 38.98796,
+      "lon": -77.37408
+    },
+    "huguenot": {
+      "lat": 37.53067,
+      "lon": -77.54046
+    },
+    "independence": {
+      "lat": 38.97702,
+      "lon": -77.55343
+    },
+    "james-madison": {
+      "lat": 38.89596,
+      "lon": -77.27889
+    },
+    "james-monroe": {
+      "lat": 38.31181,
+      "lon": -77.47473
+    },
+    "james-robinson": {
+      "lat": 38.81654,
+      "lon": -77.30481
+    },
+    "james-wood": {
+      "lat": 39.21567,
+      "lon": -78.18259
+    },
+    "john-champe": {
+      "lat": 38.93076,
+      "lon": -77.56733
+    },
+    "john-handley": {
+      "lat": 39.17731,
+      "lon": -78.17433
+    },
+    "john-r-lewis": {
+      "lat": 38.77978,
+      "lon": -77.16954
+    },
+    "justice": {
+      "lat": 38.85749,
+      "lon": -77.14986
+    },
+    "kettle-run": {
+      "lat": 38.73247,
+      "lon": -77.68202
+    },
+    "king-george": {
+      "lat": 38.27646,
+      "lon": -77.19804
+    },
+    "lake-braddock": {
+      "lat": 38.80335,
+      "lon": -77.26456
+    },
+    "langley": {
+      "lat": 38.95095,
+      "lon": -77.16527
+    },
+    "liberty-bealeton": {
+      "lat": 38.58933,
+      "lon": -77.76562
+    },
+    "lightridge": {
+      "lat": 38.92117,
+      "lon": -77.58666
+    },
+    "loudoun-county": {
+      "lat": 39.11044,
+      "lon": -77.58067
+    },
+    "loudoun-valley": {
+      "lat": 39.14077,
+      "lon": -77.70058
+    },
+    "louisa-county": {
+      "lat": 38.01891,
+      "lon": -77.92041
+    },
+    "luray": {
+      "lat": 38.65498,
+      "lon": -78.48536
+    },
+    "madison-county": {
+      "lat": 38.36478,
+      "lon": -78.26853
+    },
+    "manassas-park": {
+      "lat": 38.77842,
+      "lon": -77.44052
+    },
+    "massaponax": {
+      "lat": 38.18239,
+      "lon": -77.51076
+    },
+    "mclean": {
+      "lat": 38.92421,
+      "lon": -77.1855
+    },
+    "mechanicsville": {
+      "lat": 37.61404,
+      "lon": -77.34083
+    },
+    "meridian": {
+      "lat": 38.89798,
+      "lon": -77.19199
+    },
+    "millbrook": {
+      "lat": 39.19328,
+      "lon": -78.11331
+    },
+    "monacan": {
+      "lat": 37.47973,
+      "lon": -77.61209
+    },
+    "mount-vernon": {
+      "lat": 38.72726,
+      "lon": -77.09255
+    },
+    "mountain-view": {
+      "lat": 38.458,
+      "lon": -77.4962
+    },
+    "north-stafford": {
+      "lat": 38.46702,
+      "lon": -77.45603
+    },
+    "oakton": {
+      "lat": 38.88019,
+      "lon": -77.28213
+    },
+    "osbourn": {
+      "lat": 38.74687,
+      "lon": -77.46826
+    },
+    "osbourn-park": {
+      "lat": 38.76361,
+      "lon": -77.44773
+    },
+    "page-county": {
+      "lat": 38.56305,
+      "lon": -78.60726
+    },
+    "park-view": {
+      "lat": 39.01335,
+      "lon": -77.40125
+    },
+    "patrick-henry-ashland": {
+      "lat": 37.7846,
+      "lon": -77.53472
+    },
+    "patriot": {
+      "lat": 38.72658,
+      "lon": -77.58038
+    },
+    "potomac": {
+      "lat": 38.59812,
+      "lon": -77.30958
+    },
+    "potomac-falls": {
+      "lat": 39.0524,
+      "lon": -77.39115
+    },
+    "powhatan": {
+      "lat": 37.52126,
+      "lon": -77.80126
+    },
+    "richmond-hs-for-the-arts": {
+      "lat": 37.51051,
+      "lon": -77.48261
+    },
+    "riverbend": {
+      "lat": 38.29641,
+      "lon": -77.57405
+    },
+    "riverside": {
+      "lat": 39.09115,
+      "lon": -77.48723
+    },
+    "rock-ridge": {
+      "lat": 38.9786,
+      "lon": -77.49877
+    },
+    "sherando": {
+      "lat": 39.07545,
+      "lon": -78.19247
+    },
+    "skyline": {
+      "lat": 38.9088,
+      "lon": -78.20743
+    },
+    "south-county": {
+      "lat": 38.7189,
+      "lon": -77.24014
+    },
+    "south-lakes": {
+      "lat": 38.93225,
+      "lon": -77.33945
+    },
+    "spotsylvania": {
+      "lat": 38.1582,
+      "lon": -77.65479
+    },
+    "stafford": {
+      "lat": 38.35971,
+      "lon": -77.46332
+    },
+    "stone-bridge": {
+      "lat": 39.04911,
+      "lon": -77.50951
+    },
+    "stonewall-jackson": {
+      "lat": 38.70399,
+      "lon": -78.66358
+    },
+    "strasburg": {
+      "lat": 38.98384,
+      "lon": -78.36305
+    },
+    "stuarts-draft": {
+      "lat": 38.0459,
+      "lon": -79.01179
+    },
+    "thomas-edison": {
+      "lat": 38.78398,
+      "lon": -77.133
+    },
+    "thomas-jefferson-s-t": {
+      "lat": 38.81989,
+      "lon": -77.16881
+    },
+    "tuscarora": {
+      "lat": 39.13271,
+      "lon": -77.55616
+    },
+    "unity-reed": {
+      "lat": 38.76532,
+      "lon": -77.51157
+    },
+    "varina": {
+      "lat": 37.47268,
+      "lon": -77.3771
+    },
+    "wakefield": {
+      "lat": 38.84799,
+      "lon": -77.11009
+    },
+    "warren-county": {
+      "lat": 38.91751,
+      "lon": -78.1679
+    },
+    "washington-liberty": {
+      "lat": 38.88738,
+      "lon": -77.10972
+    },
+    "west-potomac": {
+      "lat": 38.77443,
+      "lon": -77.0733
+    },
+    "west-springfield": {
+      "lat": 38.7848,
+      "lon": -77.24075
+    },
+    "westfield": {
+      "lat": 38.88599,
+      "lon": -77.46586
+    },
+    "william-monroe": {
+      "lat": 38.29369,
+      "lon": -78.44383
+    },
+    "woodbridge": {
+      "lat": 38.68172,
+      "lon": -77.30201
+    },
+    "woodgrove": {
+      "lat": 39.15564,
+      "lon": -77.72737
+    },
+    "yorktown": {
+      "lat": 38.90251,
+      "lon": -77.14012
+    }
+  }
+}

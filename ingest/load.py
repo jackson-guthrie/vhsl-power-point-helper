@@ -115,6 +115,18 @@ def attach_mascots(alignment, season, path="data/schools/mascots.json"):
     return alignment
 
 
+def attach_coords(alignment, path="data/schools/coordinates.json"):
+    """Coordinates are identity, like mascots: one shared file keyed by school id."""
+    if not os.path.exists(path):
+        return alignment
+    points = load_json(path).get("schools", {})
+    for school in alignment["schools"]:
+        point = points.get(school["id"])
+        if point:
+            school["lat"], school["lon"] = point["lat"], point["lon"]
+    return alignment
+
+
 def name_index(alignment):
     index = {}
     for school in alignment["schools"]:
