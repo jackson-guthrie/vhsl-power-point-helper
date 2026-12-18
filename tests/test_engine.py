@@ -223,6 +223,17 @@ class RateTest(unittest.TestCase):
         self.assertTrue(teams["Alpha"]["qualifies"])
         self.assertFalse(teams["Charlie"]["qualifies"])
 
+    def test_district_champions_are_flagged(self):
+        rule = dict(RULE, seed_by="district_champion")
+        games = [
+            game("a", "b", 7, 0, is_district=True),
+            game("c", "d", 7, 0, is_district=True),
+        ]
+        teams = {t["name"]: t for t in rate(games, ALIGNMENT, rule)["teams"]}
+        self.assertTrue(teams["Alpha"].get("district_champion"))
+        self.assertTrue(teams["Charlie"].get("district_champion"))
+        self.assertFalse(teams["Bravo"].get("district_champion"))
+
     def test_output_is_deterministic(self):
         games = [game("a", "b", 5, 2, is_district=True), game("c", "d", 1, 0)]
         first = json.dumps(rate(games, ALIGNMENT, RULE), sort_keys=True, default=str)

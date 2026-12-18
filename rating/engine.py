@@ -248,6 +248,8 @@ def rate(games, alignment, rule, as_of=None):
             ):
                 champions[district] = team
         winners = list(champions.values())
+        for team in winners:
+            team["district_champion"] = True
         others = [team for team in rated if team not in winners]
         key = lambda t: (-t["rating"], t["name"])
         rated = sorted(winners, key=key) + sorted(others, key=key)

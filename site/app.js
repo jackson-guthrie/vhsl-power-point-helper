@@ -104,6 +104,20 @@ const shortRecord = (team) => {
 const teamById = (id) => (DATA ? DATA.teams.find((t) => t.id === id) : null);
 const sliceHash = () => `#/${CURRENT.season}/${CURRENT.sport}/${CURRENT.region}`;
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/* "2026-08-28" -> { weekday: "Fri, Aug 28", long: "Aug 28, 2026" }; built from parts so the
+   date never shifts with the visitor's timezone. */
+function dateText(iso) {
+  const [y, m, d] = String(iso || "").split("-").map(Number);
+  if (!y || !m || !d) return { weekday: iso || "", long: iso || "" };
+  const date = new Date(y, m - 1, d);
+  return {
+    weekday: `${WEEKDAYS[date.getDay()]}, ${MONTHS[m - 1]} ${d}`,
+    long: `${MONTHS[m - 1]} ${d}, ${y}`,
+  };
+}
+
 function teamLink(team, name) {
   const link = el("a", "team-link", name || team.name);
   link.href = `${sliceHash()}/team/${team.id}`;
@@ -114,6 +128,7 @@ function teamLink(team, name) {
 
 function standingsView() {
   const wrap = el("section");
+  document.title = `Region ${DATA.region} ${title(DATA.sport)} · ${DATA.season} · VHSL Power Point Rankings`;
 
   const head = el("div", "view-head");
   head.append(el("h1", "", `Region ${DATA.region} ${title(DATA.sport)}`));
@@ -125,6 +140,14 @@ function standingsView() {
         (DATA.rule.counted_games_limit
           ? `Each team's first ${DATA.rule.counted_games_limit} games count.`
           : "Every game counts.")
+    )
+  );
+  head.append(
+    el(
+      "p",
+      "muted",
+      (DATA.as_of ? `Updated ${dateText(DATA.as_of).long} · ` : "") +
+        "Sources: ArbiterLive and NOVA Sports Live."
     )
   );
   wrap.append(head);
@@ -148,19 +171,32 @@ function standingsView() {
   });
   wrap.append(nav);
 
+  const rated = DATA.teams.filter((t) => t.rank !== null);
+  const provisionalCount = rated.filter((t) => t.provisional).length;
+  const allProvisional = rated.length > 0 && provisionalCount === rated.length;
+  if (provisionalCount) {
+    wrap.append(
+      el(
+        "p",
+        "muted note",
+        "Provisional: some opponents' records are missing, so those ratings are a minimum."
+      )
+    );
+  }
+
   const table = el("table", "standings");
   const thead = el("thead");
   const hr = el("tr");
-  [
+  const columns = [
     ["#", "num"],
     ["Team", ""],
     ["District", "hide-sm"],
     ["W–L", "num"],
     ["GP", "num hide-sm"],
-    ["Pts", "num hide-sm"],
-    ["Rating", "num"],
-    ["Cut", "hide-sm"],
-  ].forEach(([label, cls]) => {
+  ];
+  if (!isRpi()) columns.push(["Pts", "num hide-sm"]);
+  columns.push(["Rating", "num"], ["Cut", "hide-sm"]);
+  columns.forEach(([label, cls]) => {
     const th = el("th", cls, label);
     th.scope = "col";
     hr.append(th);
@@ -168,36 +204,69 @@ function standingsView() {
   thead.append(hr);
 
   const tbody = el("tbody");
-  DATA.teams
-    .filter((t) => DISTRICT === "all" || t.district === DISTRICT)
-    .forEach((team) => {
-      const nameCell = cell("");
-      if (team.rank === null) nameCell.append(el("span", "", team.name));
-      else nameCell.append(teamLink(team));
-      if (team.tie) nameCell.append(el("span", "chip", "tied"));
-      if (team.provisional) nameCell.append(el("span", "chip muted-chip", "provisional"));
+  const rows = DATA.teams.filter((t) => DISTRICT === "all" || t.district === DISTRICT);
+  const lastQualifying = rows.reduce((last, team, i) => (team.qualifies ? i : last), -1);
+  const cutoffText = DATA.rule.qualifiers ? `Playoff cutoff: top ${DATA.rule.qualifiers}` : "";
 
-      const tr = el("tr");
+  rows.forEach((team, index) => {
+    const nameCell = cell("");
+    if (team.rank === null) nameCell.append(el("span", "", team.name));
+    else nameCell.append(teamLink(team));
+    if (team.district_champion) nameCell.append(el("span", "chip", "district champ"));
+    if (team.tie) nameCell.append(el("span", "chip", "tied"));
+    if (team.provisional && !allProvisional) {
+      nameCell.append(el("span", "chip muted-chip", "provisional"));
+    }
+
+    const tr = el("tr");
+    tr.append(
+      cell(team.rank === null ? "—" : String(team.rank), "num"),
+      nameCell,
+      cell(team.district || "—", "hide-sm"),
+      cell(shortRecord(team), "num"),
+      cell(String(team.games_counted), "num hide-sm")
+    );
+    if (!isRpi()) {
       tr.append(
-        cell(team.rank === null ? "—" : String(team.rank), "num"),
-        nameCell,
-        cell(team.district || "—", "hide-sm"),
-        cell(shortRecord(team), "num"),
-        cell(String(team.games_counted), "num hide-sm"),
-        cell(
-          team.rating === null || team.total_points === null ? "—" : String(team.total_points),
-          "num hide-sm"
-        ),
-        cell(team.rating === null ? "—" : team.rating.toFixed(decimals()), "num strong"),
-        cell(team.qualifies ? "in" : "", "cut hide-sm")
+        cell(team.total_points === null ? "—" : String(team.total_points), "num hide-sm")
       );
-      tbody.append(tr);
-    });
+    }
+    tr.append(
+      cell(team.rating === null ? "—" : team.rating.toFixed(decimals()), "num strong"),
+      cell(team.qualifies ? "in" : "", "cut hide-sm")
+    );
+    if (team.rank !== null) {
+      tr.className = "row-link";
+      tr.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        location.hash = `${sliceHash()}/team/${team.id}`;
+      });
+    }
+    tbody.append(tr);
+    // The line sits after the last qualifying team so phones see the cut too.
+    if (cutoffText && index === lastQualifying && index < rows.length - 1) {
+      const divider = el("tr", "cutoff-row");
+      const td = cell(cutoffText);
+      td.colSpan = columns.length;
+      divider.append(td);
+      tbody.append(divider);
+    }
+  });
 
   table.append(thead, tbody);
   const scroll = el("div", "scroll");
   scroll.append(table);
   wrap.append(scroll);
+
+  if (DATA.rule.seed_by === "district_champion") {
+    wrap.append(
+      el(
+        "p",
+        "muted note",
+        "District champions take the top seeds, ordered by rating; everyone else follows by rating."
+      )
+    );
+  }
 
   return wrap;
 }
@@ -211,9 +280,11 @@ function teamView(id) {
 
   const team = teamById(id);
   if (!team) {
+    document.title = "Team not found · VHSL Power Point Rankings";
     wrap.append(back, el("h1", "", "Team not found"));
     return wrap;
   }
+  document.title = `${team.mascot ? team.name + " " + team.mascot : team.name} · Region ${DATA.region} ${title(DATA.sport)} · VHSL Power Point Rankings`;
   wrap.append(back);
 
   const head = el("div", "team-head");
@@ -226,7 +297,7 @@ function teamView(id) {
     )
   );
 
-  const kpis = el("div", "kpis");
+  const kpis = el("div", isRpi() ? "kpis kpis-3" : "kpis");
   const addKpi = (label, value, sub) => {
     const box = el("div", "kpi");
     box.append(el("span", "kpi-label", label));
@@ -237,7 +308,11 @@ function teamView(id) {
   addKpi(
     "Rating",
     team.rating === null ? "—" : team.rating.toFixed(decimals()),
-    team.provisional ? "floor, see note" : isRpi() ? "0.4 WP + 0.4 OWP + 0.2 OOWP" : "points per game"
+    team.provisional
+      ? "Minimum rating: some opponent records are missing."
+      : isRpi()
+        ? "0.4 WP + 0.4 OWP + 0.2 OOWP"
+        : "points per game"
   );
   addKpi(
     "Rank",
@@ -249,6 +324,7 @@ function teamView(id) {
     const c = team.components || {};
     addKpi("Win rate", (c.wp ?? 0).toFixed(3), "your record");
     addKpi("Opp win rate", (c.owp ?? 0).toFixed(3), "who you played");
+    addKpi("Opps' opp win rate", (c.oowp ?? 0).toFixed(3), "their schedule");
   } else {
     addKpi("Points", String(team.total_points), "season total");
   }
@@ -314,7 +390,7 @@ function teamView(id) {
     if (row.opponent_unresolved) opponentCell.append(el("span", "chip muted-chip", "partial record"));
     tr.append(
       cell(String(row.week), "num"),
-      cell(row.date, "hide-sm"),
+      cell(dateText(row.date).weekday, "hide-sm"),
       cell(row.is_home ? "vs" : "at", "ha"),
       opponentCell,
       cell(row.is_district ? "district" : "non-league", "hide-sm"),
@@ -374,35 +450,35 @@ function fillSelect(select, values, current, label = (value) => value) {
   select.value = current;
 }
 
-function renderPicker() {
+/* Takes the route rather than CURRENT so a link to a slice with no data still shows what was
+   asked for, and a hidden region select keeps no stale options from the previous slice. */
+function renderPicker(sport, season, region) {
   const sportSelect = byId("sport");
   const seasonSelect = byId("season");
+  const regionSelect = byId("region");
   const sports = [...new Set(SLICES.map((slice) => slice.sport))].sort();
-  fillSelect(sportSelect, sports, CURRENT.sport, title);
-  sportSelect.onchange = () => goTo(sportSelect.value, CURRENT.season);
+  fillSelect(sportSelect, sports, sport, title);
+  sportSelect.onchange = () => goTo(sportSelect.value, seasonSelect.value);
 
   // One entry per season, not one per slice: a season has a row per region.
   const seasons = [
-    ...new Set(
-      SLICES.filter((slice) => slice.sport === CURRENT.sport).map((slice) => slice.season)
-    ),
+    ...new Set(SLICES.filter((slice) => slice.sport === sport).map((slice) => slice.season)),
   ]
     .sort()
     .reverse();
-  fillSelect(seasonSelect, seasons, CURRENT.season);
-  seasonSelect.onchange = () => goTo(CURRENT.sport, seasonSelect.value);
+  fillSelect(seasonSelect, seasons, season);
+  seasonSelect.onchange = () => goTo(sportSelect.value, seasonSelect.value);
 
   // Region only matters once the same sport and season exist in more than one region.
-  const regionSelect = byId("region");
-  const regions = SLICES.filter(
-    (slice) => slice.sport === CURRENT.sport && slice.season === CURRENT.season
-  )
+  const regions = SLICES.filter((slice) => slice.sport === sport && slice.season === season)
     .map((slice) => slice.region)
     .sort();
   regionSelect.hidden = regions.length < 2;
+  regionSelect.replaceChildren();
   if (!regionSelect.hidden) {
-    fillSelect(regionSelect, regions, CURRENT.region);
-    regionSelect.onchange = () => goTo(CURRENT.sport, CURRENT.season, regionSelect.value);
+    fillSelect(regionSelect, regions, region);
+    regionSelect.onchange = () =>
+      goTo(sportSelect.value, seasonSelect.value, regionSelect.value);
   }
 }
 
@@ -419,10 +495,48 @@ function goTo(sport, season, region) {
   if (match) location.hash = `#/${match.season}/${match.sport}/${match.region}`;
 }
 
+/* A link to a region nothing is published for: say so and offer the regions that do exist. */
+function unknownSliceView(route) {
+  const wrap = el("section");
+  wrap.append(el("h1", "", `${title(route.sport)} · Region ${route.region} · ${route.season}`));
+  const box = el("div", "notice");
+  box.append(
+    el("strong", "", `No ${route.region} ${title(route.sport).toLowerCase()} results for ${route.season}`)
+  );
+  const same = SLICES.filter((s) => s.sport === route.sport && s.season === route.season);
+  const other = SLICES.filter((s) => s.sport === route.sport && s.season !== route.season);
+  const choices = same.length ? same : other.slice(0, 5);
+  if (choices.length) {
+    box.append(
+      el(
+        "p",
+        "",
+        same.length
+          ? "Results are only published for these regions:"
+          : "Nothing is published for that season yet. Other seasons:"
+      )
+    );
+    const list = el("ul", "slice-links");
+    choices.forEach((s) => {
+      const li = el("li");
+      const link = el("a", "", same.length ? `Region ${s.region}` : `${title(s.sport)} · Region ${s.region} · ${s.season}`);
+      link.href = `#/${s.season}/${s.sport}/${s.region}`;
+      li.append(link);
+      list.append(li);
+    });
+    box.append(list);
+  } else {
+    box.append(el("p", "", "Nothing is published for that sport yet."));
+  }
+  wrap.append(box);
+  return wrap;
+}
+
 /* The empty state is the whole point when a region has no data: say what is missing and why,
    not what command to run. */
 function emptyView() {
   const wrap = el("section");
+  document.title = `${title(CURRENT.sport)} · Region ${CURRENT.region} · ${CURRENT.season} · VHSL Power Point Rankings`;
   wrap.append(el("h1", "", `${title(CURRENT.sport)} · Region ${CURRENT.region} · ${CURRENT.season}`));
 
   const coverage = DATA && DATA.rule ? DATA.rule.coverage : null;
@@ -487,14 +601,16 @@ async function renderRoute() {
   const view = byId("view");
   view.replaceChildren();
 
+  renderPicker(route.sport, route.season, route.region);
+  byId("subtitle").textContent = `${title(route.sport)} · Region ${route.region} · ${route.season} season`;
+
   if (!slice) {
-    view.append(el("h1", "", "Unknown slice"));
+    document.title = `${title(route.sport)} · Region ${route.region} · ${route.season} · VHSL Power Point Rankings`;
+    view.append(unknownSliceView(route));
     return;
   }
 
   CURRENT = slice;
-  renderPicker();
-  byId("subtitle").textContent = `${title(slice.sport)} · Region ${slice.region} · ${slice.season} season`;
 
   if (!slice.file && !CLOUD) {
     DATA = null;
