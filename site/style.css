@@ -257,37 +257,15 @@ table.games tfoot td {
 /* --------------------------------------------------------------------- map */
 
 .map-figure { margin: 0 0 1rem; max-width: 40rem; }
-.map-figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
+
+.map-box {
+  height: 20rem;
   border: 1px solid var(--line);
   border-radius: 12px;
+  overflow: hidden;
   background: var(--sunken);
 }
-.map-outline {
-  fill: var(--surface);
-  stroke: var(--line);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.map-hit { fill: transparent; }
-.pin-team .map-dot,
-.pin-qual .map-dot {
-  fill: var(--accent);
-  stroke: var(--surface);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-.pin-other .map-dot {
-  fill: var(--surface);
-  stroke: var(--muted);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-.map-pin:hover .map-dot { stroke: var(--gold); stroke-width: 2; }
-.map-pin:focus-visible { outline: none; }
-.map-pin:focus-visible .map-dot { stroke: var(--gold); stroke-width: 2.5; }
+
 .map-legend {
   display: flex;
   flex-wrap: wrap;
@@ -306,6 +284,9 @@ table.games tfoot td {
 }
 .swatch.qual { background: var(--accent); }
 .swatch.other { background: var(--surface); border: 1.5px solid var(--muted); }
+
+.school-tip { font-size: .8rem; line-height: 1.35; }
+.school-tip strong { font-weight: 650; }
 
 /* ---------------------------------------------------------------- landing */
 
@@ -346,4 +327,5 @@ footer a { color: var(--accent); }
   .hide-sm { display: none; }
   .logo { width: 52px; height: 52px; }
   .kpi-value { font-size: 1.25rem; }
+  .map-box { height: 16rem; }
 }
